@@ -109,7 +109,7 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [ ] T15.3 Uji menyeluruh di ponsel Android (Chrome) dan Edge desktop
 
 ### T16 README & kualitas kode
-- [ ] T16.1 README lengkap sesuai PRD §13 (+ tangkapan layar)
+- [ ] T16.1 README lengkap sesuai PRD §13 (+ tangkapan layar) — isi utama selesai; tinggal tangkapan layar, tautan demo, akun demo, langkah seed
 - [ ] T16.2 `lint`, `typecheck`, `test` bersih; hapus kode mati
 - [ ] T16.3 (Opsional) GitHub Actions: lint + typecheck + test
 
