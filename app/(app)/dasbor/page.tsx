@@ -1,4 +1,4 @@
-import { BookOpen, ChevronRight, Mic, Users } from "lucide-react";
+import { BookOpen, ChevronRight, Download, Mic, Users } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GrafikKcpmKelas } from "@/components/dasbor/grafik-kcpm-kelas";
@@ -113,12 +113,20 @@ export default async function DasborPage({
             Kelas {kelas.nama_kelas}
           </h2>
           {kelas.is_demo && <Badge variant="secondary">Data contoh</Badge>}
-          <Link
-            href={`/kelas/${kelas.id}`}
-            className="text-muted-foreground hover:text-foreground ml-auto inline-flex items-center text-sm"
-          >
-            Kelola kelas <ChevronRight className="size-4" aria-hidden="true" />
-          </Link>
+          <div className="ml-auto flex items-center gap-1">
+            {r.jumlahSiswa > 0 && (
+              <Button asChild variant="ghost" size="sm">
+                <a href={`/api/kelas/${kelas.id}/ekspor`} download>
+                  <Download /> Ekspor CSV
+                </a>
+              </Button>
+            )}
+            <Button asChild variant="ghost" size="sm">
+              <Link href={`/kelas/${kelas.id}`}>
+                Kelola kelas <ChevronRight />
+              </Link>
+            </Button>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

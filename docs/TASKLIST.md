@@ -94,8 +94,8 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [x] T12.2 Tabel sesi dengan tautan ke detail
 
 ### T13 Ekspor CSV (F9)
-- [ ] T13.1 Route `GET /api/kelas/[id]/ekspor` → CSV (UTF‑8 BOM agar rapi di Excel)
-- [ ] T13.2 Tombol Ekspor di dasbor kelas
+- [x] T13.1 Route `GET /api/kelas/[id]/ekspor` → CSV (UTF‑8 BOM, pemisah titik koma & desimal koma sesuai Excel Indonesia)
+- [x] T13.2 Tombol Ekspor di dasbor kelas
 
 ### T14 Seed demo
 - [ ] T14.1 `scripts/seed.ts` (service role): akun guru demo, kelas 3 `is_demo` berisi 12 siswa fiktif, 4–6 sesi/siswa dalam 6 minggu dengan tren wajar
