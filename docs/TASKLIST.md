@@ -53,9 +53,9 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 ## Hari 3 — Sel 23 Des · Hasil, API, auth, deploy
 
 ### T6 Auth
-- [ ] T6.1 Halaman `masuk` dan `daftar` (nama, sekolah, email, sandi), validasi Zod, pesan galat Bahasa Indonesia
-- [ ] T6.2 Middleware proteksi rute `(app)`, tombol Keluar
-- [ ] T6.3 Layout aplikasi: header/nav (Dasbor, Kelas, Bank Teks, Mulai Asesmen), responsif ponsel
+- [x] T6.1 Halaman `masuk` dan `daftar` (nama, sekolah, email, sandi), validasi Zod, pesan galat Bahasa Indonesia
+- [x] T6.2 Middleware proteksi rute `(app)`, tombol Keluar
+- [x] T6.3 Layout aplikasi: header/nav (Dasbor, Kelas, Bank Teks, Mulai Asesmen), responsif ponsel
 
 ### T7 Hasil & simpan
 - [ ] T7.1 Halaman hasil: KCPM, akurasi, durasi, ringkasan, perbandingan target

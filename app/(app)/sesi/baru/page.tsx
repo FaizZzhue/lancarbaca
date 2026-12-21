@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { PilihSesi } from "@/components/sesi/pilih-sesi";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { createClient } from "@/lib/supabase/server";
@@ -28,11 +27,6 @@ export default async function SesiBaruPage({
       </main>
     );
   }
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/masuk?lanjut=/sesi/baru");
 
   const [kelasRes, teksRes] = await Promise.all([
     supabase
