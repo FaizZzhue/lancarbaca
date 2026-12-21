@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { Check } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { LABEL_KOREKSI, type Label, type LabelKoreksi, type RefToken } from "@/lib/scoring";
 import { cn } from "@/lib/utils";
-import type { Label, RefToken } from "@/lib/scoring";
 
 export interface KataTampil extends RefToken {
   label?: Label;
   dikoreksiGuru?: boolean;
+  kataTerbaca?: string | null;
 }
 
 export const NAMA_LABEL: Record<Label, string> = {
@@ -33,8 +36,8 @@ interface ReadingTextProps {
   /** Urutan kata berikutnya yang akan dibaca; diberi penanda posisi dan digulir ke tengah. */
   posisiAktif?: number;
   ukuran?: "besar" | "sedang";
-  /** Bila diisi, setiap kata menjadi tombol (dipakai untuk koreksi guru). */
-  onWordClick?: (urutan: number) => void;
+  /** Bila diisi, setiap kata menjadi tombol yang membuka pilihan label (koreksi guru). */
+  onLabelChange?: (urutan: number, label: LabelKoreksi) => void;
   className?: string;
 }
 
@@ -42,10 +45,11 @@ export function ReadingText({
   words,
   posisiAktif,
   ukuran = "besar",
-  onWordClick,
+  onLabelChange,
   className,
 }: ReadingTextProps) {
   const refs = useRef(new Map<number, HTMLElement>());
+  const [terbuka, setTerbuka] = useState<number | null>(null);
 
   const paragraf = useMemo(() => {
     const out: KataTampil[][] = [];
@@ -83,21 +87,57 @@ export function ReadingText({
               if (el) refs.current.set(w.urutan, el);
               else refs.current.delete(w.urutan);
             };
-            if (onWordClick) {
+            if (onLabelChange) {
               return (
-                <button
+                <Popover
                   key={w.urutan}
-                  ref={simpan}
-                  type="button"
-                  onClick={() => onWordClick(w.urutan)}
-                  aria-label={`${w.tampil}: ${NAMA_LABEL[label]}${w.dikoreksiGuru ? ", dikoreksi guru" : ""}`}
-                  className={cn(
-                    kelas,
-                    "hover:bg-secondary focus-visible:ring-ring cursor-pointer outline-none focus-visible:ring-2",
-                  )}
+                  open={terbuka === w.urutan}
+                  onOpenChange={(buka) => setTerbuka(buka ? w.urutan : null)}
                 >
-                  {w.tampil}
-                </button>
+                  <PopoverTrigger asChild>
+                    <button
+                      ref={simpan}
+                      type="button"
+                      aria-label={`${w.tampil}: ${NAMA_LABEL[label]}${w.dikoreksiGuru ? ", dikoreksi guru" : ""}. Ubah penilaian`}
+                      className={cn(
+                        kelas,
+                        "hover:bg-secondary focus-visible:ring-ring data-[state=open]:bg-secondary cursor-pointer outline-none focus-visible:ring-2",
+                      )}
+                    >
+                      {w.tampil}
+                    </button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-1.5" align="center">
+                    <p className="text-muted-foreground px-2 pt-1 pb-1.5 text-xs">
+                      “{w.tampil}”
+                      {w.kataTerbaca && w.label === "salah" ? ` terdengar “${w.kataTerbaca}”` : ""}
+                    </p>
+                    <div
+                      role="group"
+                      aria-label={`Penilaian kata ${w.tampil}`}
+                      className="flex gap-1"
+                    >
+                      {LABEL_KOREKSI.map((l) => (
+                        <button
+                          key={l}
+                          type="button"
+                          aria-pressed={label === l}
+                          onClick={() => {
+                            onLabelChange(w.urutan, l);
+                            setTerbuka(null);
+                          }}
+                          className={cn(
+                            "hover:bg-secondary focus-visible:ring-ring flex min-h-11 items-center gap-1.5 rounded-md px-3 text-sm font-medium outline-none focus-visible:ring-2",
+                            label === l && "bg-secondary",
+                          )}
+                        >
+                          {label === l && <Check className="size-4" aria-hidden="true" />}
+                          <span className={cn("font-reading", GAYA_LABEL[l])}>{NAMA_LABEL[l]}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </PopoverContent>
+                </Popover>
               );
             }
             return (

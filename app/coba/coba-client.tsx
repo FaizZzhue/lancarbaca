@@ -10,8 +10,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { countWords, nilaiSesi, type Koreksi, type LabelKoreksi } from "@/lib/scoring";
 import { TEKS_LATIHAN, type TeksLatihan } from "@/lib/teks-latihan";
 
-const URUTAN_KOREKSI: LabelKoreksi[] = ["benar", "salah", "terlewat"];
-
 export function CobaClient() {
   const [teks, setTeks] = useState<TeksLatihan | null>(null);
   const [hasil, setHasil] = useState<HasilMembaca | null>(null);
@@ -62,16 +60,12 @@ export function CobaClient() {
     );
   }
 
-  const ubahLabel = (urutan: number) => {
-    const sekarang = dinilai.alignment.words[urutan].label;
-    const idx = URUTAN_KOREKSI.indexOf(sekarang as LabelKoreksi);
-    const berikut = URUTAN_KOREKSI[(idx + 1) % URUTAN_KOREKSI.length];
-    setKoreksi((k) => [...k.filter((x) => x.urutan !== urutan), { urutan, label: berikut }]);
-  };
+  const ubahLabel = (urutan: number, label: LabelKoreksi) =>
+    setKoreksi((k) => [...k.filter((x) => x.urutan !== urutan), { urutan, label }]);
 
   return (
     <div className="space-y-6">
-      <HasilRingkas alignment={dinilai.alignment} skor={dinilai.skor} onWordClick={ubahLabel} />
+      <HasilRingkas alignment={dinilai.alignment} skor={dinilai.skor} onLabelChange={ubahLabel} />
       <details className="text-muted-foreground text-sm">
         <summary className="cursor-pointer">Lihat transkrip mesin</summary>
         <p className="bg-secondary mt-2 rounded-md p-3">{hasil.transkrip || "(kosong)"}</p>

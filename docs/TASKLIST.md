@@ -58,12 +58,12 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [x] T6.3 Layout aplikasi: header/nav (Dasbor, Kelas, Bank Teks, Mulai Asesmen), responsif ponsel
 
 ### T7 Hasil & simpan
-- [ ] T7.1 Halaman hasil: KCPM, akurasi, durasi, ringkasan, perbandingan target
-- [ ] T7.2 Koreksi label dengan klik kata (popover benar/salah/terlewat, akses keyboard), skor live
-- [ ] T7.3 Daftar kata salah (acuan → terbaca) dan terlewat
-- [ ] T7.4 `POST /api/sesi`: Zod, ambil teks dari DB, clamp durasi, align → koreksi → rescore → RPC
-- [ ] T7.5 Tombol "Siswa berikutnya" dan "Lihat riwayat"
-- [ ] T7.6 Halaman detail sesi tersimpan (baca-saja) `sesi/[id]/hasil`
+- [x] T7.1 Halaman hasil: KCPM, akurasi, durasi, ringkasan, perbandingan target
+- [x] T7.2 Koreksi label dengan klik kata (popover benar/salah/terlewat, akses keyboard), skor live
+- [x] T7.3 Daftar kata salah (acuan → terbaca) dan terlewat
+- [x] T7.4 `POST /api/sesi`: Zod, ambil teks dari DB, clamp durasi, align → koreksi → rescore → RPC
+- [x] T7.5 Tombol "Siswa berikutnya" dan "Lihat riwayat" (halaman riwayat menyusul di T12)
+- [x] T7.6 Halaman detail sesi tersimpan (baca-saja) `sesi/[id]/hasil`
 
 ### T8 Deploy awal
 - [ ] T8.1 Hubungkan repo ke Vercel, set env, deploy

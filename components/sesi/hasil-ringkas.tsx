@@ -1,7 +1,7 @@
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import type { Alignment, Skor } from "@/lib/scoring";
+import type { Alignment, LabelKoreksi, Skor } from "@/lib/scoring";
 import { cn } from "@/lib/utils";
 import { KeteranganLabel, ReadingText } from "./reading-text";
 
@@ -9,13 +9,13 @@ interface HasilRingkasProps {
   alignment: Alignment;
   skor: Skor;
   targetKcpm?: number | null;
-  onWordClick?: (urutan: number) => void;
+  onLabelChange?: (urutan: number, label: LabelKoreksi) => void;
 }
 
 const fmtDesimal = (n: number) => n.toLocaleString("id-ID", { maximumFractionDigits: 1 });
 
 /** Ringkasan hasil satu sesi: KCPM, akurasi, teks berwarna, dan daftar kata salah/terlewat. */
-export function HasilRingkas({ alignment, skor, targetKcpm, onWordClick }: HasilRingkasProps) {
+export function HasilRingkas({ alignment, skor, targetKcpm, onLabelChange }: HasilRingkasProps) {
   const salah = alignment.words.filter((w) => w.label === "salah");
   const terlewat = alignment.words.filter((w) => w.label === "terlewat");
   const capai = targetKcpm ? skor.kcpm >= targetKcpm : null;
@@ -57,14 +57,14 @@ export function HasilRingkas({ alignment, skor, targetKcpm, onWordClick }: Hasil
         <CardHeader className="gap-2">
           <CardTitle>Teks yang dibaca</CardTitle>
           <KeteranganLabel />
-          {onWordClick && (
+          {onLabelChange && (
             <p className="text-muted-foreground text-sm">
-              Mesin bisa salah dengar. Klik kata untuk mengubah penilaiannya.
+              Mesin bisa salah dengar. Klik kata untuk mengubah penilaiannya; skor ikut diperbarui.
             </p>
           )}
         </CardHeader>
         <CardContent>
-          <ReadingText words={alignment.words} ukuran="sedang" onWordClick={onWordClick} />
+          <ReadingText words={alignment.words} ukuran="sedang" onLabelChange={onLabelChange} />
         </CardContent>
       </Card>
 
