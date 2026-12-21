@@ -32,6 +32,8 @@ interface SesiMembacaProps {
 type Tahap = "siap" | "hitung-mundur" | "membaca" | "memproses";
 
 const DEBOUNCE_SOROTAN_MS = 150;
+/** Jeda setelah kata terakhir terbaca sebelum sesi berhenti sendiri (menunggu hasil final). */
+const JEDA_SELESAI_OTOMATIS_MS = 1500;
 
 async function mintaIzinMikrofon(): Promise<JenisGalatSuara | null> {
   if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) return "butuh-https";
@@ -65,6 +67,7 @@ export function SesiMembaca({
   const [privasiTerbuka, setPrivasiTerbuka] = useState(false);
   const mulaiRef = useRef(0);
   const selesaiRef = useRef(false);
+  const transkripBerubahRef = useRef(0);
 
   useWakeLock(tahap === "hitung-mundur" || tahap === "membaca");
 
@@ -72,6 +75,12 @@ export function SesiMembaca({
   const transkripTunda = useDebouncedValue(speech.transkrip, DEBOUNCE_SOROTAN_MS);
   const alignment = useMemo(() => align(refTokens, transkripTunda), [refTokens, transkripTunda]);
   const posisiAktif = Math.min(alignment.posisiTerakhir + 1, refTokens.length - 1);
+  const teksTuntas = refTokens.length > 0 && alignment.posisiTerakhir === refTokens.length - 1;
+
+  // Catat kapan transkrip terakhir berubah: itulah saat kata terakhir diucapkan.
+  useEffect(() => {
+    transkripBerubahRef.current = performance.now();
+  }, [speech.transkrip]);
 
   const galat = galatMulai ?? speech.galat ?? (speech.didukung ? null : "tidak-didukung");
 
@@ -91,17 +100,21 @@ export function SesiMembaca({
     else setPrivasiTerbuka(true);
   };
 
-  const selesai = useCallback(async () => {
-    if (selesaiRef.current) return;
-    selesaiRef.current = true;
-    const durasiDetik = Math.min(
-      durasiMaks,
-      Math.max(1, Math.round((performance.now() - mulaiRef.current) / 10) / 100),
-    );
-    setTahap("memproses");
-    const transkrip = await berhentiDengar();
-    onSelesai({ transkrip, durasiDetik });
-  }, [durasiMaks, onSelesai, berhentiDengar]);
+  /** Akhiri sesi. `akhirMs` = saat membaca selesai (default: sekarang). */
+  const selesai = useCallback(
+    async (akhirMs: number = performance.now()) => {
+      if (selesaiRef.current) return;
+      selesaiRef.current = true;
+      const durasiDetik = Math.min(
+        durasiMaks,
+        Math.max(1, Math.round((akhirMs - mulaiRef.current) / 10) / 100),
+      );
+      setTahap("memproses");
+      const transkrip = await berhentiDengar();
+      onSelesai({ transkrip, durasiDetik });
+    },
+    [durasiMaks, onSelesai, berhentiDengar],
+  );
 
   // Hitung mundur 3-2-1, lalu mulai mendengar.
   useEffect(() => {
@@ -128,6 +141,15 @@ export function SesiMembaca({
     }, 100);
     return () => clearInterval(id);
   }, [tahap, durasiMaks, selesai]);
+
+  // Berhenti otomatis bila kata terakhir sudah terbaca. Durasi dihitung sampai kata terakhir,
+  // bukan sampai jeda tunggu berakhir. Bila transkrip berubah lagi, penghitung diulang.
+  useEffect(() => {
+    if (tahap !== "membaca" || !teksTuntas) return;
+    const akhir = transkripBerubahRef.current;
+    const id = setTimeout(() => void selesai(akhir), JEDA_SELESAI_OTOMATIS_MS);
+    return () => clearTimeout(id);
+  }, [tahap, teksTuntas, transkripTunda, selesai]);
 
   const batal = async () => {
     selesaiRef.current = true;
@@ -156,7 +178,10 @@ export function SesiMembaca({
           <ol className="text-muted-foreground list-decimal space-y-1 pl-5 text-sm">
             <li>Letakkan perangkat dekat siswa, di ruangan yang cukup tenang.</li>
             <li>Setelah hitung mundur, siswa membaca teks dengan suara jelas.</li>
-            <li>Sesi berhenti otomatis setelah {durasiMaks} detik, atau tekan Selesai.</li>
+            <li>
+              Sesi berhenti otomatis saat teks selesai dibaca atau setelah {durasiMaks} detik. Guru
+              juga dapat menekan Selesai.
+            </li>
           </ol>
           {galat && (
             <Alert variant="destructive">
@@ -218,9 +243,10 @@ export function SesiMembaca({
               {judul}
             </p>
             <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
-              {tahap === "memproses" ? (
+              {tahap === "memproses" || teksTuntas ? (
                 <>
-                  <Loader2 className="size-3 animate-spin" /> Menghitung hasil…
+                  <Loader2 className="size-3 animate-spin" />
+                  {teksTuntas ? "Teks selesai dibaca, menghitung hasil…" : "Menghitung hasil…"}
                 </>
               ) : (
                 <>
@@ -248,7 +274,11 @@ export function SesiMembaca({
           >
             <X />
           </Button>
-          <Button className="h-11 px-4" onClick={selesai} disabled={tahap === "memproses"}>
+          <Button
+            className="h-11 px-4"
+            onClick={() => void selesai()}
+            disabled={tahap === "memproses"}
+          >
             <Square className="size-4 fill-current" /> Selesai
           </Button>
         </div>
