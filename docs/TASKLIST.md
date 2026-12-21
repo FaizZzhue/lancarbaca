@@ -77,10 +77,10 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [x] T9.3 Empty state yang mengarahkan langkah berikutnya
 
 ### T10 Bank teks
-- [ ] T10.1 Daftar teks, filter jenjang, lihat isi
-- [ ] T10.2 Tambah/ubah/hapus teks sendiri; jumlah kata otomatis; validasi 20–300 kata, peringatan angka
-- [ ] T10.3 Tulis 8 teks bawaan asli (2× jenjang 1–2, 2× 3–4, 2× 5–6, 2 latihan) sesuai PRD §9
-- [ ] T10.4 Migrasi/seed teks bawaan
+- [x] T10.1 Daftar teks, filter jenjang, lihat isi
+- [x] T10.2 Tambah/ubah/hapus teks sendiri; jumlah kata otomatis; validasi 20–300 kata, peringatan angka
+- [x] T10.3 Tulis 8 teks bawaan asli (2× jenjang 1–2, 2× 3–4, 2× 5–6, 2 latihan) sesuai PRD §9
+- [x] T10.4 Migrasi/seed teks bawaan (`npm run seed:teks` membuat ulang migrasi dari `lib/teks-bawaan.ts`)
 
 ## Hari 5 — Kam 25 Des · Dasbor, riwayat, ekspor, data demo
 

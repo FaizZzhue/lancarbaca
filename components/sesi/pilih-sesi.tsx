@@ -37,9 +37,11 @@ export function PilihSesi({ kelas, teks, awal }: PilihSesiProps) {
   const [siswaId, setSiswaId] = useState(
     kelasAktif?.siswa.find((s) => s.id === awal?.siswaId)?.id ?? "",
   );
-  const [teksId, setTeksId] = useState(teks.find((t) => t.id === awal?.teksId)?.id ?? "");
+  const teksAwal = teks.find((t) => t.id === awal?.teksId);
+  const [teksId, setTeksId] = useState(teksAwal?.id ?? "");
+  // Teks yang dipilih dari bank teks tetap terlihat walau jenjangnya beda dengan kelas.
   const [filterJenjang, setFilterJenjang] = useState<string>(
-    kelasAktif ? String(kelasAktif.jenjang) : SEMUA,
+    teksAwal ? String(teksAwal.jenjang) : kelasAktif ? String(kelasAktif.jenjang) : SEMUA,
   );
   const [berjalan, setBerjalan] = useState(false);
 

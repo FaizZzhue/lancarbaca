@@ -29,7 +29,7 @@ export function CobaClient() {
     return (
       <div className="grid gap-4 sm:grid-cols-2">
         {TEKS_LATIHAN.map((t) => (
-          <Card key={t.kode}>
+          <Card key={t.id}>
             <CardHeader>
               <CardTitle>{t.judul.replace("Latihan: ", "")}</CardTitle>
               <CardDescription>
@@ -51,7 +51,7 @@ export function CobaClient() {
   if (!hasil || !dinilai) {
     return (
       <SesiMembaca
-        key={teks.kode}
+        key={teks.id}
         judul={teks.judul}
         isi={teks.isi}
         onSelesai={setHasil}
