@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { CartesianGrid, Line, LineChart, ReferenceLine, XAxis, YAxis } from "recharts";
 import { ChartContainer, ChartTooltip, type ChartConfig } from "@/components/ui/chart";
+import { sumbuKcpm } from "@/lib/dasbor";
 import type { RingkasanRiwayat } from "@/lib/riwayat";
 
 const config = { nilai: { label: "Nilai" } } satisfies ChartConfig;
@@ -40,7 +41,8 @@ export function GrafikRiwayat({
   const data: Titik[] = sesi.map((s, i) => ({ ...s, i }));
   const persen = ukuran === "akurasi";
   const maks = Math.max(target ?? 0, ...data.map((d) => d.kcpm));
-  const domainY: [number, number] = persen ? [0, 100] : [0, Math.ceil((maks * 1.15) / 20) * 20];
+  const sumbu = sumbuKcpm(maks, 1.15);
+  const domainY: [number, number] = persen ? [0, 100] : [0, sumbu.batas];
   const nama = persen ? "Akurasi" : "KCPM";
 
   return (
@@ -75,7 +77,7 @@ export function GrafikRiwayat({
           axisLine={false}
           width={40}
           tickFormatter={(v: number) => (persen ? `${v}%` : String(v))}
-          ticks={persen ? [0, 25, 50, 75, 100] : undefined}
+          ticks={persen ? [0, 25, 50, 75, 100] : sumbu.ticks}
         />
         <ChartTooltip
           cursor={{ stroke: "var(--border)" }}

@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { Bar, BarChart, Cell, ReferenceLine, XAxis, YAxis } from "recharts";
 import { ChartContainer, ChartTooltip, type ChartConfig } from "@/components/ui/chart";
-import type { BarisSiswa } from "@/lib/dasbor";
+import { sumbuKcpm, type BarisSiswa } from "@/lib/dasbor";
 
 const config = {
   kcpm: { label: "KCPM" },
@@ -38,7 +38,7 @@ export function GrafikKcpmKelas({ siswa, target }: { siswa: BarisSiswa[]; target
     .sort((a, b) => b.kcpm - a.kcpm);
 
   const maks = Math.max(target ?? 0, ...data.map((d) => d.kcpm));
-  const batasX = Math.ceil((maks * 1.1) / 20) * 20;
+  const sumbu = sumbuKcpm(maks);
 
   return (
     <div className="space-y-3">
@@ -71,7 +71,8 @@ export function GrafikKcpmKelas({ siswa, target }: { siswa: BarisSiswa[]; target
         <BarChart data={data} layout="vertical" margin={{ left: 4, right: 24, top: 4, bottom: 4 }}>
           <XAxis
             type="number"
-            domain={[0, batasX]}
+            domain={[0, sumbu.batas]}
+            ticks={sumbu.ticks}
             tickLine={false}
             axisLine={false}
             tickMargin={6}

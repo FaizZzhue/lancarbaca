@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ringkasKelas } from "./dasbor";
+import { ringkasKelas, sumbuKcpm } from "./dasbor";
 
 const siswa = [
   { id: "a", nama_panggilan: "Ani", nomor_absen: 1 },
@@ -29,5 +29,13 @@ describe("ringkasKelas", () => {
     expect(r.rerataKcpm).toBeNull();
     expect(r.diBawahTarget).toBeNull();
     expect(r.siswa.every((s) => s.status === "belum-dinilai")).toBe(true);
+  });
+});
+
+describe("sumbuKcpm", () => {
+  it("garis sumbu bulat", () => {
+    expect(sumbuKcpm(111)).toEqual({ batas: 140, ticks: [0, 20, 40, 60, 80, 100, 120, 140] });
+    expect(sumbuKcpm(0).ticks).toEqual([0, 20]);
+    expect(sumbuKcpm(170).ticks).toEqual([0, 40, 80, 120, 160, 200]);
   });
 });

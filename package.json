@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "seed:teks": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/buat-seed-teks.ts"
+    "seed:teks": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/buat-seed-teks.ts",
+    "seed:demo": "node --env-file=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seed-demo.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -105,7 +105,17 @@ Nilai-nilainya ada di Supabase Dashboard → **Project Settings → API Keys**.
 
 Tanpa `SUPABASE_SERVICE_ROLE_KEY`, semua halaman tetap berjalan, tetapi menyimpan hasil sesi akan ditolak dengan pesan yang jelas.
 
-### 3. Jalankan
+### 3. Isi data demo (opsional)
+
+```bash
+npm run seed:demo
+```
+
+Skrip ini membuat akun guru demo dari `DEMO_EMAIL` dan `DEMO_PASSWORD`, beserta kelas 3A berlabel **Data contoh** yang berisi 12 siswa fiktif dan 4–6 sesi per siswa selama 6 minggu terakhir. Setiap sesi dinilai dengan mesin penilaian yang sama dengan aplikasi, sehingga skor dan sorotan katanya konsisten.
+
+Skrip aman dijalankan ulang: data demo dikembalikan ke keadaan awal. Akibatnya, siapa pun yang sedang masuk dengan akun demo akan dikeluarkan.
+
+### 4. Jalankan
 
 ```bash
 npm run dev
@@ -124,6 +134,7 @@ Buka <http://localhost:3000>, daftar sebagai guru, buat kelas, lalu mulai asesme
 | `npm run typecheck`           | Pemeriksaan tipe TypeScript                                                       |
 | `npm run format`              | Rapikan kode dengan Prettier                                                      |
 | `npm run seed:teks`           | Membuat ulang migrasi teks bawaan dari [`lib/teks-bawaan.ts`](lib/teks-bawaan.ts) |
+| `npm run seed:demo`           | Membuat atau mengatur ulang akun dan kelas demo                                   |
 
 ## Struktur folder
 

@@ -98,8 +98,8 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [x] T13.2 Tombol Ekspor di dasbor kelas
 
 ### T14 Seed demo
-- [ ] T14.1 `scripts/seed.ts` (service role): akun guru demo, kelas 3 `is_demo` berisi 12 siswa fiktif, 4–6 sesi/siswa dalam 6 minggu dengan tren wajar
-- [ ] T14.2 Jalankan seed di produksi, verifikasi dasbor & grafik
+- [x] T14.1 `scripts/seed-demo.ts` (`npm run seed:demo`) (service role): akun guru demo, kelas 3 `is_demo` berisi 12 siswa fiktif, 4–6 sesi/siswa dalam 6 minggu dengan tren wajar
+- [ ] T14.2 Jalankan seed di produksi, verifikasi dasbor & grafik — sudah dijalankan ke Supabase SG (dipakai produksi); verifikasi ulang setelah deploy Vercel
 
 ## Hari 6 — Jum 26 Des · Poles & dokumentasi
 

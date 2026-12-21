@@ -78,3 +78,10 @@ export function ringkasKelas(
     siswa: baris,
   };
 }
+
+/** Batas atas dan garis sumbu KCPM yang bulat (kelipatan 20, atau 40 bila nilainya besar). */
+export function sumbuKcpm(maks: number, ruang = 1.1): { batas: number; ticks: number[] } {
+  const langkah = maks * ruang > 160 ? 40 : 20;
+  const batas = Math.max(langkah, Math.ceil((maks * ruang) / langkah) * langkah);
+  return { batas, ticks: Array.from({ length: batas / langkah + 1 }, (_, i) => i * langkah) };
+}
