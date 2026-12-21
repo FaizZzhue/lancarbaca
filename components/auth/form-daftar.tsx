@@ -3,10 +3,11 @@
 import { CheckCircle2, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useActionState } from "react";
-import { daftar, type StatusForm } from "@/app/(auth)/actions";
+import { daftar } from "@/app/(auth)/actions";
+import type { StatusForm } from "@/lib/form";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Kolom } from "./kolom";
+import { Kolom } from "@/components/kolom";
 
 export function FormDaftar() {
   const [status, aksi, menunggu] = useActionState<StatusForm, FormData>(daftar, {});

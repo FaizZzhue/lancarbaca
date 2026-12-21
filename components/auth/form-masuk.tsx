@@ -3,10 +3,11 @@
 import { Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useActionState } from "react";
-import { masuk, type StatusForm } from "@/app/(auth)/actions";
+import { masuk } from "@/app/(auth)/actions";
+import type { StatusForm } from "@/lib/form";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Kolom } from "./kolom";
+import { Kolom } from "@/components/kolom";
 
 export function FormMasuk({ lanjut, pesanAwal }: { lanjut?: string; pesanAwal?: string }) {
   const [status, aksi, menunggu] = useActionState<StatusForm, FormData>(masuk, {});

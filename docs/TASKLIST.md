@@ -72,9 +72,9 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 ## Hari 4 — Rab 24 Des · Data master
 
 ### T9 Kelas & siswa
-- [ ] T9.1 Daftar kelas + tambah/ubah/hapus (target KCPM terisi otomatis untuk jenjang 2/3/4, keterangan "acuan awal")
-- [ ] T9.2 Halaman kelas: daftar siswa + tambah/ubah/hapus, konfirmasi hapus
-- [ ] T9.3 Empty state yang mengarahkan langkah berikutnya
+- [x] T9.1 Daftar kelas + tambah/ubah/hapus (target KCPM terisi otomatis untuk jenjang 2/3/4, keterangan "acuan awal")
+- [x] T9.2 Halaman kelas: daftar siswa + tambah/ubah/hapus, konfirmasi hapus
+- [x] T9.3 Empty state yang mengarahkan langkah berikutnya
 
 ### T10 Bank teks
 - [ ] T10.1 Daftar teks, filter jenjang, lihat isi

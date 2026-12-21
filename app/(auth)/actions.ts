@@ -3,15 +3,8 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { galatPerKolom, pesanGalatAuth, skemaDaftar, skemaMasuk, tujuanAman } from "@/lib/auth";
+import type { StatusForm } from "@/lib/form";
 import { createClient } from "@/lib/supabase/server";
-
-export interface StatusForm {
-  galat?: string;
-  galatKolom?: Record<string, string>;
-  info?: string;
-  /** Nilai yang diketik pengguna, dikembalikan agar form tidak kosong setelah galat. */
-  nilai?: Record<string, string>;
-}
 
 const SUPABASE_BELUM_SIAP: StatusForm = {
   galat: "Basis data belum dikonfigurasi. Hubungi pengelola aplikasi.",
