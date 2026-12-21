@@ -166,6 +166,36 @@ export function countWords(isi: string): number {
 
 /** Maksimum token transkrip yang boleh digabung menjadi satu kata acuan ("kupu"+"kupu"). */
 const MAKS_GABUNG = 3;
+const TANPA_GABUNG: readonly number[] = [];
+
+/**
+ * Biaya tambahan sangat kecil sebagai pemutus seri: di antara penjajaran dengan jumlah
+ * kesalahan yang sama, pilih yang memasangkan kata paling mirip hurufnya
+ * ("bangun lebih" dibaca "bangung" → bangun salah, lebih terlewat; bukan sebaliknya).
+ * Totalnya selalu < 1, sehingga tidak pernah mengubah jumlah kesalahan minimum.
+ */
+const EPS = 1e-4;
+const BIAYA_HAPUS = 1 + EPS;
+const BIAYA_SISIP = 1 + EPS;
+
+/** Jarak Levenshtein tingkat huruf, dinormalkan ke 0–1. */
+function jarakHuruf(a: string, b: string): number {
+  if (a === b) return 0;
+  const maks = Math.max(a.length, b.length);
+  let prev = Array.from({ length: b.length + 1 }, (_, k) => k);
+  for (let x = 1; x <= a.length; x++) {
+    const cur = [x];
+    for (let y = 1; y <= b.length; y++) {
+      cur[y] = Math.min(prev[y] + 1, cur[y - 1] + 1, prev[y - 1] + (a[x - 1] === b[y - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[b.length] / maks;
+}
+
+const biayaGanti = (a: string, b: string) => 1 + EPS * jarakHuruf(a, b);
+/** Jumlah kesalahan (bagian bulat) dari biaya berpemutus seri. */
+const bulat = (biaya: number) => Math.floor(biaya + 1e-9);
 
 type Langkah =
   | { jenis: "cocok"; panjang: number } // panjang > 1 = gabungan token
@@ -175,7 +205,7 @@ type Langkah =
 
 /**
  * Jajarkan teks acuan dengan transkrip memakai jarak Levenshtein tingkat kata
- * (substitusi = sisipan = penghapusan = 1).
+ * (substitusi = sisipan = penghapusan = 1, ditambah pemutus seri kemiripan huruf).
  *
  * Akhir teks acuan bebas biaya: siswa boleh berhenti di tengah teks, dan kata
  * setelah posisi terakhir yang dicapai berlabel `belum_dibaca`, bukan kesalahan.
@@ -189,16 +219,37 @@ export function align(ref: RefToken[] | string, transkrip: string | string[]): A
 
   // D[i][j] = biaya minimum menjajarkan r[0..i) dengan hyp[0..j)
   const D: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
-  for (let i = 0; i <= n; i++) D[i][0] = i;
-  for (let j = 0; j <= m; j++) D[0][j] = j;
+  for (let i = 0; i <= n; i++) D[i][0] = i * BIAYA_HAPUS;
+  for (let j = 0; j <= m; j++) D[0][j] = j * BIAYA_SISIP;
+
+  // Biaya substitusi disimpan per pasangan kata (teks anak banyak mengulang kata).
+  const cacheGanti = new Map<string, number>();
+  const ganti = (a: string, b: string) => {
+    const key = `${a}\u0000${b}`;
+    let v = cacheGanti.get(key);
+    if (v === undefined) cacheGanti.set(key, (v = biayaGanti(a, b)));
+    return v;
+  };
+  /** Jumlah token transkrip (berakhir di j) yang bila digabung sama dengan r[i-1]; kosong bila tidak ada. */
+  const panjangGabung = (i: number, j: number) => {
+    const target = r[i - 1];
+    if (!target.endsWith(hyp[j - 1]) || target === hyp[j - 1]) return TANPA_GABUNG;
+    const out: number[] = [];
+    let gabungan = hyp[j - 1];
+    for (let k = 2; k <= MAKS_GABUNG && k <= j; k++) {
+      gabungan = hyp[j - k] + gabungan;
+      if (gabungan === target) out.push(k);
+      if (gabungan.length >= target.length) break;
+    }
+    return out;
+  };
 
   for (let i = 1; i <= n; i++) {
     for (let j = 1; j <= m; j++) {
-      let best = D[i - 1][j - 1] + (r[i - 1] === hyp[j - 1] ? 0 : 1);
-      best = Math.min(best, D[i - 1][j] + 1, D[i][j - 1] + 1);
-      for (let k = 2; k <= MAKS_GABUNG && k <= j; k++) {
-        if (hyp.slice(j - k, j).join("") === r[i - 1]) best = Math.min(best, D[i - 1][j - k]);
-      }
+      let best =
+        r[i - 1] === hyp[j - 1] ? D[i - 1][j - 1] : D[i - 1][j - 1] + ganti(r[i - 1], hyp[j - 1]);
+      best = Math.min(best, D[i - 1][j] + BIAYA_HAPUS, D[i][j - 1] + BIAYA_SISIP);
+      for (const k of panjangGabung(i, j)) best = Math.min(best, D[i - 1][j - k]);
       D[i][j] = best;
     }
   }
@@ -206,7 +257,7 @@ export function align(ref: RefToken[] | string, transkrip: string | string[]): A
   // Posisi akhir di teks acuan: biaya minimum atas semua prefiks.
   // Bila seri, pilih prefiks terpanjang (kata yang sedang dicoba dihitung sudah dicapai).
   let iAkhir = 0;
-  for (let i = 0; i <= n; i++) if (D[i][m] <= D[iAkhir][m]) iAkhir = i;
+  for (let i = 0; i <= n; i++) if (bulat(D[i][m]) <= bulat(D[iAkhir][m])) iAkhir = i;
 
   // Backtrace, utamakan kecocokan.
   const langkah: Langkah[] = [];
@@ -220,24 +271,17 @@ export function align(ref: RefToken[] | string, transkrip: string | string[]): A
       j--;
       continue;
     }
-    let gabung = 0;
-    if (i > 0) {
-      for (let k = 2; k <= MAKS_GABUNG && k <= j; k++) {
-        if (hyp.slice(j - k, j).join("") === r[i - 1] && cur === D[i - 1][j - k]) {
-          gabung = k;
-          break;
-        }
-      }
-    }
+    const gabung =
+      i > 0 && j > 0 ? (panjangGabung(i, j).find((k) => cur === D[i - 1][j - k]) ?? 0) : 0;
     if (gabung) {
       langkah.push({ jenis: "cocok", panjang: gabung });
       i--;
       j -= gabung;
-    } else if (i > 0 && j > 0 && cur === D[i - 1][j - 1] + 1) {
+    } else if (i > 0 && j > 0 && cur === D[i - 1][j - 1] + ganti(r[i - 1], hyp[j - 1])) {
       langkah.push({ jenis: "ganti" });
       i--;
       j--;
-    } else if (i > 0 && cur === D[i - 1][j] + 1) {
+    } else if (i > 0 && cur === D[i - 1][j] + BIAYA_HAPUS) {
       langkah.push({ jenis: "hapus" });
       i--;
     } else {

@@ -20,8 +20,7 @@ export const metadata: Metadata = {
     default: "LancarBaca — Asesmen Kelancaran Membaca",
     template: "%s · LancarBaca",
   },
-  description:
-    "Asesmen kelancaran membaca nyaring otomatis berbasis web untuk guru Sekolah Dasar.",
+  description: "Asesmen kelancaran membaca nyaring otomatis berbasis web untuk guru Sekolah Dasar.",
 };
 
 export default function RootLayout({
@@ -30,8 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
-      <body className={`${montserrat.variable} ${lexend.variable} antialiased`}>
+    <html lang="id" className={`${montserrat.variable} ${lexend.variable}`}>
+      <body className="antialiased">
         {children}
         <Toaster richColors position="top-center" />
       </body>

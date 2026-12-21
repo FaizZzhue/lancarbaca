@@ -188,4 +188,11 @@ describe("penjajaran dan skor", () => {
     expect(rescore(["benar", "benar"], 0).kcpm).toBe(0);
     expect(rescore(["benar"], Number.NaN).kcpm).toBe(0);
   });
+
+  // 16
+  it("seri dipecahkan dengan kemiripan huruf", () => {
+    const a = align("Dina bangun lebih awal", "dina bangung awal");
+    expect(a.words.map((w) => w.label)).toEqual(["benar", "salah", "terlewat", "benar"]);
+    expect(a.words[1].kataTerbaca).toBe("bangung");
+  });
 });

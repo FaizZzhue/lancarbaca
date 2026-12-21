@@ -23,7 +23,7 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [x] T2.3 Trigger `auth.users` → baris `guru` (nama, sekolah dari metadata pendaftaran)
 - [x] T2.4 Migrasi `0002_rls.sql`: RLS semua tabel sesuai PRD §8
 - [x] T2.5 Fungsi RPC `simpan_sesi(...)` (security definer, hanya service role) untuk insert sesi + detail kata dalam satu transaksi
-- [ ] T2.6 `lib/supabase/` helper client, server, middleware (`@supabase/ssr`); generate tipe DB
+- [x] T2.6 `lib/supabase/` helper client, server, middleware (`@supabase/ssr`); generate tipe DB (tipe DB menyusul setelah proyek Supabase ada)
 - [ ] T2.7 Uji RLS manual: guru B tidak bisa membaca kelas guru A (sudah lulus di PGlite; ulangi di Supabase)
 
 ### T3 Modul penilaian `lib/scoring.ts`
@@ -36,18 +36,19 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 ## Hari 2 — Sen 22 Des · Inti demo: sesi membaca
 
 ### T4 Pengenalan suara
-- [ ] T4.1 `hooks/useSpeechRecognition.ts`: start/stop, final + interim, restart otomatis di `onend` selama aktif
-- [ ] T4.2 Deteksi dukungan peramban → pesan "Gunakan Google Chrome atau Microsoft Edge"
-- [ ] T4.3 Tangani izin mikrofon ditolak dengan pesan + langkah
-- [ ] T4.4 Dialog pemberitahuan privasi (sekali, simpan di `localStorage`)
+- [x] T4.1 `hooks/useSpeechRecognition.ts`: start/stop, final + interim, restart otomatis di `onend` selama aktif
+- [x] T4.2 Deteksi dukungan peramban → pesan "Gunakan Google Chrome atau Microsoft Edge"
+- [x] T4.3 Tangani izin mikrofon ditolak dengan pesan + langkah
+- [x] T4.4 Dialog pemberitahuan privasi (sekali, simpan di `localStorage`)
 
 ### T5 Halaman sesi `sesi/baru`
-- [ ] T5.1 Langkah pilih kelas → siswa → teks (query param untuk "siswa berikutnya")
-- [ ] T5.2 Hitung mundur 3‑2‑1
-- [ ] T5.3 Komponen `ReadingText`: kata besar (Lexend 24–32 px), warna + penanda non-warna, animasi Framer Motion, penanda posisi
-- [ ] T5.4 Timer 60 dtk, tombol Selesai & Batal; `align()` dengan debounce 150 ms
-- [ ] T5.5 Simpan state hasil di klien (context/sessionStorage) lalu ke halaman hasil
-- [ ] T5.6 Uji suara langsung di Chrome desktop (catat temuan)
+- [x] T5.1 Langkah pilih kelas → siswa → teks (query param untuk "siswa berikutnya") — belum diuji dengan data Supabase
+- [x] T5.2 Hitung mundur 3‑2‑1
+- [x] T5.3 Komponen `ReadingText`: kata besar (Lexend 24–32 px), warna + penanda non-warna, animasi Framer Motion, penanda posisi
+- [x] T5.4 Timer 60 dtk, tombol Selesai & Batal; `align()` dengan debounce 150 ms
+- [x] T5.5 Simpan state hasil di klien (context/sessionStorage) lalu ke halaman hasil
+- [ ] T5.6 Uji suara langsung di Chrome desktop & Android lewat /coba (catat temuan) — alur sudah diuji dengan pengenal suara tiruan
+- [x] T5.7 Halaman /coba: sesi membaca tanpa login dengan teks latihan (hasil tidak disimpan)
 
 ## Hari 3 — Sel 23 Des · Hasil, API, auth, deploy
 

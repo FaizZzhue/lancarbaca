@@ -1,0 +1,276 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { Loader2, Mic, Square, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { useSpeechRecognition } from "@/hooks/useSpeechRecognition";
+import { useWakeLock } from "@/hooks/useWakeLock";
+import { align, tokenizeReference } from "@/lib/scoring";
+import { klasifikasiGalatMikrofon, PESAN_GALAT, type JenisGalatSuara } from "@/lib/speech";
+import { cn } from "@/lib/utils";
+import { PrivasiDialog, privasiSudahDisetujui } from "./privasi-dialog";
+import { KeteranganLabel, ReadingText } from "./reading-text";
+
+export interface HasilMembaca {
+  transkrip: string;
+  durasiDetik: number;
+}
+
+interface SesiMembacaProps {
+  judul: string;
+  isi: string;
+  namaSiswa?: string;
+  durasiMaks?: number;
+  onSelesai: (hasil: HasilMembaca) => void;
+  onBatal?: () => void;
+}
+
+type Tahap = "siap" | "hitung-mundur" | "membaca" | "memproses";
+
+const DEBOUNCE_SOROTAN_MS = 150;
+
+async function mintaIzinMikrofon(): Promise<JenisGalatSuara | null> {
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) return "butuh-https";
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream.getTracks().forEach((t) => t.stop());
+    return null;
+  } catch (e) {
+    return klasifikasiGalatMikrofon(e instanceof DOMException ? e.name : "");
+  }
+}
+
+/**
+ * Satu sesi membaca: pemberitahuan privasi → izin mikrofon → hitung mundur 3-2-1 →
+ * teks besar dengan sorotan kata langsung → berhenti otomatis setelah `durasiMaks` detik.
+ */
+export function SesiMembaca({
+  judul,
+  isi,
+  namaSiswa,
+  durasiMaks = 60,
+  onSelesai,
+  onBatal,
+}: SesiMembacaProps) {
+  const speech = useSpeechRecognition();
+  const { start: mulaiDengar, stop: berhentiDengar } = speech;
+  const [tahap, setTahap] = useState<Tahap>("siap");
+  const [hitung, setHitung] = useState(3);
+  const [detik, setDetik] = useState(0);
+  const [galatMulai, setGalatMulai] = useState<JenisGalatSuara | null>(null);
+  const [privasiTerbuka, setPrivasiTerbuka] = useState(false);
+  const mulaiRef = useRef(0);
+  const selesaiRef = useRef(false);
+
+  useWakeLock(tahap === "hitung-mundur" || tahap === "membaca");
+
+  const refTokens = useMemo(() => tokenizeReference(isi), [isi]);
+  const transkripTunda = useDebouncedValue(speech.transkrip, DEBOUNCE_SOROTAN_MS);
+  const alignment = useMemo(() => align(refTokens, transkripTunda), [refTokens, transkripTunda]);
+  const posisiAktif = Math.min(alignment.posisiTerakhir + 1, refTokens.length - 1);
+
+  const galat = galatMulai ?? speech.galat ?? (speech.didukung ? null : "tidak-didukung");
+
+  const lanjutkanMulai = useCallback(async () => {
+    setGalatMulai(null);
+    const g = await mintaIzinMikrofon();
+    if (g) {
+      setGalatMulai(g);
+      return;
+    }
+    setHitung(3);
+    setTahap("hitung-mundur");
+  }, []);
+
+  const mulai = () => {
+    if (privasiSudahDisetujui()) void lanjutkanMulai();
+    else setPrivasiTerbuka(true);
+  };
+
+  const selesai = useCallback(async () => {
+    if (selesaiRef.current) return;
+    selesaiRef.current = true;
+    const durasiDetik = Math.min(
+      durasiMaks,
+      Math.max(1, Math.round((performance.now() - mulaiRef.current) / 10) / 100),
+    );
+    setTahap("memproses");
+    const transkrip = await berhentiDengar();
+    onSelesai({ transkrip, durasiDetik });
+  }, [durasiMaks, onSelesai, berhentiDengar]);
+
+  // Hitung mundur 3-2-1, lalu mulai mendengar.
+  useEffect(() => {
+    if (tahap !== "hitung-mundur") return;
+    if (hitung === 0) {
+      selesaiRef.current = false;
+      mulaiRef.current = performance.now();
+      setDetik(0);
+      if (mulaiDengar()) setTahap("membaca");
+      else setTahap("siap");
+      return;
+    }
+    const id = setTimeout(() => setHitung((h) => h - 1), 1000);
+    return () => clearTimeout(id);
+  }, [tahap, hitung, mulaiDengar]);
+
+  // Penghitung waktu; berhenti otomatis di durasi maksimum.
+  useEffect(() => {
+    if (tahap !== "membaca") return;
+    const id = setInterval(() => {
+      const s = (performance.now() - mulaiRef.current) / 1000;
+      setDetik(s);
+      if (s >= durasiMaks) void selesai();
+    }, 100);
+    return () => clearInterval(id);
+  }, [tahap, durasiMaks, selesai]);
+
+  const batal = async () => {
+    selesaiRef.current = true;
+    await berhentiDengar();
+    onBatal?.();
+  };
+
+  const sisa = Math.max(0, Math.ceil(durasiMaks - detik));
+  const progres = Math.min(100, (detik / durasiMaks) * 100);
+
+  if (tahap === "siap") {
+    return (
+      <Card className="mx-auto w-full max-w-xl">
+        <CardContent className="space-y-6 py-2">
+          <div className="space-y-1 text-center">
+            {namaSiswa && (
+              <p className="text-muted-foreground text-sm">
+                Pembaca: <span className="text-foreground font-semibold">{namaSiswa}</span>
+              </p>
+            )}
+            <h2 className="text-2xl font-bold">{judul}</h2>
+            <p className="text-muted-foreground text-sm">
+              {refTokens.length} kata · {durasiMaks} detik
+            </p>
+          </div>
+          <ol className="text-muted-foreground list-decimal space-y-1 pl-5 text-sm">
+            <li>Letakkan perangkat dekat siswa, di ruangan yang cukup tenang.</li>
+            <li>Setelah hitung mundur, siswa membaca teks dengan suara jelas.</li>
+            <li>Sesi berhenti otomatis setelah {durasiMaks} detik, atau tekan Selesai.</li>
+          </ol>
+          {galat && (
+            <Alert variant="destructive">
+              <AlertTitle>{PESAN_GALAT[galat].judul}</AlertTitle>
+              <AlertDescription>{PESAN_GALAT[galat].isi}</AlertDescription>
+            </Alert>
+          )}
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            {onBatal && (
+              <Button variant="outline" className="h-11 px-5" onClick={onBatal}>
+                Kembali
+              </Button>
+            )}
+            <Button
+              className="h-11 px-6 text-base"
+              onClick={mulai}
+              disabled={!speech.didukung || galat === "tidak-didukung"}
+            >
+              <Mic className="size-5" /> Mulai membaca
+            </Button>
+          </div>
+        </CardContent>
+        <PrivasiDialog
+          open={privasiTerbuka}
+          onOpenChange={setPrivasiTerbuka}
+          onSetuju={() => void lanjutkanMulai()}
+        />
+      </Card>
+    );
+  }
+
+  if (tahap === "hitung-mundur") {
+    return (
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4" role="status">
+        <p className="text-muted-foreground text-lg">Bersiap membaca…</p>
+        <AnimatePresence mode="popLayout">
+          <motion.span
+            key={hitung}
+            initial={{ scale: 0.4, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 1.6, opacity: 0 }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
+            className="text-brand font-heading text-[9rem] leading-none font-extrabold"
+          >
+            {hitung}
+          </motion.span>
+        </AnimatePresence>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto w-full max-w-3xl">
+      <div className="bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky top-0 z-10 -mx-4 mb-4 border-b px-4 py-3 backdrop-blur">
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold">
+              {namaSiswa ? `${namaSiswa} · ` : ""}
+              {judul}
+            </p>
+            <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
+              {tahap === "memproses" ? (
+                <>
+                  <Loader2 className="size-3 animate-spin" /> Menghitung hasil…
+                </>
+              ) : (
+                <>
+                  <span className="bg-brand inline-block size-2 animate-pulse rounded-full" />
+                  Mendengarkan
+                </>
+              )}
+            </p>
+          </div>
+          <div
+            className={cn(
+              "font-heading w-16 text-right text-3xl font-extrabold tabular-nums",
+              sisa <= 10 && "text-brand",
+            )}
+            aria-label={`Sisa waktu ${sisa} detik`}
+          >
+            {sisa}
+          </div>
+          <Button
+            variant="ghost"
+            size="icon-lg"
+            onClick={batal}
+            aria-label="Batalkan sesi"
+            disabled={tahap === "memproses"}
+          >
+            <X />
+          </Button>
+          <Button className="h-11 px-4" onClick={selesai} disabled={tahap === "memproses"}>
+            <Square className="size-4 fill-current" /> Selesai
+          </Button>
+        </div>
+        <div className="bg-secondary mt-3 h-1.5 overflow-hidden rounded-full">
+          <div
+            className="bg-brand h-full rounded-full transition-[width] duration-100 ease-linear"
+            style={{ width: `${progres}%` }}
+          />
+        </div>
+      </div>
+
+      {speech.galat && (
+        <Alert variant="destructive" className="mb-4">
+          <AlertTitle>{PESAN_GALAT[speech.galat].judul}</AlertTitle>
+          <AlertDescription>
+            {PESAN_GALAT[speech.galat].isi} Tekan Selesai untuk melihat hasil sejauh ini.
+          </AlertDescription>
+        </Alert>
+      )}
+
+      <ReadingText words={alignment.words} posisiAktif={posisiAktif} className="px-1 pb-24" />
+      <KeteranganLabel className="mt-2 border-t pt-4" />
+    </div>
+  );
+}
