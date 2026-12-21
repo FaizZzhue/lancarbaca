@@ -18,7 +18,7 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [ ] T1.6 Git init, repo GitHub publik `lancarbaca`, commit awal
 
 ### T2 Supabase
-- [x] T2.1 Buat proyek Supabase, isi `.env.local` (proyek `lancarbaca` di org Faiz, region eu-west-1)
+- [x] T2.1 Buat proyek Supabase, isi `.env.local` (proyek `lancarbaca-sg` di org Faiz, region Singapura; proyek lama di Irlandia dijeda)
 - [x] T2.2 Migrasi `0001_schema.sql`: 6 tabel + `kelas.is_demo`, constraint (jenjang 1–6, label enum), indeks FK, kaskade hapus
 - [x] T2.3 Trigger `auth.users` → baris `guru` (nama, sekolah dari metadata pendaftaran)
 - [x] T2.4 Migrasi `0002_rls.sql`: RLS semua tabel sesuai PRD §8
