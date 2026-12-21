@@ -1,0 +1,130 @@
+# Tasklist — LancarBaca
+
+Turunan dari [PRD.md](PRD.md) v1.0. Centang `[x]` saat selesai. Kode tugas (mis. `T1.3`) dipakai di pesan commit.
+Batas pengumpulan: **Minggu, 28 Desember 2026**.
+
+Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy dan lolos uji asap di produksi.
+
+---
+
+## Hari 1 — Min 21 Des · Fondasi & modul penilaian
+
+### T1 Setup proyek
+- [ ] T1.1 Scaffold Next.js 15 (App Router, TypeScript strict, ESLint, `src/` tidak dipakai, alias `@/*`)
+- [ ] T1.2 Tailwind CSS 4 + shadcn/ui init (button, card, input, label, dialog, select, table, badge, dropdown-menu, sonner, chart)
+- [ ] T1.3 Font: Montserrat (UI) + Lexend (teks bacaan) via `next/font`; token warna `#D10005`, `#1D181F`, status kata
+- [ ] T1.4 Prettier, skrip `lint`, `typecheck`, `test`; Vitest terpasang
+- [ ] T1.5 `.env.example` (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `DEMO_EMAIL`, `DEMO_PASSWORD`)
+- [ ] T1.6 Git init, repo GitHub publik `lancarbaca`, commit awal
+
+### T2 Supabase
+- [ ] T2.1 Buat proyek Supabase (region Singapura), isi `.env.local`
+- [ ] T2.2 Migrasi `0001_schema.sql`: 6 tabel + `kelas.is_demo`, constraint (jenjang 1–6, label enum), indeks FK, kaskade hapus
+- [ ] T2.3 Trigger `auth.users` → baris `guru` (nama, sekolah dari metadata pendaftaran)
+- [ ] T2.4 Migrasi `0002_rls.sql`: RLS semua tabel sesuai PRD §8
+- [ ] T2.5 Fungsi RPC `simpan_sesi(...)` untuk insert sesi + detail kata dalam satu transaksi
+- [ ] T2.6 `lib/supabase/` helper client, server, middleware (`@supabase/ssr`); generate tipe DB
+- [ ] T2.7 Uji RLS manual: guru B tidak bisa membaca kelas guru A
+
+### T3 Modul penilaian `lib/scoring.ts`
+- [ ] T3.1 `normalize()` — huruf kecil, tanda baca, kata ulang, angka 0–100 → kata
+- [ ] T3.2 `align()` — Levenshtein tingkat kata, backtrace utamakan cocok, gabung dua token ("kupu"+"kupu"), label `belum_dibaca`, `insertions`
+- [ ] T3.3 `rescore(labels, durasiDetik)` — KCPM, akurasi, jumlah per label
+- [ ] T3.4 `applyCorrections(alignment, koreksi)`
+- [ ] T3.5 `scoring.test.ts` ≥ 12 kasus (10 dari PRD §7.1 + durasi < 60 dtk + teks acuan berisi kata ulang) — semua lulus
+
+## Hari 2 — Sen 22 Des · Inti demo: sesi membaca
+
+### T4 Pengenalan suara
+- [ ] T4.1 `hooks/useSpeechRecognition.ts`: start/stop, final + interim, restart otomatis di `onend` selama aktif
+- [ ] T4.2 Deteksi dukungan peramban → pesan "Gunakan Google Chrome atau Microsoft Edge"
+- [ ] T4.3 Tangani izin mikrofon ditolak dengan pesan + langkah
+- [ ] T4.4 Dialog pemberitahuan privasi (sekali, simpan di `localStorage`)
+
+### T5 Halaman sesi `sesi/baru`
+- [ ] T5.1 Langkah pilih kelas → siswa → teks (query param untuk "siswa berikutnya")
+- [ ] T5.2 Hitung mundur 3‑2‑1
+- [ ] T5.3 Komponen `ReadingText`: kata besar (Lexend 24–32 px), warna + penanda non-warna, animasi Framer Motion, penanda posisi
+- [ ] T5.4 Timer 60 dtk, tombol Selesai & Batal; `align()` dengan debounce 150 ms
+- [ ] T5.5 Simpan state hasil di klien (context/sessionStorage) lalu ke halaman hasil
+- [ ] T5.6 Uji suara langsung di Chrome desktop (catat temuan)
+
+## Hari 3 — Sel 23 Des · Hasil, API, auth, deploy
+
+### T6 Auth
+- [ ] T6.1 Halaman `masuk` dan `daftar` (nama, sekolah, email, sandi), validasi Zod, pesan galat Bahasa Indonesia
+- [ ] T6.2 Middleware proteksi rute `(app)`, tombol Keluar
+- [ ] T6.3 Layout aplikasi: header/nav (Dasbor, Kelas, Bank Teks, Mulai Asesmen), responsif ponsel
+
+### T7 Hasil & simpan
+- [ ] T7.1 Halaman hasil: KCPM, akurasi, durasi, ringkasan, perbandingan target
+- [ ] T7.2 Koreksi label dengan klik kata (popover benar/salah/terlewat, akses keyboard), skor live
+- [ ] T7.3 Daftar kata salah (acuan → terbaca) dan terlewat
+- [ ] T7.4 `POST /api/sesi`: Zod, ambil teks dari DB, clamp durasi, align → koreksi → rescore → RPC
+- [ ] T7.5 Tombol "Siswa berikutnya" dan "Lihat riwayat"
+- [ ] T7.6 Halaman detail sesi tersimpan (baca-saja) `sesi/[id]/hasil`
+
+### T8 Deploy awal
+- [ ] T8.1 Hubungkan repo ke Vercel, set env, deploy
+- [ ] T8.2 Uji asap produksi: daftar → sesi → simpan, izin mikrofon di HTTPS, Chrome Android
+
+## Hari 4 — Rab 24 Des · Data master
+
+### T9 Kelas & siswa
+- [ ] T9.1 Daftar kelas + tambah/ubah/hapus (target KCPM terisi otomatis untuk jenjang 2/3/4, keterangan "acuan awal")
+- [ ] T9.2 Halaman kelas: daftar siswa + tambah/ubah/hapus, konfirmasi hapus
+- [ ] T9.3 Empty state yang mengarahkan langkah berikutnya
+
+### T10 Bank teks
+- [ ] T10.1 Daftar teks, filter jenjang, lihat isi
+- [ ] T10.2 Tambah/ubah/hapus teks sendiri; jumlah kata otomatis; validasi 20–300 kata, peringatan angka
+- [ ] T10.3 Tulis 8 teks bawaan asli (2× jenjang 1–2, 2× 3–4, 2× 5–6, 2 latihan) sesuai PRD §9
+- [ ] T10.4 Migrasi/seed teks bawaan
+
+## Hari 5 — Kam 25 Des · Dasbor, riwayat, ekspor, data demo
+
+### T11 Dasbor kelas
+- [ ] T11.1 Kartu ringkasan (jumlah siswa, sudah dinilai, rerata KCPM, di bawah target)
+- [ ] T11.2 Grafik batang KCPM per siswa + garis target
+- [ ] T11.3 Daftar siswa di bawah target; label "Data contoh" bila `is_demo`
+
+### T12 Riwayat siswa
+- [ ] T12.1 Grafik garis KCPM & akurasi per tanggal
+- [ ] T12.2 Tabel sesi dengan tautan ke detail
+
+### T13 Ekspor CSV (F9)
+- [ ] T13.1 Route `GET /api/kelas/[id]/ekspor` → CSV (UTF‑8 BOM agar rapi di Excel)
+- [ ] T13.2 Tombol Ekspor di dasbor kelas
+
+### T14 Seed demo
+- [ ] T14.1 `scripts/seed.ts` (service role): akun guru demo, kelas 3 `is_demo` berisi 12 siswa fiktif, 4–6 sesi/siswa dalam 6 minggu dengan tren wajar
+- [ ] T14.2 Jalankan seed di produksi, verifikasi dasbor & grafik
+
+## Hari 6 — Jum 26 Des · Poles & dokumentasi
+
+### T15 Landing & UI
+- [ ] T15.1 Landing: hero, masalah (data PISA/Bank Dunia), cara kerja, manfaat, CTA Masuk/Daftar
+- [ ] T15.2 Audit UI/UX: konsistensi, kontras AA, fokus keyboard, loading & error state
+- [ ] T15.3 Uji menyeluruh di ponsel Android (Chrome) dan Edge desktop
+
+### T16 README & kualitas kode
+- [ ] T16.1 README lengkap sesuai PRD §13 (+ tangkapan layar)
+- [ ] T16.2 `lint`, `typecheck`, `test` bersih; hapus kode mati
+- [ ] T16.3 (Opsional) GitHub Actions: lint + typecheck + test
+
+### T17 P1 (hanya bila P0 beres)
+- [ ] T17.1 Impor siswa dari CSV
+- [ ] T17.2 Mode gelap
+
+## Hari 7 — Sab 27 Des · Materi pengumpulan
+
+### T18 Bahan proposal & demo
+- [ ] T18.1 Tangkapan layar Gambar 5.1–5.6
+- [ ] T18.2 Isi Tabel 5.1 (Hasil Uji Fungsional) — 6 skenario
+- [ ] T18.3 Uji skor vs hitungan manual pada satu teks uji (dokumentasikan)
+- [ ] T18.4 Rekam & unggah video demo YouTube
+- [ ] T18.5 Isi Tautan Karya (website, video, repo, akun demo) di proposal
+- [ ] T18.6 Perbaikan akhir, cek ulang produksi, kumpulkan
+
+## Min 28 Des — Batas pengumpulan
+- [ ] Proposal PDF final, website live/video, repo publik + README terkumpul
