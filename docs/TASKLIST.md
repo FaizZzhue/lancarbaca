@@ -90,8 +90,8 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [x] T11.3 Daftar siswa di bawah target; label "Data contoh" bila `is_demo`
 
 ### T12 Riwayat siswa
-- [ ] T12.1 Grafik garis KCPM & akurasi per tanggal
-- [ ] T12.2 Tabel sesi dengan tautan ke detail
+- [x] T12.1 Grafik garis KCPM & akurasi per tanggal
+- [x] T12.2 Tabel sesi dengan tautan ke detail
 
 ### T13 Ekspor CSV (F9)
 - [ ] T13.1 Route `GET /api/kelas/[id]/ekspor` → CSV (UTF‑8 BOM agar rapi di Excel)

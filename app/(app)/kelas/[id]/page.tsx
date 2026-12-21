@@ -88,9 +88,12 @@ export default async function KelasPage({ params }: { params: Promise<{ id: stri
                 <span className="bg-secondary text-muted-foreground flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold tabular-nums">
                   {s.nomor_absen ?? "–"}
                 </span>
-                <span className="font-reading min-w-0 flex-1 truncate text-base font-medium">
+                <Link
+                  href={`/siswa/${s.id}`}
+                  className="font-reading min-w-0 flex-1 truncate text-base font-medium hover:underline"
+                >
                   {s.nama_panggilan}
-                </span>
+                </Link>
                 <AksiSiswa siswa={s} kelasId={kelas.id} />
               </li>
             ))}
