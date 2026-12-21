@@ -85,9 +85,9 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 ## Hari 5 — Kam 25 Des · Dasbor, riwayat, ekspor, data demo
 
 ### T11 Dasbor kelas
-- [ ] T11.1 Kartu ringkasan (jumlah siswa, sudah dinilai, rerata KCPM, di bawah target)
-- [ ] T11.2 Grafik batang KCPM per siswa + garis target
-- [ ] T11.3 Daftar siswa di bawah target; label "Data contoh" bila `is_demo`
+- [x] T11.1 Kartu ringkasan (jumlah siswa, sudah dinilai, rerata KCPM, di bawah target)
+- [x] T11.2 Grafik batang KCPM per siswa + garis target
+- [x] T11.3 Daftar siswa di bawah target; label "Data contoh" bila `is_demo`
 
 ### T12 Riwayat siswa
 - [ ] T12.1 Grafik garis KCPM & akurasi per tanggal
