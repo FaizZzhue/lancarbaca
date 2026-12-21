@@ -10,28 +10,28 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 ## Hari 1 — Min 21 Des · Fondasi & modul penilaian
 
 ### T1 Setup proyek
-- [ ] T1.1 Scaffold Next.js 15 (App Router, TypeScript strict, ESLint, `src/` tidak dipakai, alias `@/*`)
-- [ ] T1.2 Tailwind CSS 4 + shadcn/ui init (button, card, input, label, dialog, select, table, badge, dropdown-menu, sonner, chart)
-- [ ] T1.3 Font: Montserrat (UI) + Lexend (teks bacaan) via `next/font`; token warna `#D10005`, `#1D181F`, status kata
-- [ ] T1.4 Prettier, skrip `lint`, `typecheck`, `test`; Vitest terpasang
-- [ ] T1.5 `.env.example` (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `DEMO_EMAIL`, `DEMO_PASSWORD`)
+- [x] T1.1 Scaffold Next.js 15 (App Router, TypeScript strict, ESLint, `src/` tidak dipakai, alias `@/*`)
+- [x] T1.2 Tailwind CSS 4 + shadcn/ui init (button, card, input, label, dialog, select, table, badge, dropdown-menu, sonner, chart)
+- [x] T1.3 Font: Montserrat (UI) + Lexend (teks bacaan) via `next/font`; token warna `#D10005`, `#1D181F`, status kata
+- [x] T1.4 Prettier, skrip `lint`, `typecheck`, `test`; Vitest terpasang
+- [x] T1.5 `.env.example` (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `DEMO_EMAIL`, `DEMO_PASSWORD`)
 - [ ] T1.6 Git init, repo GitHub publik `lancarbaca`, commit awal
 
 ### T2 Supabase
 - [ ] T2.1 Buat proyek Supabase (region Singapura), isi `.env.local`
-- [ ] T2.2 Migrasi `0001_schema.sql`: 6 tabel + `kelas.is_demo`, constraint (jenjang 1–6, label enum), indeks FK, kaskade hapus
-- [ ] T2.3 Trigger `auth.users` → baris `guru` (nama, sekolah dari metadata pendaftaran)
-- [ ] T2.4 Migrasi `0002_rls.sql`: RLS semua tabel sesuai PRD §8
-- [ ] T2.5 Fungsi RPC `simpan_sesi(...)` untuk insert sesi + detail kata dalam satu transaksi
+- [x] T2.2 Migrasi `0001_schema.sql`: 6 tabel + `kelas.is_demo`, constraint (jenjang 1–6, label enum), indeks FK, kaskade hapus
+- [x] T2.3 Trigger `auth.users` → baris `guru` (nama, sekolah dari metadata pendaftaran)
+- [x] T2.4 Migrasi `0002_rls.sql`: RLS semua tabel sesuai PRD §8
+- [x] T2.5 Fungsi RPC `simpan_sesi(...)` (security definer, hanya service role) untuk insert sesi + detail kata dalam satu transaksi
 - [ ] T2.6 `lib/supabase/` helper client, server, middleware (`@supabase/ssr`); generate tipe DB
-- [ ] T2.7 Uji RLS manual: guru B tidak bisa membaca kelas guru A
+- [ ] T2.7 Uji RLS manual: guru B tidak bisa membaca kelas guru A (sudah lulus di PGlite; ulangi di Supabase)
 
 ### T3 Modul penilaian `lib/scoring.ts`
-- [ ] T3.1 `normalize()` — huruf kecil, tanda baca, kata ulang, angka 0–100 → kata
-- [ ] T3.2 `align()` — Levenshtein tingkat kata, backtrace utamakan cocok, gabung dua token ("kupu"+"kupu"), label `belum_dibaca`, `insertions`
-- [ ] T3.3 `rescore(labels, durasiDetik)` — KCPM, akurasi, jumlah per label
-- [ ] T3.4 `applyCorrections(alignment, koreksi)`
-- [ ] T3.5 `scoring.test.ts` ≥ 12 kasus (10 dari PRD §7.1 + durasi < 60 dtk + teks acuan berisi kata ulang) — semua lulus
+- [x] T3.1 `normalize()` — huruf kecil, tanda baca, kata ulang, angka 0–100 → kata
+- [x] T3.2 `align()` — Levenshtein tingkat kata, backtrace utamakan cocok, gabung dua token ("kupu"+"kupu"), label `belum_dibaca`, `insertions`
+- [x] T3.3 `rescore(labels, durasiDetik)` — KCPM, akurasi, jumlah per label
+- [x] T3.4 `applyCorrections(alignment, koreksi)`
+- [x] T3.5 `scoring.test.ts` ≥ 12 kasus (10 dari PRD §7.1 + durasi < 60 dtk + teks acuan berisi kata ulang) — semua lulus
 
 ## Hari 2 — Sen 22 Des · Inti demo: sesi membaca
 
