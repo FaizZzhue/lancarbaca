@@ -281,7 +281,7 @@ Tambahan dari handoff: `kelas.is_demo` untuk label "Data contoh". Baris `guru` d
 - F10: riwayat siswa demo menghasilkan bintang dan lencana beragam, termasuk Naik Terus dan Capai Target pada beberapa siswa. Kartu Bintang Kelas menghitung bulan berjalan dan Paling Berkembang 30 hari terakhir, jadi **seed dijalankan ulang menjelang penjurian dan sebelum final 10 Januari 2027** agar tidak kosong.
 
 ## 10. Persyaratan non-fungsional
-- **Peramban:** Chrome & Edge (desktop dan Android). Peramban lain dapat membuka aplikasi, tetapi sesi membaca menampilkan pesan dukungan.
+- **Peramban:** sesi membaca sudah dicoba dengan suara asli di Chrome desktop, Chrome Android (Oppo F9), dan Safari iPhone (iPhone 13). Edge belum diuji. Firefox belum didukung: aplikasi dapat dibuka, tetapi sesi membaca menampilkan pesan dukungan.
 - **Responsif:** nyaman di ponsel Android 360 px ke atas; layar sesi membaca diutamakan untuk mode potret.
 - **Aksesibilitas:** kontras WCAG AA; status kata punya penanda selain warna; navigasi keyboard pada koreksi kata; label ARIA pada kontrol.
 - **Kinerja:** pembaruan sorotan terasa langsung (debounce 150 ms, `align` < 10 ms untuk teks ≤ 200 kata).
@@ -330,7 +330,7 @@ README.md
 - **Nada:** bersih, hangat, profesional untuk guru; layar baca minim gangguan untuk anak.
 
 ## 13. README (dinilai)
-Deskripsi + tangkapan layar, tautan demo, akun demo, fitur, tech stack, cara menjalankan lokal (clone, `.env.local`, migrasi, seed, `npm run dev`), cara menjalankan uji, penjelasan algoritma penilaian, batasan (Chrome/Edge, akurasi ASR pada suara anak), nama tim.
+Deskripsi + tangkapan layar, tautan demo, akun demo, fitur, tech stack, cara menjalankan lokal (clone, `.env.local`, migrasi, seed, `npm run dev`), cara menjalankan uji, penjelasan algoritma penilaian, batasan (dukungan peramban, akurasi ASR pada suara anak), nama tim.
 
 ## 14. Risiko dan mitigasi
 | Risiko | Mitigasi |

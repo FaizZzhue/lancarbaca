@@ -9,7 +9,7 @@ Siswa membaca teks selama 60 detik di depan laptop atau ponsel. LancarBaca mende
 
 **Aplikasi:** <https://lancarbaca.vercel.app>
 
-- **Tanpa akun:** buka [mode coba](https://lancarbaca.vercel.app/coba) di Google Chrome atau Microsoft Edge, izinkan mikrofon, lalu bacakan teksnya.
+- **Tanpa akun:** buka [mode coba](https://lancarbaca.vercel.app/coba) di Google Chrome (laptop atau Android) atau Safari (iPhone), izinkan mikrofon, lalu bacakan teksnya.
 - **Akun demo:** `demo@lancarbaca.test`, berisi kelas 3A dengan 12 siswa fiktif dan riwayat 6 minggu.
 - **Akun sendiri:** [daftar sebagai guru](https://lancarbaca.vercel.app/daftar), langsung aktif tanpa konfirmasi email.
 
@@ -77,8 +77,13 @@ Semuanya dihitung dari sesi yang tersimpan di server ([`lib/gamifikasi.ts`](lib/
 
 Sesi membaca membutuhkan Web Speech API dan koneksi internet:
 
-- ✅ Google Chrome dan Microsoft Edge, desktop maupun Android
-- ⚠️ Firefox dan Safari dapat membuka aplikasi, tetapi sesi membaca akan menampilkan pesan bahwa peramban belum didukung
+| Peramban                | Sesi membaca                                                                      |
+| ----------------------- | --------------------------------------------------------------------------------- |
+| Google Chrome (desktop) | ✅ Sudah dicoba dengan suara asli                                                 |
+| Google Chrome (Android) | ✅ Sudah dicoba dengan suara asli di Oppo F9                                      |
+| Safari (iPhone)         | ✅ Sudah dicoba dengan suara asli di iPhone 13                                    |
+| Microsoft Edge          | ⚠️ Belum diuji                                                                    |
+| Firefox                 | ❌ Belum didukung; aplikasi dapat dibuka, tetapi sesi membaca tidak dapat dimulai |
 
 Mikrofon hanya dapat dipakai di `https://` atau `localhost`.
 
