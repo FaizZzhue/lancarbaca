@@ -2,7 +2,14 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { galatPerKolom, pesanGalatAuth, skemaDaftar, skemaMasuk, tujuanAman } from "@/lib/auth";
+import {
+  galatDaftar,
+  galatPerKolom,
+  pesanGalatAuth,
+  skemaDaftar,
+  skemaMasuk,
+  tujuanAman,
+} from "@/lib/auth";
 import type { StatusForm } from "@/lib/form";
 import { createClient } from "@/lib/supabase/server";
 
@@ -59,12 +66,12 @@ export async function daftar(_: StatusForm, fd: FormData): Promise<StatusForm> {
       emailRedirectTo: `${asal}/auth/konfirmasi`,
     },
   });
-  if (error) return { galat: pesanGalatAuth(error.code), nilai };
+  if (error) return { ...galatDaftar(error.code), nilai };
 
   // Bila konfirmasi email aktif, Supabase tidak memberi galat untuk email yang sudah
   // terdaftar, tetapi mengembalikan pengguna tanpa identitas.
   if (data.user && data.user.identities?.length === 0) {
-    return { galat: pesanGalatAuth("user_already_exists"), nilai };
+    return { ...galatDaftar("user_already_exists"), nilai };
   }
   if (!data.session) {
     return {

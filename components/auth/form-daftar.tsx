@@ -6,6 +6,7 @@ import { useActionState } from "react";
 import { daftar } from "@/app/(auth)/actions";
 import type { StatusForm } from "@/lib/form";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { GalatForm } from "@/components/galat-form";
 import { Button } from "@/components/ui/button";
 import { Kolom } from "@/components/kolom";
 
@@ -29,11 +30,7 @@ export function FormDaftar() {
 
   return (
     <form action={aksi} className="space-y-4" noValidate>
-      {status.galat && (
-        <Alert variant="destructive" role="alert">
-          <AlertDescription>{status.galat}</AlertDescription>
-        </Alert>
-      )}
+      <GalatForm status={status} />
       <Kolom
         label="Nama lengkap"
         name="nama"

@@ -1,5 +1,6 @@
 /** Bagian murni autentikasi: validasi form, tujuan pengalihan yang aman, dan pesan galat. */
 import { z } from "zod";
+import type { StatusForm } from "./form";
 
 export const BERANDA_APLIKASI = "/dasbor";
 
@@ -51,6 +52,17 @@ export function galatPerKolom(error: z.ZodError): Record<string, string> {
   return out;
 }
 
+/** Status form untuk kode galat pendaftaran; email ganda juga ditandai di kolomnya. */
+export function galatDaftar(kode: string | undefined): StatusForm {
+  const galat = pesanGalatAuth(kode);
+  if (kode !== "user_already_exists" && kode !== "email_exists") return { galat };
+  return {
+    galat,
+    galatKolom: { email: "Email sudah terdaftar." },
+    tautan: { href: "/masuk", label: "Ke halaman masuk" },
+  };
+}
+
 /** Kode galat Supabase Auth → pesan Bahasa Indonesia. */
 export function pesanGalatAuth(kode: string | undefined): string {
   switch (kode) {
@@ -60,7 +72,7 @@ export function pesanGalatAuth(kode: string | undefined): string {
       return "Email belum dikonfirmasi. Buka tautan konfirmasi yang dikirim ke email Anda.";
     case "user_already_exists":
     case "email_exists":
-      return "Email sudah terdaftar. Silakan masuk.";
+      return "Email ini sudah terdaftar, jadi akun baru tidak dibuat. Masuk dengan kata sandi akun yang sudah ada.";
     case "weak_password":
       return "Kata sandi terlalu lemah. Gunakan minimal 8 karakter dengan kombinasi huruf dan angka.";
     case "over_email_send_rate_limit":

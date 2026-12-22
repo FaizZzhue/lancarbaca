@@ -5,22 +5,17 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { masuk } from "@/app/(auth)/actions";
 import type { StatusForm } from "@/lib/form";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { GalatForm } from "@/components/galat-form";
 import { Button } from "@/components/ui/button";
 import { Kolom } from "@/components/kolom";
 
 export function FormMasuk({ lanjut, pesanAwal }: { lanjut?: string; pesanAwal?: string }) {
   const [status, aksi, menunggu] = useActionState<StatusForm, FormData>(masuk, {});
-  const galat = status.galat ?? (status.galatKolom ? undefined : pesanAwal);
 
   return (
     <form action={aksi} className="space-y-4" noValidate>
       {lanjut && <input type="hidden" name="lanjut" value={lanjut} />}
-      {galat && (
-        <Alert variant="destructive" role="alert">
-          <AlertDescription>{galat}</AlertDescription>
-        </Alert>
-      )}
+      <GalatForm status={status} pesanAwal={status.galatKolom ? undefined : pesanAwal} />
       <Kolom
         label="Email"
         name="email"

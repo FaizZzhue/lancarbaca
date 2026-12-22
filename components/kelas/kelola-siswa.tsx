@@ -5,7 +5,6 @@ import { useActionState, useEffect, useRef, useState, useTransition } from "reac
 import { toast } from "sonner";
 import { hapusSiswa, tambahSiswa, ubahSiswa } from "@/app/(app)/kelas/actions";
 import { Kolom } from "@/components/kolom";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -17,6 +16,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { GalatForm } from "@/components/galat-form";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -47,11 +47,7 @@ export function FormTambahSiswa({ kelasId, kosong }: { kelasId: string; kosong: 
   return (
     <form ref={form} action={aksi} className="space-y-3" noValidate>
       <input type="hidden" name="kelas_id" value={kelasId} />
-      {status.galat && (
-        <Alert variant="destructive" role="alert">
-          <AlertDescription>{status.galat}</AlertDescription>
-        </Alert>
-      )}
+      <GalatForm status={status} />
       <div className="space-y-1.5">
         <Label htmlFor="daftar-siswa">Nama panggilan siswa</Label>
         <Textarea
@@ -135,11 +131,7 @@ function IsiUbahSiswa({
     <form onSubmit={kirimTanpaReset(aksi, mulai)} className="space-y-4" noValidate>
       <input type="hidden" name="id" value={siswa.id} />
       <input type="hidden" name="kelas_id" value={kelasId} />
-      {status.galat && (
-        <Alert variant="destructive" role="alert">
-          <AlertDescription>{status.galat}</AlertDescription>
-        </Alert>
-      )}
+      <GalatForm status={status} />
       <Kolom
         label="Nama panggilan"
         name="nama_panggilan"

@@ -5,7 +5,7 @@ import { useActionState, useEffect, useState, useTransition } from "react";
 import { toast } from "sonner";
 import { buatKelas, ubahKelas } from "@/app/(app)/kelas/actions";
 import { Kolom } from "@/components/kolom";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { GalatForm } from "@/components/galat-form";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -91,11 +91,7 @@ function IsiForm({ kelas, tutup }: { kelas?: KelasForm; tutup: () => void }) {
   return (
     <form onSubmit={kirimTanpaReset(aksi, mulai)} className="space-y-4" noValidate>
       {kelas && <input type="hidden" name="id" value={kelas.id} />}
-      {status.galat && (
-        <Alert variant="destructive" role="alert">
-          <AlertDescription>{status.galat}</AlertDescription>
-        </Alert>
-      )}
+      <GalatForm status={status} />
       <Kolom
         label="Nama kelas"
         name="nama_kelas"

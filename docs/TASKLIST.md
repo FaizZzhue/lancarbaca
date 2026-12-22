@@ -75,7 +75,7 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 ### T8 Deploy awal
 
 - [x] T8.1 Hubungkan repo ke Vercel, set env, deploy
-- [ ] T8.2 Uji asap produksi: daftar → sesi → simpan, izin mikrofon di HTTPS, Chrome Android — simpan, dasbor, riwayat, CSV, dan sesi suara di ponsel sudah; tinggal daftar akun
+- [x] T8.2 Uji asap produksi: daftar → sesi → simpan, izin mikrofon di HTTPS, Chrome Android
 
 ## Hari 4 — Rab 24 Des · Data master
 

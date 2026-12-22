@@ -5,6 +5,7 @@ import { useActionState, useState, useTransition } from "react";
 import { simpanTeks } from "@/app/(app)/teks/actions";
 import { Kolom } from "@/components/kolom";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { GalatForm } from "@/components/galat-form";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
@@ -40,11 +41,7 @@ export function FormTeks({ teks }: { teks?: TeksForm }) {
   return (
     <form onSubmit={kirimTanpaReset(aksi, mulai)} className="space-y-5" noValidate>
       {teks && <input type="hidden" name="id" value={teks.id} />}
-      {status.galat && (
-        <Alert variant="destructive" role="alert">
-          <AlertDescription>{status.galat}</AlertDescription>
-        </Alert>
-      )}
+      <GalatForm status={status} />
       <div className="grid gap-4 sm:grid-cols-[1fr_12rem]">
         <Kolom
           label="Judul"

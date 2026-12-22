@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   butuhMasuk,
+  galatDaftar,
   galatPerKolom,
   khususTamu,
   pesanGalatAuth,
@@ -49,5 +50,13 @@ describe("validasi daftar", () => {
   it("memetakan kode galat Supabase", () => {
     expect(pesanGalatAuth("invalid_credentials")).toBe("Email atau kata sandi salah.");
     expect(pesanGalatAuth("tidak_dikenal")).toMatch(/kendala/);
+  });
+
+  it("menolak email ganda dengan jelas dan menawarkan halaman masuk", () => {
+    const s = galatDaftar("user_already_exists");
+    expect(s.galat).toMatch(/akun baru tidak dibuat/);
+    expect(s.galatKolom?.email).toBe("Email sudah terdaftar.");
+    expect(s.tautan?.href).toBe("/masuk");
+    expect(galatDaftar("weak_password").tautan).toBeUndefined();
   });
 });

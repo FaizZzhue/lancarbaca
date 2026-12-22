@@ -3,6 +3,8 @@ export interface StatusForm {
   /** Aksi berhasil; form boleh ditutup/dikosongkan. Berubah tiap kali agar efek terpicu. */
   ok?: number;
   galat?: string;
+  /** Langkah lanjutan yang ditawarkan di bawah pesan galat. */
+  tautan?: { href: string; label: string };
   galatKolom?: Record<string, string>;
   info?: string;
   /** Nilai yang diketik pengguna, dikembalikan agar form tidak kosong setelah galat. */
