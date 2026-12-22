@@ -7,7 +7,19 @@ Siswa membaca teks selama 60 detik di depan laptop atau ponsel. LancarBaca mende
 > Karya Tim **Dak Lemak Eror**, Universitas Multi Data Palembang, untuk IT Competition 2026 cabang Web Development.
 > Achmad Faiz Yudha Ramadhan · Wasilah Maulia
 
-Tautan aplikasi dan akun demo untuk juri akan ditambahkan di sini setelah aplikasi dipasang di Vercel.
+**Aplikasi:** <https://lancarbaca.vercel.app>
+
+- **Tanpa akun:** buka [mode coba](https://lancarbaca.vercel.app/coba) di Google Chrome atau Microsoft Edge, izinkan mikrofon, lalu bacakan teksnya.
+- **Akun demo:** `demo@lancarbaca.test`, berisi kelas 3A dengan 12 siswa fiktif dan riwayat 6 minggu.
+- **Akun sendiri:** [daftar sebagai guru](https://lancarbaca.vercel.app/daftar), langsung aktif tanpa konfirmasi email.
+
+![Dasbor kelas: rerata KCPM, grafik KCPM per siswa, dan daftar siswa yang perlu perhatian](docs/gambar/dasbor.jpg)
+
+| Hasil sesi                                                                                                | Riwayat siswa                                                                      |
+| --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| ![Hasil sesi: KCPM, akurasi, dan teks dengan kata benar, salah, dan terlewat](docs/gambar/hasil-sesi.jpg) | ![Riwayat siswa: grafik KCPM dan akurasi tiap sesi](docs/gambar/riwayat-siswa.jpg) |
+
+Semua nama siswa pada gambar adalah data contoh.
 
 ## Fitur
 
@@ -156,7 +168,7 @@ hooks/useSpeechRecognition.ts     pembungkus Web Speech API
 lib/scoring.ts                    normalisasi, penjajaran, skor
 lib/supabase/                     klien Supabase untuk peramban dan server
 supabase/migrations/              skema, RLS, fungsi, data bawaan
-docs/                             PRD dan daftar tugas
+docs/                             PRD, daftar tugas, dan gambar README
 ```
 
 Dokumen perencanaan: [docs/PRD.md](docs/PRD.md) dan [docs/TASKLIST.md](docs/TASKLIST.md).
