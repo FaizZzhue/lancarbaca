@@ -104,7 +104,7 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 ## Hari 6 — Jum 26 Des · Poles & dokumentasi
 
 ### T15 Landing & UI
-- [ ] T15.1 Landing: hero, masalah (data PISA/Bank Dunia), cara kerja, manfaat, CTA Masuk/Daftar
+- [x] T15.1 Landing: hero, masalah (data PISA/Bank Dunia), cara kerja, manfaat, CTA Masuk/Daftar
 - [ ] T15.2 Audit UI/UX: konsistensi, kontras AA, fokus keyboard, loading & error state
 - [ ] T15.3 Uji menyeluruh di ponsel Android (Chrome) dan Edge desktop
 

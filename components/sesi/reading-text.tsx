@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { LABEL_KOREKSI, type Label, type LabelKoreksi, type RefToken } from "@/lib/scoring";
+import { GAYA_LABEL, NAMA_LABEL } from "@/lib/gaya-kata";
 import { cn } from "@/lib/utils";
 
 export interface KataTampil extends RefToken {
@@ -11,25 +12,6 @@ export interface KataTampil extends RefToken {
   dikoreksiGuru?: boolean;
   kataTerbaca?: string | null;
 }
-
-export const NAMA_LABEL: Record<Label, string> = {
-  benar: "benar",
-  salah: "salah",
-  terlewat: "terlewat",
-  belum_dibaca: "belum dibaca",
-};
-
-/**
- * Gaya per status. Setiap status punya penanda selain warna (aksesibilitas):
- * benar = garis bawah tipis, salah = garis bawah bergelombang, terlewat = dicoret.
- */
-export const GAYA_LABEL: Record<Label, string> = {
-  benar: "text-word-benar underline decoration-word-benar/50 decoration-2 underline-offset-[0.3em]",
-  salah:
-    "text-word-salah underline decoration-wavy decoration-word-salah decoration-2 underline-offset-[0.3em]",
-  terlewat: "text-word-terlewat line-through decoration-word-terlewat decoration-2",
-  belum_dibaca: "text-foreground",
-};
 
 interface ReadingTextProps {
   words: KataTampil[];
