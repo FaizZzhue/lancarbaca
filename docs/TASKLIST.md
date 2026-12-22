@@ -154,7 +154,7 @@ Pengelompokan "Hari 1–7" di bawah adalah rencana awal; P0 selesai lebih cepat.
   - [x] Kartu Bintang Kelas + ubah target, kartu Paling Berkembang
   - [x] Papan proyektor `/kelas/[id]/papan`, hanya guru pemilik
 - [x] T19.5 Perbarui `seed-demo.ts`: bintang dan lencana beragam, termasuk Naik Terus dan Capai Target
-- [ ] T19.6 README (fitur, aturan bintang, migrasi) sudah; tinggal deploy dan cek di ponsel
+- [x] T19.6 README (fitur, aturan bintang, migrasi), deploy, cek di ponsel (tim, 22 Des)
 
 ### T20 Laporan orang tua (F11, PRD §7.10)
 
@@ -167,7 +167,7 @@ Pengelompokan "Hari 1–7" di bawah adalah rencana awal; P0 selesai lebih cepat.
   - [x] Pesan seragam untuk tautan tidak berlaku; `noindex`, `no-store`, `no-referrer`; metadata tanpa nama siswa
   - [x] Bot pratinjau tidak memperbarui `terakhir_dibuka`
 - [x] T20.4 Teks privasi: landing page ("terlihat oleh gurunya saja"), dialog privasi, README; tabel migrasi README
-- [ ] T20.5 Deploy dan uji produksi di ponsel: buka tanpa login, kirim lewat WhatsApp, cabut lalu buka lagi
+- [x] T20.5 Deploy dan uji produksi di ponsel: buka tanpa login, kirim lewat WhatsApp, cabut lalu buka lagi (tim, 22 Des)
 
 ### T21 Pojok Baca (F12, **opsional**, PRD §7.11)
 
@@ -188,7 +188,7 @@ Hanya bila T19 dan T20 lolos uji produksi. Bila belum mulai pada 26 Des, tulis s
 - [ ] T18.4 Rekam & unggah video demo YouTube
 - [ ] T18.5 Isi Tautan Karya (website, video, repo, akun demo) di proposal — website dan repo sudah diisi, menunggu video dan akun demo
 - [ ] T18.6 Perbaikan akhir, jalankan ulang `seed:demo`, cek ulang produksi, kumpulkan
-- [ ] T18.7 Bahan F10–F11: Gambar 5.7 (layar perayaan), Gambar 5.8 (laporan orang tua ukuran ponsel), tiga skenario baru Tabel 5.1, catatan cara uji
+- [x] T18.7 Bahan F10–F11: Gambar 5.7 (layar perayaan), Gambar 5.8 (laporan orang tua ukuran ponsel), tiga skenario baru Tabel 5.1, catatan cara uji
 - [ ] T18.8 Sebelum final 10 Januari 2027: jalankan ulang `seed:demo` agar kartu bulanan dan 30 hari terisi
 
 ## Sen 28 Des — Batas pengumpulan
