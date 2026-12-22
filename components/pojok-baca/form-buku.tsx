@@ -77,7 +77,7 @@ function Isian({ awal, selesai }: { awal: Awal; selesai: () => void }) {
       <GalatForm status={status} />
       <Kolom label="Judul" name="judul" defaultValue={awal.judul} galat={galat.judul} />
       <Kolom
-        label="Penulis (opsional)"
+        label="Penulis dan ilustrator (opsional)"
         name="penulis"
         defaultValue={awal.penulis ?? ""}
         galat={galat.penulis}
@@ -128,7 +128,7 @@ function Isian({ awal, selesai }: { awal: Awal; selesai: () => void }) {
         type="url"
         defaultValue={awal.sampul_url ?? ""}
         galat={galat.sampul_url}
-        petunjuk="Kosongkan untuk memakai sampul bawaan."
+        petunjuk="Klik kanan sampul di situs sumber, lalu Salin alamat gambar. Kosongkan untuk sampul bawaan."
       />
       <Kolom
         label="Lisensi (opsional)"

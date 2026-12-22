@@ -6,6 +6,7 @@ import {
   petakanOpenLibrary,
   saringBuku,
   skemaBuku,
+  tautanLisensi,
 } from "./buku";
 
 const form = {
@@ -126,6 +127,15 @@ describe("skemaBuku", () => {
       expect(kolomGalat({ tautan_baca })).toEqual(["tautan_baca"]);
     }
     expect(kolomGalat({ sampul_url: "https://contoh.com/a.jpg" })).toEqual(["sampul_url"]);
+    expect(kolomGalat({ sampul_url: "https://storage.googleapis.com/lain/a.png" })).toEqual([
+      "sampul_url",
+    ]);
+  });
+  it("mengganti sampul kecil Let's Read dengan gambar aslinya", () => {
+    const asli = "https://storage.googleapis.com/lets-read-asia/assets/images/a.png";
+    const kecil = `https://letsread-images.hamropatro.com/x=/300x400/smart/${asli}`;
+    expect(skemaBuku.parse({ ...form, sampul_url: kecil }).sampul_url).toBe(asli);
+    expect(skemaBuku.parse({ ...form, sampul_url: asli }).sampul_url).toBe(asli);
   });
 });
 
@@ -144,4 +154,14 @@ it("saringBuku memakai rentang jenjang dan kata pada judul atau penulis", () => 
   expect(saringBuku(buku, { jenjang: null, cari: " LINA bola" })).toEqual([buku[0]]);
   expect(labelJenjang(1, 2)).toBe("Kelas 1–2");
   expect(labelJenjang(3, 3)).toBe("Kelas 3");
+});
+
+it("tautanLisensi hanya mengenali lisensi Creative Commons", () => {
+  expect(tautanLisensi("CC BY-NC-ND 4.0")).toBe(
+    "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.id",
+  );
+  expect(tautanLisensi("CC-BY-NC-4.0")).toBe(
+    "https://creativecommons.org/licenses/by-nc/4.0/deed.id",
+  );
+  expect(tautanLisensi("Domain publik (AS)")).toBeNull();
 });

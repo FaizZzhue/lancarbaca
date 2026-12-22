@@ -12,8 +12,12 @@ import {
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { LompatKonten } from "@/components/lompat-konten";
+import { SampulBuku } from "@/components/pojok-baca/sampul-buku";
+import { KepalaSitus } from "@/components/situs/kepala-situs";
 import { Button } from "@/components/ui/button";
+import { labelJenjang } from "@/lib/buku";
 import { GAYA_LABEL } from "@/lib/gaya-kata";
+import { ambilBuku } from "@/lib/koleksi-buku";
 import type { Label } from "@/lib/scoring";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -26,59 +30,17 @@ export default async function Beranda() {
   return (
     <div className="flex min-h-dvh flex-col">
       <LompatKonten />
-      <Kepala masuk={masuk} />
+      <KepalaSitus masuk={masuk} />
       <main id="konten" tabIndex={-1} className="flex-1 outline-none">
         <Hero masuk={masuk} />
         <Masalah />
         <CaraKerja />
         <Manfaat />
+        <PojokBaca />
         <Ajakan masuk={masuk} />
       </main>
       <Kaki />
     </div>
-  );
-}
-
-function Kepala({ masuk }: { masuk: boolean }) {
-  return (
-    <header className="bg-background/90 sticky top-0 z-30 border-b backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4">
-        <Logo />
-        <nav aria-label="Bagian halaman" className="hidden gap-1 text-sm md:flex">
-          {[
-            ["#masalah", "Masalah"],
-            ["#cara-kerja", "Cara kerja"],
-            ["#manfaat", "Manfaat"],
-          ].map(([href, label]) => (
-            <a
-              key={href}
-              href={href}
-              className="text-muted-foreground hover:text-foreground rounded-md px-3 py-2"
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-2">
-          {masuk ? (
-            <Button asChild>
-              <Link href="/dasbor">
-                Buka dasbor <ArrowRight />
-              </Link>
-            </Button>
-          ) : (
-            <>
-              <Button asChild variant="ghost">
-                <Link href="/masuk">Masuk</Link>
-              </Button>
-              <Button asChild className="hidden sm:inline-flex">
-                <Link href="/daftar">Daftar gratis</Link>
-              </Button>
-            </>
-          )}
-        </div>
-      </div>
-    </header>
   );
 }
 
@@ -359,6 +321,51 @@ function Manfaat() {
           ))}
         </ul>
       </div>
+    </section>
+  );
+}
+
+/** Cuplikan katalog buku; dilewati bila koleksinya kosong atau gagal dimuat. */
+async function PojokBaca() {
+  const buku = (await ambilBuku().catch(() => [])).filter((b) => b.sampul_url).slice(0, 4);
+  if (buku.length === 0) return null;
+  return (
+    <section
+      id="pojok-baca"
+      aria-labelledby="judul-pojok-baca"
+      className="mx-auto w-full max-w-6xl scroll-mt-16 space-y-10 px-4 pt-16 md:pt-20"
+    >
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-3">
+          <Judul id="judul-pojok-baca" kecil="Pojok Baca">
+            Buku cerita gratis untuk latihan di rumah.
+          </Judul>
+          <p className="text-muted-foreground max-w-2xl">
+            Anak dan orang tua bisa langsung memilih buku tanpa akun. Bukunya dibaca di situs
+            sumber.
+          </p>
+        </div>
+        <Button asChild variant="outline" size="lg" className="h-12 px-6 text-base">
+          <Link href="/pojok-baca">
+            Lihat semua buku <ArrowRight />
+          </Link>
+        </Button>
+      </div>
+      <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {buku.map((b) => (
+          <li key={b.id} className="bg-card space-y-3 rounded-2xl border p-3 sm:p-4">
+            <SampulBuku judul={b.judul} url={b.sampul_url} />
+            <div>
+              <h3 className="font-heading font-bold">{b.judul}</h3>
+              {b.penulis && <p className="text-muted-foreground text-xs">{b.penulis}</p>}
+              <p className="text-muted-foreground mt-1 text-xs">
+                {labelJenjang(b.jenjang_min, b.jenjang_maks)}
+                {b.lisensi && ` · ${b.lisensi}`}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

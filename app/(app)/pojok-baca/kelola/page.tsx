@@ -7,13 +7,13 @@ import { FormBuku } from "@/components/pojok-baca/form-buku";
 import { HapusBuku } from "@/components/pojok-baca/hapus-buku";
 import { Button } from "@/components/ui/button";
 import { labelJenjang, SUMBER_BUKU } from "@/lib/buku";
-import { ambilKoleksi } from "../data";
+import { adminBuku, ambilBuku } from "@/lib/koleksi-buku";
 
 export const metadata: Metadata = { title: "Kelola Pojok Baca" };
 
 export default async function KelolaPojokBacaPage() {
-  const { buku, admin } = await ambilKoleksi();
-  if (!admin) notFound();
+  if (!(await adminBuku())) notFound();
+  const buku = await ambilBuku();
 
   return (
     <main className="mx-auto w-full max-w-4xl space-y-8 px-4 py-8">

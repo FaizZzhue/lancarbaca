@@ -28,6 +28,8 @@ describe("rute", () => {
     expect(butuhMasuk("/sesi/baru")).toBe(true);
     expect(butuhMasuk("/dasbor")).toBe(true);
     expect(butuhMasuk("/coba")).toBe(false);
+    expect(butuhMasuk("/pojok-baca")).toBe(false);
+    expect(butuhMasuk("/pojok-baca/kelola")).toBe(true);
     expect(butuhMasuk("/kelasku")).toBe(false);
     expect(khususTamu("/masuk")).toBe(true);
     expect(khususTamu("/")).toBe(false);

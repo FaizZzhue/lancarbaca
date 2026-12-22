@@ -42,7 +42,8 @@ export async function simpanBuku(_: StatusForm, fd: FormData): Promise<StatusFor
     : await supabase.from("koleksi_buku").insert({ ...isi, id_sumber }, { count: "exact" });
   if (error?.code === "23505") return { galat: "Buku ini sudah ada di koleksi." };
   if (error || count === 0) return { galat: "Gagal menyimpan buku. Hanya admin yang bisa." };
-  revalidatePath("/pojok-baca", "layout");
+  revalidatePath("/pojok-baca");
+  revalidatePath("/pojok-baca/kelola");
   return { ok: Date.now() };
 }
 
@@ -53,6 +54,7 @@ export async function hapusBuku(id: string): Promise<StatusForm> {
     .delete({ count: "exact" })
     .eq("id", id);
   if (error || count === 0) return { galat: "Gagal menghapus buku. Coba lagi." };
-  revalidatePath("/pojok-baca", "layout");
+  revalidatePath("/pojok-baca");
+  revalidatePath("/pojok-baca/kelola");
   return { ok: Date.now() };
 }

@@ -232,7 +232,7 @@ Bintang dan lencana **dihitung di server dari `sesi_asesmen` yang tersimpan**, t
 ### 7.11 Pojok Baca (F12, opsional)
 Menu katalog buku anak, **bukan bagian asesmen**. Aplikasi hanya menyimpan data buku; buku dibaca di situs sumber. Isi buku tidak diunggah, diunduh, atau disalin.
 - **Sumber:** Google Books API (route server, `GOOGLE_BOOKS_API_KEY` hanya di server, `filter=full` atau `partial`), Open Library API (hasil disimpan, tidak dipanggil setiap halaman dibuka; kontak pada `User-Agent` diambil dari env), Let's Read (diisi manual oleh admin, sampul hanya bila lisensinya mengizinkan).
-- **`/pojok-baca`:** kartu buku, filter jenjang, pencarian judul, tombol "Baca di <sumber>" di tab baru dengan `rel="noopener noreferrer"`.
+- **`/pojok-baca`:** terbuka tanpa login dan ditampilkan di halaman depan; kartu buku, filter jenjang, pencarian judul, tombol "Baca di <sumber>" di tab baru dengan `rel="noopener noreferrer"`.
 - **`/pojok-baca/kelola`:** khusus admin; cari lalu tambah, form manual, ubah, hapus.
 - **Admin:** kolom `guru.is_admin`, hanya dapat diubah lewat SQL atau service role.
 - **Data awal:** 8–12 buku yang tautannya benar-benar dibuka. Jangan mengarang judul atau tautan. Terisi 12 buku (11 Let's Read, 1 Open Library); Google Books menyusul bila kunci API tersedia.
@@ -270,7 +270,7 @@ Tambahan dari handoff: `kelas.is_demo` untuk label "Data contoh". Baris `guru` d
 
 **RLS tambahan:**
 - `tautan_ortu`: SELECT, INSERT, UPDATE hanya bila rantai siswa → kelas berakhir pada `guru_id = auth.uid()`; UPDATE dibatasi pada kolom `dicabut_pada`. Tanpa akses `anon`. Indeks pada `siswa_id`; indeks unik parsial menjamin satu tautan yang belum dicabut per siswa.
-- `koleksi_buku`: SELECT untuk guru yang masuk; INSERT, UPDATE, DELETE hanya admin.
+- `koleksi_buku`: SELECT untuk umum (kolom katalog saja) dan guru yang masuk; INSERT, UPDATE, DELETE hanya admin.
 - **Penting untuk F12:** kebijakan `guru: ubah profil sendiri` yang ada sekarang mengizinkan guru mengubah semua kolom barisnya. Sebelum `is_admin` ditambahkan, izin UPDATE harus dibatasi pada `nama` dan `sekolah`, supaya guru tidak dapat menjadikan dirinya admin.
 
 **Target KCPM bawaan:** kelas 2 = 66, kelas 3 = 81, kelas 4 = 122 (Kusumaningtyas dkk., 2025). Jenjang lain kosong. Diisi otomatis saat guru membuat kelas jenjang 2/3/4, tetap dapat diubah.
@@ -312,7 +312,7 @@ app/(app)/dasbor, kelas/[id], siswa/[id], teks, sesi/baru, sesi/[id]/hasil
 app/(app)/sesi/[id]/perayaan          F10 layar perayaan
 app/(app)/kelas/[id]/papan            F10 papan proyektor
 app/laporan/[token]                   F11 laporan orang tua (publik)
-app/(app)/pojok-baca, pojok-baca/kelola   F12 opsional
+app/(katalog)/pojok-baca, app/(app)/pojok-baca/kelola   F12
 app/api/sesi/route.ts                 terima transkrip + durasi + koreksi, hitung ulang, simpan
 lib/gamifikasi.ts, lib/laporan-ortu.ts    F10, F11 (+ uji)
 lib/scoring.ts (+ scoring.test.ts)    normalisasi, align, rescore

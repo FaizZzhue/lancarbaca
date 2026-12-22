@@ -14,6 +14,21 @@ export const SUMBER_BUKU: Readonly<Record<SumberBuku, { label: string; host: rea
     },
   };
 const HOST_SAMPUL = ["covers.openlibrary.org", "books.google.com", "books.googleusercontent.com"];
+/** Gambar asli Let's Read. Penyimpanan ini dipakai banyak pihak, jadi foldernya ikut diperiksa. */
+const SAMPUL_LETS_READ = /^https:\/\/storage\.googleapis\.com\/lets-read-[a-z.-]+\//;
+
+/**
+ * "Salin alamat gambar" di Let's Read memberi versi kecil yang terpotong. Lisensinya meminta
+ * gambar utuh, jadi alamatnya diganti ke gambar asli yang tercantum di dalamnya.
+ */
+export function sampulAsli(url: string): string {
+  const m = url.match(
+    /^https:\/\/letsread-images\.hamropatro\.com\/.*https?:\/\/(storage\.googleapis\.com\/lets-read-.+)$/,
+  );
+  return m ? `https://${m[1]}` : url;
+}
+const sampulDiizinkan = (url: string) =>
+  hostDiizinkan(url, HOST_SAMPUL) || SAMPUL_LETS_READ.test(url);
 
 export interface Buku {
   id: string;
@@ -167,7 +182,7 @@ export const skemaBuku = z
       .trim()
       .min(1, "Tautan wajib diisi.")
       .max(500, "Tautan terlalu panjang."),
-    sampul_url: opsional(500, "Tautan sampul"),
+    sampul_url: opsional(500, "Tautan sampul").transform((s) => s && sampulAsli(s)),
     lisensi: opsional(100, "Lisensi"),
     deskripsi_singkat: opsional(500, "Deskripsi"),
   })
@@ -187,11 +202,12 @@ export const skemaBuku = z
         message: `Tautan harus diawali https:// dan berasal dari ${s.host.join(" atau ")}.`,
       });
     }
-    if (b.sampul_url && !hostDiizinkan(b.sampul_url, HOST_SAMPUL)) {
+    if (b.sampul_url && !sampulDiizinkan(b.sampul_url)) {
       ctx.addIssue({
         code: "custom",
         path: ["sampul_url"],
-        message: "Sampul hanya dari Open Library atau Google Books. Kosongkan untuk sampul bawaan.",
+        message:
+          "Salin alamat gambar sampul dari Let's Read, Open Library, atau Google Books. Kosongkan untuk sampul bawaan.",
       });
     }
   });
@@ -210,3 +226,9 @@ export function saringBuku<
 
 export const labelJenjang = (min: number, maks: number) =>
   min === maks ? `Kelas ${min}` : `Kelas ${min}–${maks}`;
+
+/** Halaman lisensi Creative Commons untuk teks seperti "CC BY-NC-ND 4.0"; null bila bukan CC. */
+export function tautanLisensi(lisensi: string): string | null {
+  const m = lisensi.trim().match(/^CC[ -](BY(?:-NC)?(?:-ND|-SA)?)[ -](\d\.\d)$/i);
+  return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/deed.id` : null;
+}

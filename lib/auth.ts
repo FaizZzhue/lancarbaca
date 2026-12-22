@@ -10,7 +10,7 @@ export const RUTE_TERLINDUNGI = [
   "/kelas",
   "/siswa",
   "/teks",
-  "/pojok-baca",
+  "/pojok-baca/kelola",
   "/sesi",
 ] as const;
 /** Rute yang tidak perlu dibuka lagi bila sudah masuk. */

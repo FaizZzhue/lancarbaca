@@ -15,7 +15,7 @@ const warna = (judul: string) =>
 export function SampulBuku({ judul, url }: { judul: string; url: string | null }) {
   if (url) {
     return (
-      <div className="bg-muted flex aspect-[16/9] items-center justify-center overflow-hidden rounded-lg">
+      <div className="bg-muted flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg">
         {/* eslint-disable-next-line @next/next/no-img-element -- sampul dari domain luar, tidak disalin ke server kami */}
         <img
           src={url}
@@ -31,7 +31,7 @@ export function SampulBuku({ judul, url }: { judul: string; url: string | null }
     <div
       aria-hidden="true"
       className={cn(
-        "flex aspect-[16/9] flex-col items-center justify-center gap-3 rounded-lg p-4 text-center",
+        "flex aspect-[4/3] flex-col items-center justify-center gap-3 rounded-lg p-4 text-center",
         warna(judul),
       )}
     >

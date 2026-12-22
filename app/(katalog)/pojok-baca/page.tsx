@@ -6,10 +6,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { labelJenjang, saringBuku, SUMBER_BUKU } from "@/lib/buku";
+import { labelJenjang, saringBuku, tautanLisensi, SUMBER_BUKU } from "@/lib/buku";
 import { JENJANG } from "@/lib/kelas";
+import { adminBuku, ambilBuku } from "@/lib/koleksi-buku";
 import { cn } from "@/lib/utils";
-import { ambilKoleksi } from "./data";
 
 export const metadata: Metadata = { title: "Pojok Baca" };
 
@@ -21,7 +21,7 @@ export default async function PojokBacaPage({
   const sp = await searchParams;
   const jenjang = JENJANG.find((j) => String(j) === sp.jenjang) ?? null;
   const cari = (typeof sp.cari === "string" ? sp.cari : "").trim().slice(0, 100);
-  const { buku: semua, admin } = await ambilKoleksi();
+  const [semua, admin] = await Promise.all([ambilBuku(), adminBuku()]);
   const buku = saringBuku(semua, { jenjang, cari });
 
   const tautan = (j: number | null) => {
@@ -125,7 +125,11 @@ export default async function PojokBacaPage({
                 {b.penulis && <p className="text-muted-foreground text-sm">{b.penulis}</p>}
                 {b.deskripsi_singkat && <p className="pt-1 text-sm">{b.deskripsi_singkat}</p>}
               </div>
-              {b.lisensi && <p className="text-muted-foreground text-xs">Lisensi: {b.lisensi}</p>}
+              {b.lisensi && (
+                <p className="text-muted-foreground text-xs">
+                  Lisensi: <Lisensi teks={b.lisensi} />
+                </p>
+              )}
               <Button asChild className="h-11 w-full">
                 <a href={b.tautan_baca} target="_blank" rel="noopener noreferrer">
                   Baca di {SUMBER_BUKU[b.sumber].label}
@@ -138,5 +142,15 @@ export default async function PojokBacaPage({
         </ul>
       )}
     </main>
+  );
+}
+
+function Lisensi({ teks }: { teks: string }) {
+  const url = tautanLisensi(teks);
+  if (!url) return teks;
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className="underline">
+      {teks}
+    </a>
   );
 }

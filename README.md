@@ -68,7 +68,7 @@ Semuanya dihitung dari sesi yang tersimpan di server ([`lib/gamifikasi.ts`](lib/
 
 ## Pojok Baca
 
-Menu tambahan di luar asesmen, berisi 12 buku awal dari [Let's Read](https://www.letsreadasia.org) dan [Open Library](https://openlibrary.org) / Internet Archive. LancarBaca hanya menyimpan data buku (judul, penulis, jenjang, lisensi, tautan). Isi buku tidak diunggah atau disalin; guru dan siswa membacanya di situs sumber. Buku tanpa sampul berlisensi terbuka memakai sampul bawaan.
+Menu tambahan di luar asesmen, terbuka untuk umum di [`/pojok-baca`](https://lancarbaca.vercel.app/pojok-baca) tanpa akun. Isinya 12 buku awal dari [Let's Read](https://www.letsreadasia.org) dan [Open Library](https://openlibrary.org) / Internet Archive. LancarBaca hanya menyimpan data buku (judul, penulis, jenjang, lisensi, tautan). Isi buku tidak diunggah atau disalin; guru dan siswa membacanya di situs sumber. Sampul ditampilkan utuh dari situs sumber beserta nama pembuat dan lisensinya; buku tanpa sampul memakai sampul bawaan.
 
 Koleksi diubah oleh admin di `/pojok-baca/kelola`: mencari di Open Library atau Google Books, atau mengisi manual. Tautan hanya diterima dari situs sumber yang dikenal. Admin diangkat lewat SQL Editor Supabase, tidak dari aplikasi:
 
@@ -81,7 +81,7 @@ where id = (select id from auth.users where email = 'email-admin@contoh.id');
 
 - **Tanpa rekaman audio.** Yang disimpan hanya transkrip teks dan label tiap kata. Saat sesi berjalan, suara siswa diproses oleh layanan pengenalan suara peramban: milik Google di Chrome dan milik Apple di Safari. Hal ini dijelaskan kepada guru sebelum sesi pertama.
 - **Data siswa minimal:** hanya nama panggilan dan nomor absen. Siswa tidak membuat akun.
-- **Row Level Security** aktif di semua tabel: guru hanya dapat melihat kelas, siswa, sesi, dan teks miliknya sendiri. Koleksi Pojok Baca dapat dibaca semua guru, tetapi hanya admin yang dapat mengubahnya.
+- **Row Level Security** aktif di semua tabel: guru hanya dapat melihat kelas, siswa, sesi, dan teks miliknya sendiri. Koleksi Pojok Baca dapat dibaca umum, tetapi hanya admin yang dapat mengubahnya.
 - **Laporan orang tua hanya terbuka bila guru membagikannya.** Tautannya berisi token acak 32 byte; basis data hanya menyimpan hash SHA-256-nya. Satu tautan membuka laporan satu siswa, berlaku 7, 30, atau 90 hari, dan bisa dicabut kapan saja. Nomor absen, transkrip, teks lengkap, dan data siswa lain tidak ditampilkan, dan halamannya tidak diindeks mesin pencari.
 - **Kunci rahasia Supabase hanya di server.** Kunci ini dipakai untuk menyimpan sesi lewat fungsi basis data yang hanya boleh dijalankan server dan untuk membaca laporan orang tua setelah tautannya terbukti sah, dan tidak pernah dikirim ke peramban.
 
@@ -136,6 +136,7 @@ Jalankan berkas di [`supabase/migrations/`](supabase/migrations) **berurutan** d
 | `20261222000003_tautan_ortu.sql`           | Tautan laporan orang tua: hash token, masa berlaku, RLS, dan izin per kolom  |
 | `20261222000004_pojok_baca.sql`            | Koleksi buku, peran admin, dan pembatasan kolom profil yang bisa diubah guru |
 | `20261222000005_buku_awal.sql`             | 12 buku awal Pojok Baca                                                      |
+| `20261222000006_pojok_baca_umum.sql`       | Akses baca Pojok Baca untuk umum dan sampul buku awal                        |
 
 Jika memakai Supabase CLI, cukup jalankan `supabase link` lalu `supabase db push`.
 
@@ -195,7 +196,8 @@ app/
   (app)/dasbor                    dasbor kelas
   (app)/kelas, kelas/[id]         kelola kelas dan siswa
   (app)/teks                      bank teks
-  (app)/pojok-baca                katalog buku; pojok-baca/kelola khusus admin
+  (katalog)/pojok-baca            katalog buku, terbuka tanpa akun
+  (app)/pojok-baca/kelola         kelola katalog (admin)
   (app)/sesi/baru                 pilih siswa dan teks, sesi 60 detik
   (app)/sesi/hasil                periksa, koreksi, simpan
   (app)/sesi/[id]/hasil           hasil tersimpan (baca saja)
