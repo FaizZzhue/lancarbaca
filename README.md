@@ -67,7 +67,7 @@ Semuanya dihitung dari sesi yang tersimpan di server ([`lib/gamifikasi.ts`](lib/
 
 ## Privasi dan keamanan
 
-- **Tanpa rekaman audio.** Yang disimpan hanya transkrip teks dan label tiap kata. Saat sesi berjalan, pengenalan suara Google Chrome memproses suara di server Google. Hal ini dijelaskan kepada guru sebelum sesi pertama.
+- **Tanpa rekaman audio.** Yang disimpan hanya transkrip teks dan label tiap kata. Saat sesi berjalan, suara siswa diproses oleh layanan pengenalan suara peramban: milik Google di Chrome dan milik Apple di Safari. Hal ini dijelaskan kepada guru sebelum sesi pertama.
 - **Data siswa minimal:** hanya nama panggilan dan nomor absen. Siswa tidak membuat akun.
 - **Row Level Security** aktif di semua tabel: guru hanya dapat melihat kelas, siswa, sesi, dan teks miliknya sendiri.
 - **Laporan orang tua hanya terbuka bila guru membagikannya.** Tautannya berisi token acak 32 byte; basis data hanya menyimpan hash SHA-256-nya. Satu tautan membuka laporan satu siswa, berlaku 7, 30, atau 90 hari, dan bisa dicabut kapan saja. Nomor absen, transkrip, teks lengkap, dan data siswa lain tidak ditampilkan, dan halamannya tidak diindeks mesin pencari.
@@ -200,5 +200,5 @@ Dokumen perencanaan: [docs/PRD.md](docs/PRD.md) dan [docs/TASKLIST.md](docs/TASK
 
 - Hasil pengenalan suara bergantung pada kejelasan suara, kebisingan ruangan, dan mikrofon. Karena itu guru selalu memeriksa dan dapat mengoreksi label kata sebelum menyimpan.
 - Pengenalan suara peramban dilatih terutama dengan suara orang dewasa, sehingga akurasinya pada suara anak, lafal daerah, atau bacaan yang terbata-bata bisa lebih rendah.
-- Pengenalan suara di Chrome membutuhkan koneksi internet.
+- Pengenalan suara membutuhkan koneksi internet.
 - Penilaian hanya mencakup ketepatan dan kecepatan. Prosodi (intonasi, jeda) dan pemahaman bacaan belum dinilai.

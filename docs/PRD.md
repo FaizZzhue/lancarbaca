@@ -137,7 +137,7 @@ Akurasi     = jumlahBenar / (benar + salah + terlewat) × 100%   (0 bila penyebu
 - `SpeechRecognition || webkitSpeechRecognition`, `continuous = true`, `interimResults = true`, `lang = "id-ID"`.
 - Selama timer berjalan, mulai ulang otomatis di `onend` (Chrome berhenti saat hening).
 - Transkrip berjalan = gabungan hasil final + interim terbaru. `align()` dijalankan dengan debounce ±150 ms setiap transkrip berubah.
-- API tidak tersedia → pesan "Gunakan Google Chrome atau Microsoft Edge" dan tombol Mulai dinonaktifkan.
+- API tidak tersedia → pesan "Gunakan Google Chrome di laptop atau Android, atau Safari di iPhone" dan tombol Mulai dinonaktifkan.
 - Izin mikrofon ditolak → pesan jelas dengan langkah mengaktifkan izin.
 - Pemberitahuan privasi sebelum sesi pertama (disimpan di `localStorage` bila sudah disetujui): suara diproses oleh layanan pengenalan suara peramban; LancarBaca tidak menyimpan rekaman suara.
 

@@ -46,8 +46,9 @@ export function PrivasiDialog({
           <AlertDialogDescription asChild>
             <div className="space-y-2 text-left">
               <p>
-                LancarBaca memakai fitur pengenalan suara bawaan peramban. Di Google Chrome, suara
-                siswa diproses oleh layanan pengenalan suara peramban untuk diubah menjadi teks.
+                LancarBaca memakai fitur pengenalan suara bawaan peramban. Suara siswa diproses oleh
+                layanan pengenalan suara itu (milik Google di Chrome, milik Apple di Safari) untuk
+                diubah menjadi teks.
               </p>
               <p>
                 <strong>LancarBaca tidak menyimpan rekaman suara.</strong> Yang disimpan hanya teks
