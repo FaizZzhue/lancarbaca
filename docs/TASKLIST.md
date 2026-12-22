@@ -177,7 +177,7 @@ Hanya bila T19 dan T20 lolos uji produksi. Bila belum mulai pada 26 Des, tulis s
 - [x] T21.2 Route pencarian Google Books dan Open Library (kunci API dari tim, hanya di server) — Google Books aktif setelah `GOOGLE_BOOKS_API_KEY` diisi
 - [x] T21.3 Halaman katalog dan kelola, menu navigasi
 - [x] T21.4 Seed 12 buku yang halamannya sudah dibuka satu per satu
-- [ ] T21.5 Angkat satu akun admin lewat SQL, lalu coba tambah, ubah, dan hapus buku
+- [x] T21.5 Angkat satu akun admin lewat SQL, lalu coba tambah, ubah, dan hapus buku
 
 ## Hari 7 — Min 27 Des · Materi pengumpulan
 
