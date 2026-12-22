@@ -138,11 +138,11 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 
 ### T18 Bahan proposal & demo
 
-- [ ] T18.1 Tangkapan layar Gambar 5.1–5.6
-- [ ] T18.2 Isi Tabel 5.1 (Hasil Uji Fungsional) — 6 skenario
-- [ ] T18.3 Uji skor vs hitungan manual pada satu teks uji (dokumentasikan)
+- [x] T18.1 Tangkapan layar Gambar 5.1–5.6
+- [x] T18.2 Isi Tabel 5.1 (Hasil Uji Fungsional) — 6 skenario
+- [x] T18.3 Uji skor vs hitungan manual pada satu teks uji (dokumentasikan)
 - [ ] T18.4 Rekam & unggah video demo YouTube
-- [ ] T18.5 Isi Tautan Karya (website, video, repo, akun demo) di proposal
+- [ ] T18.5 Isi Tautan Karya (website, video, repo, akun demo) di proposal — website dan repo sudah diisi, menunggu video dan akun demo
 - [ ] T18.6 Perbaikan akhir, cek ulang produksi, kumpulkan
 
 ## Min 28 Des — Batas pengumpulan
