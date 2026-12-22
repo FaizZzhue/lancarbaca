@@ -120,7 +120,7 @@ export function klasifikasiGalatMikrofon(nama: string): JenisGalatSuara {
 export const PESAN_GALAT: Record<JenisGalatSuara, { judul: string; isi: string }> = {
   "tidak-didukung": {
     judul: "Peramban belum didukung",
-    isi: "Gunakan Google Chrome di laptop atau Android, atau Safari di iPhone, untuk menjalankan sesi membaca.",
+    isi: "Gunakan Chrome atau Edge di laptop, Chrome di Android, atau Safari di iPhone untuk menjalankan sesi membaca.",
   },
   "izin-ditolak": {
     judul: "Izin mikrofon ditolak",

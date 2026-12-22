@@ -77,7 +77,7 @@ function Hero({ masuk }: { masuk: boolean }) {
             </Button>
           </div>
           <p className="text-muted-foreground text-sm">
-            Gratis · Tanpa rekaman suara · Berjalan di Chrome dan Safari iPhone
+            Gratis · Tanpa rekaman suara · Berjalan di Chrome, Edge, dan Safari iPhone
           </p>
         </div>
         <ContohSesi />

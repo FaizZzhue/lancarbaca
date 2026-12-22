@@ -4,7 +4,7 @@ Turunan dari [PRD.md](PRD.md) v1.1. Centang `[x]` saat selesai. Kode tugas (mis.
 Batas pengumpulan: **Senin, 28 Desember 2026**.
 
 Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy dan lolos uji asap di produksi.
-Fitur tambahan berurutan T19 → T20 → T21, dan tidak boleh menggeser tugas wajib yang tersisa: T5.6, T15.3, T16, T18.4–T18.6.
+Fitur tambahan berurutan T19 → T20 → T21, dan tidak boleh menggeser tugas wajib yang tersisa: T16, T18.4–T18.6.
 Pengelompokan "Hari 1–7" di bawah adalah rencana awal; P0 selesai lebih cepat. Jadwal sisa ada di PRD §15.
 
 ---
@@ -54,7 +54,7 @@ Pengelompokan "Hari 1–7" di bawah adalah rencana awal; P0 selesai lebih cepat.
 - [x] T5.3 Komponen `ReadingText`: kata besar (Lexend 24–32 px), warna + penanda non-warna, animasi Framer Motion, penanda posisi
 - [x] T5.4 Timer 60 dtk, tombol Selesai & Batal; `align()` dengan debounce 150 ms
 - [x] T5.5 Simpan state hasil di klien (context/sessionStorage) lalu ke halaman hasil
-- [ ] T5.6 Uji suara langsung di Chrome desktop & Android lewat /coba (catat temuan) — suara asli sudah dicoba di Chrome desktop dan HP (22 Des); tinggal pastikan HP-nya Android + Chrome dan catat temuannya
+- [x] T5.6 Uji suara langsung di Chrome desktop & Android — suara asli lancar di Chrome desktop, Edge desktop, Chrome Android (Oppo F9), dan Safari iPhone (iPhone 13), 22 Des
 - [x] T5.7 Halaman /coba: sesi membaca tanpa login dengan teks latihan (hasil tidak disimpan)
 
 ## Hari 3 — Rab 23 Des · Hasil, API, auth, deploy
@@ -123,7 +123,7 @@ Pengelompokan "Hari 1–7" di bawah adalah rencana awal; P0 selesai lebih cepat.
 
 - [x] T15.1 Landing: hero, masalah (data PISA/Bank Dunia), cara kerja, manfaat, CTA Masuk/Daftar
 - [x] T15.2 Audit UI/UX: konsistensi, kontras AA, fokus keyboard, loading & error state
-- [ ] T15.3 Uji menyeluruh di ponsel Android (Chrome) dan Edge desktop
+- [x] T15.3 Uji menyeluruh di ponsel Android (Chrome) dan Edge desktop
 
 ### T16 README & kualitas kode
 

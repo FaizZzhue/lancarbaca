@@ -79,7 +79,7 @@ where id = (select id from auth.users where email = 'email-admin@contoh.id');
 
 ## Privasi dan keamanan
 
-- **Tanpa rekaman audio.** Yang disimpan hanya transkrip teks dan label tiap kata. Saat sesi berjalan, suara siswa diproses oleh layanan pengenalan suara peramban: milik Google di Chrome dan milik Apple di Safari. Hal ini dijelaskan kepada guru sebelum sesi pertama.
+- **Tanpa rekaman audio.** Yang disimpan hanya transkrip teks dan label tiap kata. Saat sesi berjalan, suara siswa diproses oleh layanan pengenalan suara peramban: milik Google di Chrome, Microsoft di Edge, dan Apple di Safari. Hal ini dijelaskan kepada guru sebelum sesi pertama.
 - **Data siswa minimal:** hanya nama panggilan dan nomor absen. Siswa tidak membuat akun.
 - **Row Level Security** aktif di semua tabel: guru hanya dapat melihat kelas, siswa, sesi, dan teks miliknya sendiri. Koleksi Pojok Baca dapat dibaca umum, tetapi hanya admin yang dapat mengubahnya.
 - **Laporan orang tua hanya terbuka bila guru membagikannya.** Tautannya berisi token acak 32 byte; basis data hanya menyimpan hash SHA-256-nya. Satu tautan membuka laporan satu siswa, berlaku 7, 30, atau 90 hari, dan bisa dicabut kapan saja. Nomor absen, transkrip, teks lengkap, dan data siswa lain tidak ditampilkan, dan halamannya tidak diindeks mesin pencari.
@@ -89,13 +89,13 @@ where id = (select id from auth.users where email = 'email-admin@contoh.id');
 
 Sesi membaca membutuhkan Web Speech API dan koneksi internet:
 
-| Peramban                | Sesi membaca                                                                      |
-| ----------------------- | --------------------------------------------------------------------------------- |
-| Google Chrome (desktop) | ✅ Sudah dicoba dengan suara asli                                                 |
-| Google Chrome (Android) | ✅ Sudah dicoba dengan suara asli di Oppo F9                                      |
-| Safari (iPhone)         | ✅ Sudah dicoba dengan suara asli di iPhone 13                                    |
-| Microsoft Edge          | ⚠️ Belum diuji                                                                    |
-| Firefox                 | ❌ Belum didukung; aplikasi dapat dibuka, tetapi sesi membaca tidak dapat dimulai |
+| Peramban                 | Sesi membaca                                                                      |
+| ------------------------ | --------------------------------------------------------------------------------- |
+| Google Chrome (desktop)  | ✅ Sudah dicoba dengan suara asli                                                 |
+| Google Chrome (Android)  | ✅ Sudah dicoba dengan suara asli di Oppo F9                                      |
+| Safari (iPhone)          | ✅ Sudah dicoba dengan suara asli di iPhone 13                                    |
+| Microsoft Edge (desktop) | ✅ Sudah dicoba dengan suara asli                                                 |
+| Firefox                  | ❌ Belum didukung; aplikasi dapat dibuka, tetapi sesi membaca tidak dapat dimulai |
 
 Mikrofon hanya dapat dipakai di `https://` atau `localhost`.
 

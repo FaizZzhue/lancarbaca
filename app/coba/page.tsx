@@ -11,7 +11,7 @@ export default function CobaPage() {
         <h1 className="text-3xl font-extrabold sm:text-4xl">Coba sesi membaca 60 detik</h1>
         <p className="text-muted-foreground max-w-2xl">
           Pilih teks, izinkan mikrofon, lalu bacakan teks dengan suara jelas. Hasil mode coba tidak
-          disimpan. Gunakan Google Chrome di laptop atau Android, atau Safari di iPhone.
+          disimpan. Gunakan Chrome atau Edge di laptop, Chrome di Android, atau Safari di iPhone.
         </p>
       </header>
       <CobaClient />

@@ -75,7 +75,7 @@ Prioritas jenjang: kelas 2–4. Seluruh antarmuka berbahasa Indonesia.
 - Mode gelap.
 
 ### 5.3 Fitur tambahan (22 Des 2026)
-Dikerjakan berurutan: F10, F11, lalu F12. Tidak boleh menggeser tugas wajib yang tersisa (T5.6, T15.3, T16, T18.4–T18.6).
+Dikerjakan berurutan: F10, F11, lalu F12. Tidak boleh menggeser tugas wajib yang tersisa (T16, T18.4–T18.6).
 
 | # | Fitur | Ringkas | Status |
 |---|---|---|---|
@@ -282,7 +282,7 @@ Tambahan dari handoff: `kelas.is_demo` untuk label "Data contoh". Baris `guru` d
 - F10: riwayat siswa demo menghasilkan bintang dan lencana beragam, termasuk Naik Terus dan Capai Target pada beberapa siswa. Kartu Bintang Kelas menghitung bulan berjalan dan Paling Berkembang 30 hari terakhir, jadi **seed dijalankan ulang menjelang penjurian dan sebelum final 10 Januari 2027** agar tidak kosong.
 
 ## 10. Persyaratan non-fungsional
-- **Peramban:** sesi membaca sudah dicoba dengan suara asli di Chrome desktop, Chrome Android (Oppo F9), dan Safari iPhone (iPhone 13). Edge belum diuji. Firefox belum didukung: aplikasi dapat dibuka, tetapi sesi membaca menampilkan pesan dukungan.
+- **Peramban:** sesi membaca sudah dicoba dengan suara asli di Chrome desktop, Edge desktop, Chrome Android (Oppo F9), dan Safari iPhone (iPhone 13). Firefox belum didukung: aplikasi dapat dibuka, tetapi sesi membaca menampilkan pesan dukungan.
 - **Responsif:** nyaman di ponsel Android 360 px ke atas; layar sesi membaca diutamakan untuk mode potret.
 - **Aksesibilitas:** kontras WCAG AA; status kata punya penanda selain warna; navigasi keyboard pada koreksi kata; label ARIA pada kontrol.
 - **Kinerja:** pembaruan sorotan terasa langsung (debounce 150 ms, `align` < 10 ms untuk teks ≤ 200 kata).
