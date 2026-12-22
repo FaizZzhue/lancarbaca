@@ -87,7 +87,13 @@ export function pisahkanHasil(results: ArrayLike<SpeechResultLike>): {
 }
 
 export type JenisGalatSuara =
-  "tidak-didukung" | "izin-ditolak" | "tidak-ada-mikrofon" | "butuh-https" | "jaringan" | "lainnya";
+  | "tidak-didukung"
+  | "izin-ditolak"
+  | "layanan-menolak"
+  | "tidak-ada-mikrofon"
+  | "butuh-https"
+  | "jaringan"
+  | "lainnya";
 
 /** Kode galat SpeechRecognition → jenis galat; null untuk galat yang aman diabaikan. */
 export function klasifikasiGalat(kode: string): JenisGalatSuara | null {
@@ -125,6 +131,10 @@ export const PESAN_GALAT: Record<JenisGalatSuara, { judul: string; isi: string }
   "izin-ditolak": {
     judul: "Izin mikrofon ditolak",
     isi: "Klik ikon gembok di samping alamat situs, izinkan Mikrofon, lalu muat ulang halaman.",
+  },
+  "layanan-menolak": {
+    judul: "Pengenalan suara belum bisa dimulai",
+    isi: "Izin situs sudah ada, tetapi layanan suara di perangkat ini masih menolak. Tutup tab atau aplikasi lain yang memakai mikrofon, lalu coba lagi. Bila tetap gagal di Android, izinkan Mikrofon untuk aplikasi Google di pengaturan HP.",
   },
   "tidak-ada-mikrofon": {
     judul: "Mikrofon tidak ditemukan",

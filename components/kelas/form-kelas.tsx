@@ -88,7 +88,7 @@ function IsiForm({ kelas, tutup }: { kelas?: KelasForm; tutup: () => void }) {
     ? "Pilih jenjang dulu untuk melihat acuan."
     : acuan
       ? `Acuan awal kelas ${jenjang}: ${acuan} KCPM (Kusumaningtyas dkk., 2025). Boleh diubah.`
-      : `Belum ada acuan untuk kelas ${jenjang}. Isi sesuai kebijakan sekolah, atau kosongkan.`;
+      : `Belum ada acuan untuk kelas ${jenjang}. Kosongkan dulu, lalu tetapkan setelah melihat hasil beberapa sesi pertama siswa.`;
 
   return (
     <form onSubmit={kirimTanpaReset(aksi, mulai)} className="space-y-4" noValidate>

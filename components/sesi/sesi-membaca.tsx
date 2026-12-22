@@ -60,7 +60,11 @@ export function SesiMembaca({
 }: SesiMembacaProps) {
   const speech = useSpeechRecognition();
   const { start: mulaiDengar, stop: berhentiDengar } = speech;
-  const [tahap, setTahap] = useState<Tahap>("siap");
+  const [tahapDipilih, setTahap] = useState<Tahap>("siap");
+  // Mikrofon gagal sebelum ada kata yang terdengar: kembali ke layar siap, bukan menilai nol.
+  const gagalMulai = tahapDipilih === "membaca" && speech.galat !== null && speech.transkrip === "";
+  const tahap: Tahap = gagalMulai ? "siap" : tahapDipilih;
+  const menyambung = speech.status === "menyambung" && speech.transkrip === "";
   const [hitung, setHitung] = useState(3);
   const [detik, setDetik] = useState(0);
   const [galatMulai, setGalatMulai] = useState<JenisGalatSuara | null>(null);
@@ -135,12 +139,14 @@ export function SesiMembaca({
   useEffect(() => {
     if (tahap !== "membaca") return;
     const id = setInterval(() => {
+      // Waktu siswa belum berjalan selama mikrofon belum tersambung.
+      if (menyambung) mulaiRef.current = performance.now();
       const s = (performance.now() - mulaiRef.current) / 1000;
       setDetik(s);
       if (s >= durasiMaks) void selesai();
     }, 100);
     return () => clearInterval(id);
-  }, [tahap, durasiMaks, selesai]);
+  }, [tahap, durasiMaks, selesai, menyambung]);
 
   // Berhenti otomatis bila kata terakhir sudah terbaca. Durasi dihitung sampai kata terakhir,
   // bukan sampai jeda tunggu berakhir. Bila transkrip berubah lagi, penghitung diulang.
@@ -181,6 +187,9 @@ export function SesiMembaca({
             <li>
               Sesi berhenti otomatis saat teks selesai dibaca atau setelah {durasiMaks} detik. Guru
               juga dapat menekan Selesai.
+            </li>
+            <li>
+              Teks tidak harus selesai dibaca. Yang dinilai hanya kata yang sempat dibaca siswa.
             </li>
           </ol>
           {galat && (
@@ -251,6 +260,11 @@ export function SesiMembaca({
                 <>
                   <Loader2 className="size-3 animate-spin" />
                   {teksTuntas ? "Teks selesai dibaca, menghitung hasil…" : "Menghitung hasil…"}
+                </>
+              ) : menyambung ? (
+                <>
+                  <Loader2 className="size-3 animate-spin" />
+                  Menyambungkan mikrofon, tunggu sebentar…
                 </>
               ) : (
                 <>
