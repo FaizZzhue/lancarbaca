@@ -2,8 +2,10 @@ import { ArrowRight, History } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BarisBintang } from "@/components/gamifikasi/bintang";
 import { HasilRingkas } from "@/components/sesi/hasil-ringkas";
 import { Button } from "@/components/ui/button";
+import { bintangPerSesi, type SesiSkor } from "@/lib/gamifikasi";
 import { skorTersimpan, susunKataTersimpan, type DetailKataBaris } from "@/lib/sesi-simpan";
 import { createClient } from "@/lib/supabase/server";
 
@@ -28,7 +30,8 @@ export default async function HasilTersimpanPage({ params }: { params: Promise<{
     .from("sesi_asesmen")
     .select(
       `id, tanggal, durasi_detik, kcpm, akurasi, jumlah_benar, jumlah_salah, jumlah_terlewat, teks_id,
-       siswa:siswa_id ( id, nama_panggilan, kelas:kelas_id ( id, nama_kelas, target_kcpm ) ),
+       siswa:siswa_id ( id, nama_panggilan, kelas:kelas_id ( id, nama_kelas, target_kcpm ),
+         sesi_asesmen ( id, tanggal, kcpm, akurasi ) ),
        teks:teks_id ( judul, isi ),
        detail_kata ( urutan, kata_acuan, kata_terbaca, label, dikoreksi_guru )`,
     )
@@ -40,11 +43,13 @@ export default async function HasilTersimpanPage({ params }: { params: Promise<{
     id: string;
     nama_panggilan: string;
     kelas: { id: string; nama_kelas: string; target_kcpm: number | null };
+    sesi_asesmen: SesiSkor[];
   };
   const teks = sesi.teks as unknown as { judul: string; isi: string } | null;
   const alignment = susunKataTersimpan(sesi.detail_kata as DetailKataBaris[], teks?.isi ?? null);
   const skor = skorTersimpan(sesi, alignment.words);
 
+  const bintang = bintangPerSesi(siswa.sesi_asesmen).get(sesi.id);
   const berikutnya = `/sesi/baru?kelas=${siswa.kelas.id}${sesi.teks_id ? `&teks=${sesi.teks_id}` : ""}`;
 
   return (
@@ -56,6 +61,7 @@ export default async function HasilTersimpanPage({ params }: { params: Promise<{
         <h1 className="font-heading text-2xl font-extrabold sm:text-3xl">
           {siswa.nama_panggilan} · {teks?.judul ?? "Teks sudah dihapus"}
         </h1>
+        {bintang && <BarisBintang jumlah={bintang} ukuran="size-6" className="pt-1" />}
       </header>
 
       <HasilRingkas alignment={alignment} skor={skor} targetKcpm={siswa.kelas.target_kcpm} />

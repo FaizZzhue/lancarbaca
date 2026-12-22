@@ -1,8 +1,10 @@
-import { BookOpen, ChevronRight, Download, Mic, Users } from "lucide-react";
+import { BookOpen, ChevronRight, Download, Mic, Pencil, Presentation, Users } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GrafikKcpmKelas } from "@/components/dasbor/grafik-kcpm-kelas";
 import { StatusTargetLabel } from "@/components/dasbor/status-target";
+import { KartuBintangKelas, KartuPalingBerkembang } from "@/components/gamifikasi/kartu-kelas";
+import { DialogKelas } from "@/components/kelas/form-kelas";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,6 +17,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { ringkasKelas } from "@/lib/dasbor";
+import { bintangKelas, namaBulan, palingBerkembang } from "@/lib/gamifikasi";
 import { TARGET_ACUAN } from "@/lib/kelas";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -40,7 +43,7 @@ export default async function DasborPage({
     supabase.from("guru").select("nama").maybeSingle(),
     supabase
       .from("kelas")
-      .select("id, nama_kelas, jenjang, target_kcpm, is_demo")
+      .select("id, nama_kelas, jenjang, target_kcpm, target_bintang, layar_perayaan, is_demo")
       .order("jenjang")
       .order("nama_kelas"),
   ]);
@@ -229,6 +232,39 @@ export default async function DasborPage({
             </CardContent>
           </Card>
         </div>
+      )}
+
+      {r.sudahDinilai > 0 && (
+        <section aria-labelledby="judul-kemajuan" className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="judul-kemajuan" className="font-heading text-xl font-bold">
+              Kemajuan bersama
+            </h2>
+            <Button asChild variant="outline" className="h-10">
+              <Link href={`/kelas/${kelas.id}/papan`}>
+                <Presentation /> Papan proyektor
+              </Link>
+            </Button>
+          </div>
+          <div className="grid items-start gap-4 md:grid-cols-2">
+            <KartuBintangKelas
+              bulan={namaBulan()}
+              bintang={bintangKelas(sesi ?? [], r.jumlahSiswa, kelas.target_bintang)}
+              aksi={
+                <DialogKelas
+                  key={kelas.id}
+                  kelas={kelas}
+                  pemicu={
+                    <Button variant="ghost" size="sm">
+                      <Pencil /> Atur target
+                    </Button>
+                  }
+                />
+              }
+            />
+            <KartuPalingBerkembang siswa={palingBerkembang(siswa ?? [], sesi ?? [])} />
+          </div>
+        </section>
       )}
 
       {r.jumlahSiswa > 0 && (

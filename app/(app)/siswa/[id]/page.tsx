@@ -2,6 +2,8 @@ import { ArrowLeft, ChevronRight, Mic } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BarisBintang } from "@/components/gamifikasi/bintang";
+import { Lencana } from "@/components/gamifikasi/lencana";
 import { GrafikRiwayat } from "@/components/siswa/grafik-riwayat";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,6 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { bintangPerSesi, hitungLencana } from "@/lib/gamifikasi";
 import { ringkasRiwayat } from "@/lib/riwayat";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -67,6 +70,8 @@ export default async function RiwayatSiswaPage({ params }: { params: Promise<{ i
   );
   const target = kelas.target_kcpm;
   const mulai = `/sesi/baru?kelas=${kelas.id}&siswa=${siswa.id}`;
+  const bintang = bintangPerSesi(r.sesi);
+  const lencana = hitungLencana(r.sesi, target);
   const terbaruDulu = [...r.sesi].reverse();
 
   return (
@@ -153,6 +158,25 @@ export default async function RiwayatSiswaPage({ params }: { params: Promise<{ i
             </Card>
           </div>
 
+          <Card>
+            <CardHeader>
+              <CardTitle>Lencana</CardTitle>
+              <CardDescription>
+                Diperoleh dari kemajuan {siswa.nama_panggilan} sendiri, bukan dibandingkan dengan
+                teman.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {lencana.map((l) => (
+                  <li key={l.kode}>
+                    <Lencana kode={l.kode} baru={l.baru} />
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+
           <Card className="gap-0 pb-0">
             <CardHeader className="pb-4">
               <CardTitle>Semua sesi</CardTitle>
@@ -162,6 +186,7 @@ export default async function RiwayatSiswaPage({ params }: { params: Promise<{ i
                 <TableRow>
                   <TableHead className="pl-6">Tanggal</TableHead>
                   <TableHead className="hidden sm:table-cell">Teks</TableHead>
+                  <TableHead className="hidden sm:table-cell">Bintang</TableHead>
                   <TableHead className="text-right">KCPM</TableHead>
                   <TableHead className="text-right">Akurasi</TableHead>
                   <TableHead className="w-10 pr-6">
@@ -182,9 +207,13 @@ export default async function RiwayatSiswaPage({ params }: { params: Promise<{ i
                       <span className="text-muted-foreground block max-w-44 truncate text-xs sm:hidden">
                         {s.judulTeks ?? "Teks sudah dihapus"}
                       </span>
+                      <BarisBintang jumlah={bintang.get(s.id)!} className="mt-1 flex sm:hidden" />
                     </TableCell>
                     <TableCell className="text-muted-foreground hidden max-w-48 truncate sm:table-cell">
                       {s.judulTeks ?? "Teks sudah dihapus"}
+                    </TableCell>
+                    <TableCell className="hidden sm:table-cell">
+                      <BarisBintang jumlah={bintang.get(s.id)!} />
                     </TableCell>
                     <TableCell
                       className={cn(

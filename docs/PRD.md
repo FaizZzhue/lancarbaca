@@ -1,7 +1,7 @@
 # PRD — LancarBaca
 
 **Versi:** 1.1 (22 Des 2026) · v1.0 disetujui 21 Des 2026
-**Perubahan v1.1:** F10 gamifikasi, F11 laporan orang tua, F12 Pojok Baca (opsional), keputusan D6–D7, usulan U1–U10 yang menunggu persetujuan (§16.2), jadwal diperbarui
+**Perubahan v1.1:** F10 gamifikasi, F11 laporan orang tua, F12 Pojok Baca (opsional), keputusan D6–D7, rincian U1–U10 (§16.2), jadwal diperbarui
 **Sumber:** `Proposal/Proposal_LancarBaca.docx`, `Proposal/HANDOFF_LancarBaca.md`, `Proposal/HANDOFF_Tambahan_Fitur.md`, `Proposal/arsitektur_lancarbaca.png`
 **Tim:** Dak Lemak Eror (Achmad Faiz Yudha Ramadhan, Wasilah Maulia) · Pembimbing: Ahmad Farisi, M.Kom.
 
@@ -79,7 +79,7 @@ Dikerjakan berurutan: F10, F11, lalu F12. Tidak boleh menggeser tugas wajib yang
 
 | # | Fitur | Ringkas | Status |
 |---|---|---|---|
-| F10 | Gamifikasi kemajuan pribadi | Bintang 1–3 per sesi, lencana, layar perayaan, kartu Bintang Kelas dan Paling Berkembang, papan proyektor | Setelah rencana disetujui |
+| F10 | Gamifikasi kemajuan pribadi | Bintang 1–3 per sesi, lencana, layar perayaan, kartu Bintang Kelas dan Paling Berkembang, papan proyektor | Dikerjakan |
 | F11 | Laporan orang tua | Tautan rahasia yang bisa kedaluwarsa dan dicabut, halaman laporan ramah ponsel tanpa login | Setelah F10 |
 | F12 | Pojok Baca | Katalog buku anak yang menaut ke situs sumber | **Opsional**, hanya bila F10–F11 lolos uji produksi |
 
@@ -370,8 +370,8 @@ P0 (F1–F9) selesai dan live pada 22 Desember 2026, lebih cepat dari rencana v1
 - **D6** (22 Des)**.** Tanpa ranking skor antarsiswa. Semua yang dilihat siswa membandingkan siswa dengan dirinya sendiri. Dasbor guru (grafik per siswa, daftar "Perlu perhatian") tetap ada sebagai alat kerja guru dan tidak tampil di papan proyektor.
 - **D7** (22 Des)**.** Laporan orang tua lewat tautan, bukan akun.
 
-### 16.2 Usulan, menunggu persetujuan
-Bagian yang belum diatur, atau saling bertentangan, di handoff tambahan. Bila disetujui, pindahkan ke §16.1.
+### 16.2 Rincian F10–F11 yang disetujui (22 Des 2026)
+Melengkapi bagian yang belum diatur, atau saling bertentangan, di handoff tambahan.
 
 - **U1.** F10 tetap butuh satu migrasi kecil. Bintang dan lencana memang tidak disimpan, tetapi target bersama dan pilihan melewati layar perayaan adalah pengaturan kelas (`kelas.target_bintang`, `kelas.layar_perayaan`).
 - **U2.** Rekor Baru berlaku mulai sesi kedua dan harus melampaui, bukan menyamai, KCPM tertinggi sebelumnya. Tanpa ini setiap siswa otomatis mendapatkannya di sesi pertama.

@@ -85,8 +85,9 @@ export function HasilDraftClient() {
         throw new Error(data.galat ?? "Gagal menyimpan hasil. Coba lagi.");
       }
       hapusDraft();
-      toast.success(`Hasil ${draft.namaSiswa} tersimpan.`);
-      router.replace(`/sesi/${data.id}/hasil`);
+      toast.success(`Hasil ${draft.namaSiswa} tersimpan.`, { duration: 2000 });
+      // Layar perayaan siswa; langsung diteruskan ke hasil bila dimatikan di pengaturan kelas.
+      router.replace(`/sesi/${data.id}/perayaan`);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Gagal menyimpan hasil. Coba lagi.");
       setMenyimpan(false);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { skemaKelas, skemaSiswa, uraiDaftarSiswa } from "./kelas";
+import { skemaKelas, skemaSiswa, skemaUbahKelas, uraiDaftarSiswa } from "./kelas";
 
 describe("skemaKelas", () => {
   it("menerima target kosong sebagai null", () => {
@@ -14,6 +14,29 @@ describe("skemaKelas", () => {
     const r = skemaKelas.safeParse({ nama_kelas: "3A", jenjang: "", target_kcpm: "500" });
     expect(r.success).toBe(false);
     expect(r.error?.issues.map((i) => i.path[0]).sort()).toEqual(["jenjang", "target_kcpm"]);
+  });
+});
+
+describe("skemaUbahKelas", () => {
+  const dasar = { nama_kelas: "3A", jenjang: "3", target_kcpm: "81" };
+
+  it("target bintang opsional dan kotak centang kosong berarti mati", () => {
+    expect(skemaUbahKelas.parse({ ...dasar, target_bintang: "", layar_perayaan: "" })).toEqual({
+      nama_kelas: "3A",
+      jenjang: 3,
+      target_kcpm: 81,
+      target_bintang: null,
+      layar_perayaan: false,
+    });
+    expect(
+      skemaUbahKelas.parse({ ...dasar, target_bintang: "40", layar_perayaan: "ya" }),
+    ).toMatchObject({ target_bintang: 40, layar_perayaan: true });
+  });
+
+  it("menolak target bintang nol", () => {
+    expect(
+      skemaUbahKelas.safeParse({ ...dasar, target_bintang: "0", layar_perayaan: "ya" }).success,
+    ).toBe(false);
   });
 });
 

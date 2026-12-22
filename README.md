@@ -32,6 +32,8 @@ Semua nama siswa pada gambar adalah data contoh.
 | 📚  | **Bank teks**               | 8 teks bawaan asli untuk kelas 1–6 dan teks buatan guru, dengan hitungan kata dan peringatan angka |
 | 📊  | **Dasbor kelas**            | Rerata KCPM, grafik KCPM per siswa dengan garis target, daftar siswa yang perlu perhatian          |
 | 📈  | **Riwayat siswa**           | Grafik KCPM dan akurasi dari waktu ke waktu, tabel semua sesi                                      |
+| ⭐  | **Bintang & lencana**       | Layar perayaan setelah sesi; siswa dibandingkan dengan dirinya sendiri, tanpa peringkat            |
+| 📽️  | **Papan kelas**             | Target bintang bersama dan siswa yang paling berkembang, untuk proyektor                           |
 | 📄  | **Ekspor CSV**              | Rekap kelas siap dibuka di Excel                                                                   |
 | 🧪  | **Mode coba**               | `/coba` untuk mencoba sesi membaca tanpa akun, hasilnya tidak disimpan                             |
 
@@ -49,6 +51,18 @@ Semua nama siswa pada gambar adalah data contoh.
 Logika ini ada di [`lib/scoring.ts`](lib/scoring.ts) sebagai fungsi murni dan dipakai bersama oleh klien (sorotan langsung, koreksi) dan server (penilaian ulang sebelum disimpan).
 
 **Target KCPM acuan:** kelas 2 = 66, kelas 3 = 81, kelas 4 = 122, dari Kusumaningtyas dkk. (2025). Angka ini acuan awal, bukan norma nasional, dan guru dapat mengubahnya per kelas.
+
+## Bintang dan lencana
+
+Setiap sesi tersimpan mendapat 1–3 bintang:
+
+- ★ menyelesaikan sesi (selalu didapat)
+- ★ KCPM lebih tinggi dari sesi sebelumnya; pada sesi pertama, akurasi minimal 90%
+- ★ akurasi minimal 95%
+
+Lencana: **Langkah Pertama**, **Rekor Baru** (melampaui KCPM tertinggi sebelumnya), **Akurasi Emas** (akurasi ≥ 95%), **Naik Terus** (KCPM naik tiga kali berturut-turut), **Rajin Membaca** (lima sesi), dan **Capai Target**.
+
+Semuanya dihitung dari sesi yang tersimpan di server ([`lib/gamifikasi.ts`](lib/gamifikasi.ts)), jadi tidak bisa diubah dari peramban. Siswa tidak pernah diberi peringkat terhadap temannya, dan layar perayaan tidak menyebut penurunan. Guru dapat mematikan layar ini atau mengubah target bintang di pengaturan kelas.
 
 ## Privasi dan keamanan
 
@@ -99,6 +113,7 @@ Jalankan berkas di [`supabase/migrations/`](supabase/migrations) **berurutan** d
 | `20261221000003_simpan_sesi.sql`           | Fungsi `simpan_sesi` untuk menyimpan sesi dan detail kata sekaligus |
 | `20261221000004_cabut_execute_trigger.sql` | Mencabut izin menjalankan fungsi trigger dari klien                 |
 | `20261222000001_teks_bawaan.sql`           | 8 teks bacaan bawaan                                                |
+| `20261222000002_gamifikasi.sql`            | Target bintang dan pilihan layar perayaan per kelas                 |
 
 Jika memakai Supabase CLI, cukup jalankan `supabase link` lalu `supabase db push`.
 

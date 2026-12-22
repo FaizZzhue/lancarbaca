@@ -29,7 +29,14 @@ if (!URL || !KUNCI || !EMAIL || !SANDI) {
 const db = createClient(URL, KUNCI, { auth: { persistSession: false, autoRefreshToken: false } });
 
 const GURU = { nama: "Bu Sari Wulandari", sekolah: "SD Negeri Contoh Palembang" };
-const KELAS = { nama_kelas: "3A", jenjang: 3, target_kcpm: 81, is_demo: true };
+/** Target bintang di atas perolehan sebulan (sekitar 60), agar bilah kemajuannya terlihat berjalan. */
+const KELAS = {
+  nama_kelas: "3A",
+  jenjang: 3,
+  target_kcpm: 81,
+  target_bintang: 80,
+  is_demo: true,
+};
 
 /** Teks bawaan yang dipakai bergantian (lihat lib/teks-bawaan.ts). */
 const TEKS = {
@@ -41,7 +48,8 @@ const URUTAN_TEKS = [TEKS.pasar, TEKS.pulau, TEKS.pulau, TEKS.surya, TEKS.pulau,
 
 /**
  * Profil siswa fiktif: KCPM awal, kenaikan per sesi, akurasi awal (%), jumlah sesi.
- * Dipilih agar ada yang jauh di atas target, mendekati target, dan beberapa di bawahnya.
+ * Dipilih agar ada yang jauh di atas target, mendekati target, dan beberapa di bawahnya,
+ * serta agar bintang dan lencana (F10) beragam, termasuk Naik Terus dan Capai Target.
  */
 const SISWA: { nama: string; awal: number; naik: number; akurasi: number; sesi: number }[] = [
   { nama: "Alya", awal: 82, naik: 4, akurasi: 93, sesi: 6 },

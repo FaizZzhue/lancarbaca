@@ -32,7 +32,10 @@ export default async function KelasPage({ params }: { params: Promise<{ id: stri
 
   const { data: kelas } = await supabase
     .from("kelas")
-    .select("id, nama_kelas, jenjang, target_kcpm, is_demo, siswa(id, nama_panggilan, nomor_absen)")
+    .select(
+      `id, nama_kelas, jenjang, target_kcpm, target_bintang, layar_perayaan, is_demo,
+       siswa(id, nama_panggilan, nomor_absen)`,
+    )
     .eq("id", id)
     .order("nomor_absen", { referencedTable: "siswa", nullsFirst: false })
     .maybeSingle();

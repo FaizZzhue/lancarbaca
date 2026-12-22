@@ -32,6 +32,8 @@ export interface KelasForm {
   nama_kelas: string;
   jenjang: number;
   target_kcpm: number | null;
+  target_bintang: number | null;
+  layar_perayaan: boolean;
 }
 
 /** Dialog tambah/ubah kelas. Target KCPM terisi otomatis dari acuan jenjang 2–4. */
@@ -138,6 +140,36 @@ function IsiForm({ kelas, tutup }: { kelas?: KelasForm; tutup: () => void }) {
         galat={status.galatKolom?.target_kcpm}
         petunjuk={petunjukTarget}
       />
+      {kelas && (
+        <>
+          <Kolom
+            label="Target bintang kelas per bulan"
+            name="target_bintang"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={2000}
+            defaultValue={kelas.target_bintang ?? ""}
+            galat={status.galatKolom?.target_bintang}
+            petunjuk="Target bersama satu kelas. Kosongkan untuk memakai 3 bintang × jumlah siswa."
+          />
+          <label className="flex min-h-11 items-start gap-3 py-1">
+            <input
+              type="checkbox"
+              name="layar_perayaan"
+              value="ya"
+              defaultChecked={kelas.layar_perayaan}
+              className="accent-brand mt-0.5 size-5 shrink-0"
+            />
+            <span className="text-sm">
+              <span className="block font-medium">Tampilkan layar perayaan</span>
+              <span className="text-muted-foreground">
+                Siswa melihat bintang dan lencananya setelah hasil disimpan.
+              </span>
+            </span>
+          </label>
+        </>
+      )}
       <DialogFooter>
         <Button type="submit" className="h-11 w-full sm:w-auto" disabled={menunggu}>
           {menunggu && <Loader2 className="animate-spin" />}

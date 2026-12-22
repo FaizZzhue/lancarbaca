@@ -138,23 +138,23 @@ Pengelompokan "Hari 1–7" di bawah adalah rencana awal; P0 selesai lebih cepat.
 
 ## Fitur tambahan — F10 dan F11 ter-deploy paling lambat Jum 25 Des
 
-> Belum mulai ditulis kodenya. Menunggu persetujuan rencana dan usulan U1–U10 (PRD §16.2).
+> Rencana dan rincian U1–U10 (PRD §16.2) disetujui 22 Des.
 
 ### T19 Gamifikasi (F10, PRD §7.9)
 
-- [ ] T19.1 `lib/gamifikasi.ts` + uji
-  - [ ] `hitungBintang`, `hitungLencana`, total bintang bulan berjalan (Asia/Jakarta), `palingBerkembang`, pesan perayaan
-  - [ ] ≥ 10 kasus Vitest sesuai PRD, termasuk batas tepat 90% dan 95%
-- [ ] T19.2 Layar perayaan `/sesi/[id]/perayaan`
-  - [ ] Migrasi `kelas.target_bintang` dan `kelas.layar_perayaan`; isian di form kelas
-  - [ ] Bintang, konfeti, lencana baru, pesan tanpa menyebut penurunan, tombol Lanjut dan Lewati
-  - [ ] Alur Simpan diarahkan ke layar ini; `prefers-reduced-motion`; ilustrasi SVG sendiri
-- [ ] T19.3 Riwayat siswa (kolom bintang, deretan lencana) dan detail sesi (bintang)
-- [ ] T19.4 Dasbor dan papan
-  - [ ] Kartu Bintang Kelas + ubah target, kartu Paling Berkembang
-  - [ ] Papan proyektor `/kelas/[id]/papan`, hanya guru pemilik
-- [ ] T19.5 Perbarui `seed-demo.ts`: bintang dan lencana beragam, termasuk Naik Terus dan Capai Target
-- [ ] T19.6 README (fitur, aturan bintang, migrasi), deploy, cek di ponsel
+- [x] T19.1 `lib/gamifikasi.ts` + uji
+  - [x] `hitungBintang`, `hitungLencana`, total bintang bulan berjalan (Asia/Jakarta), `palingBerkembang`, pesan perayaan
+  - [x] ≥ 10 kasus Vitest sesuai PRD, termasuk batas tepat 90% dan 95%
+- [x] T19.2 Layar perayaan `/sesi/[id]/perayaan`
+  - [x] Migrasi `kelas.target_bintang` dan `kelas.layar_perayaan`; isian di form kelas
+  - [x] Bintang, konfeti, lencana baru, pesan tanpa menyebut penurunan, tombol Lanjut dan Lewati
+  - [x] Alur Simpan diarahkan ke layar ini; `prefers-reduced-motion`; ilustrasi SVG sendiri
+- [x] T19.3 Riwayat siswa (kolom bintang, deretan lencana) dan detail sesi (bintang)
+- [x] T19.4 Dasbor dan papan
+  - [x] Kartu Bintang Kelas + ubah target, kartu Paling Berkembang
+  - [x] Papan proyektor `/kelas/[id]/papan`, hanya guru pemilik
+- [x] T19.5 Perbarui `seed-demo.ts`: bintang dan lencana beragam, termasuk Naik Terus dan Capai Target
+- [ ] T19.6 README (fitur, aturan bintang, migrasi) sudah; tinggal deploy dan cek di ponsel
 
 ### T20 Laporan orang tua (F11, PRD §7.10)
 

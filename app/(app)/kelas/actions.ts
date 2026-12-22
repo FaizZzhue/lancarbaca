@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { galatPerKolom } from "@/lib/auth";
 import type { StatusForm } from "@/lib/form";
-import { skemaKelas, skemaSiswa, uraiDaftarSiswa } from "@/lib/kelas";
+import { skemaKelas, skemaSiswa, skemaUbahKelas, uraiDaftarSiswa } from "@/lib/kelas";
 import { createClient } from "@/lib/supabase/server";
 
 const ambil = (fd: FormData, k: string) => String(fd.get(k) ?? "");
@@ -40,8 +40,10 @@ export async function ubahKelas(_: StatusForm, fd: FormData): Promise<StatusForm
     nama_kelas: ambil(fd, "nama_kelas"),
     jenjang: ambil(fd, "jenjang"),
     target_kcpm: ambil(fd, "target_kcpm"),
+    target_bintang: ambil(fd, "target_bintang"),
+    layar_perayaan: ambil(fd, "layar_perayaan"),
   };
-  const parsed = skemaKelas.safeParse(nilai);
+  const parsed = skemaUbahKelas.safeParse(nilai);
   if (!parsed.success) return { galatKolom: galatPerKolom(parsed.error), nilai };
 
   const supabase = await klien();
@@ -52,6 +54,7 @@ export async function ubahKelas(_: StatusForm, fd: FormData): Promise<StatusForm
   if (error || count === 0) return { ...GAGAL, nilai };
   revalidatePath("/kelas");
   revalidatePath(`/kelas/${id}`);
+  revalidatePath("/dasbor");
   return { ok: Date.now() };
 }
 

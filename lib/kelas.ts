@@ -37,6 +37,12 @@ export const skemaKelas = z.object({
   target_kcpm: angkaOpsional(1, 300, "Target KCPM harus bilangan bulat 1–300."),
 });
 
+/** Pengaturan kelas yang sudah ada: data kelas ditambah pilihan gamifikasi (F10). */
+export const skemaUbahKelas = skemaKelas.extend({
+  target_bintang: angkaOpsional(1, 2000, "Target bintang harus bilangan bulat 1–2000."),
+  layar_perayaan: z.string().transform((s) => s === "ya"),
+});
+
 export const skemaSiswa = z.object({
   nama_panggilan: z
     .string()

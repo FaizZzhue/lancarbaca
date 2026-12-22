@@ -15,6 +15,9 @@
   --color-word-benar: var(--word-benar);
   --color-word-salah: var(--word-salah);
   --color-word-terlewat: var(--word-terlewat);
+  --color-bintang: var(--bintang);
+  --color-bintang-tepi: var(--bintang-tepi);
+  --color-perayaan: var(--perayaan);
   --color-target-capai: var(--target-capai);
   --color-target-bawah: var(--target-bawah);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -62,6 +65,10 @@
   --word-benar: #15803d;
   --word-salah: #d10005;
   --word-terlewat: #6f6a75;
+  /* Gamifikasi: kuning selalu diberi garis tepi gelap agar terlihat di latar terang. */
+  --bintang: #fbbf24;
+  --bintang-tepi: #92400e;
+  --perayaan: #fff6dc;
   /* Grafik status target; pasangan lolos uji buta warna & kontras (dataviz validator). */
   --target-capai: #3b6fb6;
   --target-bawah: #d10005;
