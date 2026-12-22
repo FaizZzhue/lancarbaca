@@ -115,9 +115,9 @@ export function HasilDraftClient() {
         onLabelChange={ubahLabel}
       />
 
-      <div className="bg-background/95 sticky bottom-0 z-30 -mx-4 flex flex-col gap-2 border-t px-4 py-3 backdrop-blur sm:flex-row sm:items-center sm:justify-end">
+      <div className="bg-background/95 sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-30 -mx-4 flex flex-wrap items-center gap-2 border-t px-4 py-3 backdrop-blur sm:justify-end md:bottom-0">
         {jumlahKoreksi > 0 && (
-          <p className="text-muted-foreground mr-auto text-sm">
+          <p className="text-muted-foreground w-full text-sm sm:mr-auto sm:w-auto">
             {jumlahKoreksi} kata dikoreksi guru.{" "}
             <button
               type="button"
@@ -130,7 +130,7 @@ export function HasilDraftClient() {
         )}
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="outline" className="h-11" disabled={menyimpan}>
+            <Button variant="outline" className="h-11 flex-1 sm:flex-none" disabled={menyimpan}>
               <RotateCcw /> Ulangi sesi
             </Button>
           </AlertDialogTrigger>
@@ -148,7 +148,7 @@ export function HasilDraftClient() {
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
-        <Button className="h-11 px-6" onClick={simpan} disabled={menyimpan}>
+        <Button className="h-11 flex-1 px-6 sm:flex-none" onClick={simpan} disabled={menyimpan}>
           {menyimpan && <Loader2 className="animate-spin" />} Simpan hasil
         </Button>
       </div>

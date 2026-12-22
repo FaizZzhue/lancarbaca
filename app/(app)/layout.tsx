@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { DraftMenunggu } from "@/components/app/draft-menunggu";
 import { MenuAkun } from "@/components/app/menu-akun";
 import { NavAtas, NavBawah } from "@/components/app/nav-utama";
 import { Logo } from "@/components/logo";
@@ -28,6 +29,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <div className="ml-auto">{profil && <MenuAkun {...profil} />}</div>
         </div>
       </header>
+      <DraftMenunggu />
       <div id="konten" tabIndex={-1} className="flex-1 pb-20 outline-none md:pb-0">
         {children}
       </div>

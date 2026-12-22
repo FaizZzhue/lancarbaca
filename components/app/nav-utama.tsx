@@ -38,14 +38,13 @@ export function NavAtas() {
   );
 }
 
-/** Bilah tab bawah untuk ponsel; disembunyikan saat sesi membaca berlangsung. */
+/** Bilah tab bawah untuk ponsel; disembunyikan hanya selama siswa membaca (`data-membaca`). */
 export function NavBawah() {
   const path = usePathname();
-  if (path === "/sesi/baru" || path.startsWith("/sesi/hasil")) return null;
   return (
     <nav
       aria-label="Menu utama"
-      className="bg-background/95 fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      className="bg-background/95 fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden [body:has([data-membaca])_&]:hidden"
     >
       <ul className="grid grid-cols-4">
         {MENU.map(({ href, label, ikon: Ikon }) => (

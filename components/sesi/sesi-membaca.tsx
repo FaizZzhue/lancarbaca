@@ -215,7 +215,11 @@ export function SesiMembaca({
 
   if (tahap === "hitung-mundur") {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4" role="status">
+      <div
+        data-membaca
+        className="flex min-h-[60vh] flex-col items-center justify-center gap-4"
+        role="status"
+      >
         <p className="text-muted-foreground text-lg">Bersiap membaca…</p>
         <AnimatePresence mode="popLayout">
           <motion.span
@@ -234,7 +238,7 @@ export function SesiMembaca({
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl">
+    <div data-membaca className="mx-auto w-full max-w-3xl">
       <div className="bg-background/95 supports-[backdrop-filter]:bg-background/80 sticky top-0 z-10 -mx-4 mb-4 border-b px-4 py-3 backdrop-blur">
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">

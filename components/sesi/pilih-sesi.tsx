@@ -213,7 +213,7 @@ export function PilihSesi({ kelas, teks, awal }: PilihSesiProps) {
         </CardContent>
       </Card>
 
-      <div className="bg-background/95 sticky bottom-0 -mx-4 flex items-center gap-3 border-t px-4 py-3 backdrop-blur">
+      <div className="bg-background/95 sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-10 -mx-4 flex items-center gap-3 border-t px-4 py-3 backdrop-blur md:bottom-0">
         <p className="text-muted-foreground min-w-0 flex-1 truncate text-sm">
           {siswa && teksAktif ? (
             <>
