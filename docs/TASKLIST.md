@@ -1,13 +1,15 @@
 # Tasklist — LancarBaca
 
-Turunan dari [PRD.md](PRD.md) v1.0. Centang `[x]` saat selesai. Kode tugas (mis. `T1.3`) dipakai di pesan commit.
-Batas pengumpulan: **Minggu, 28 Desember 2026**.
+Turunan dari [PRD.md](PRD.md) v1.1. Centang `[x]` saat selesai. Kode tugas (mis. `T1.3`) dipakai di pesan commit.
+Batas pengumpulan: **Senin, 28 Desember 2026**.
 
 Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy dan lolos uji asap di produksi.
+Fitur tambahan berurutan T19 → T20 → T21, dan tidak boleh menggeser tugas wajib yang tersisa: T5.6, T15.3, T16, T18.4–T18.6.
+Pengelompokan "Hari 1–7" di bawah adalah rencana awal; P0 selesai lebih cepat. Jadwal sisa ada di PRD §15.
 
 ---
 
-## Hari 1 — Min 21 Des · Fondasi & modul penilaian
+## Hari 1 — Sen 21 Des · Fondasi & modul penilaian
 
 ### T1 Setup proyek
 
@@ -16,7 +18,7 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [x] T1.3 Font: Montserrat (UI) + Lexend (teks bacaan) via `next/font`; token warna `#D10005`, `#1D181F`, status kata
 - [x] T1.4 Prettier, skrip `lint`, `typecheck`, `test`; Vitest terpasang
 - [x] T1.5 `.env.example` (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `DEMO_EMAIL`, `DEMO_PASSWORD`)
-- [ ] T1.6 Git init, repo GitHub publik `lancarbaca`, commit awal
+- [x] T1.6 Git init, repo GitHub publik `lancarbaca`, commit awal
 
 ### T2 Supabase
 
@@ -36,7 +38,7 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [x] T3.4 `applyCorrections(alignment, koreksi)`
 - [x] T3.5 `scoring.test.ts` ≥ 12 kasus (10 dari PRD §7.1 + durasi < 60 dtk + teks acuan berisi kata ulang) — semua lulus
 
-## Hari 2 — Sen 22 Des · Inti demo: sesi membaca
+## Hari 2 — Sel 22 Des · Inti demo: sesi membaca
 
 ### T4 Pengenalan suara
 
@@ -52,10 +54,10 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [x] T5.3 Komponen `ReadingText`: kata besar (Lexend 24–32 px), warna + penanda non-warna, animasi Framer Motion, penanda posisi
 - [x] T5.4 Timer 60 dtk, tombol Selesai & Batal; `align()` dengan debounce 150 ms
 - [x] T5.5 Simpan state hasil di klien (context/sessionStorage) lalu ke halaman hasil
-- [ ] T5.6 Uji suara langsung di Chrome desktop & Android lewat /coba (catat temuan) — alur sudah diuji dengan pengenal suara tiruan
+- [ ] T5.6 Uji suara langsung di Chrome desktop & Android lewat /coba (catat temuan) — suara asli sudah dicoba di Chrome desktop dan HP (22 Des); tinggal pastikan HP-nya Android + Chrome dan catat temuannya
 - [x] T5.7 Halaman /coba: sesi membaca tanpa login dengan teks latihan (hasil tidak disimpan)
 
-## Hari 3 — Sel 23 Des · Hasil, API, auth, deploy
+## Hari 3 — Rab 23 Des · Hasil, API, auth, deploy
 
 ### T6 Auth
 
@@ -77,7 +79,7 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [x] T8.1 Hubungkan repo ke Vercel, set env, deploy
 - [x] T8.2 Uji asap produksi: daftar → sesi → simpan, izin mikrofon di HTTPS, Chrome Android
 
-## Hari 4 — Rab 24 Des · Data master
+## Hari 4 — Kam 24 Des · Data master
 
 ### T9 Kelas & siswa
 
@@ -92,7 +94,7 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [x] T10.3 Tulis 8 teks bawaan asli (2× jenjang 1–2, 2× 3–4, 2× 5–6, 2 latihan) sesuai PRD §9
 - [x] T10.4 Migrasi/seed teks bawaan (`npm run seed:teks` membuat ulang migrasi dari `lib/teks-bawaan.ts`)
 
-## Hari 5 — Kam 25 Des · Dasbor, riwayat, ekspor, data demo
+## Hari 5 — Jum 25 Des · Dasbor, riwayat, ekspor, data demo
 
 ### T11 Dasbor kelas
 
@@ -115,7 +117,7 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [x] T14.1 `scripts/seed-demo.ts` (`npm run seed:demo`) (service role): akun guru demo, kelas 3 `is_demo` berisi 12 siswa fiktif, 4–6 sesi/siswa dalam 6 minggu dengan tren wajar
 - [x] T14.2 Jalankan seed di produksi, verifikasi dasbor & grafik
 
-## Hari 6 — Jum 26 Des · Poles & dokumentasi
+## Hari 6 — Sab 26 Des · Poles & dokumentasi
 
 ### T15 Landing & UI
 
@@ -134,7 +136,49 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [ ] T17.1 Impor siswa dari CSV
 - [ ] T17.2 Mode gelap
 
-## Hari 7 — Sab 27 Des · Materi pengumpulan
+## Fitur tambahan — F10 dan F11 ter-deploy paling lambat Jum 25 Des
+
+> Belum mulai ditulis kodenya. Menunggu persetujuan rencana dan usulan U1–U10 (PRD §16.2).
+
+### T19 Gamifikasi (F10, PRD §7.9)
+
+- [ ] T19.1 `lib/gamifikasi.ts` + uji
+  - [ ] `hitungBintang`, `hitungLencana`, total bintang bulan berjalan (Asia/Jakarta), `palingBerkembang`, pesan perayaan
+  - [ ] ≥ 10 kasus Vitest sesuai PRD, termasuk batas tepat 90% dan 95%
+- [ ] T19.2 Layar perayaan `/sesi/[id]/perayaan`
+  - [ ] Migrasi `kelas.target_bintang` dan `kelas.layar_perayaan`; isian di form kelas
+  - [ ] Bintang, konfeti, lencana baru, pesan tanpa menyebut penurunan, tombol Lanjut dan Lewati
+  - [ ] Alur Simpan diarahkan ke layar ini; `prefers-reduced-motion`; ilustrasi SVG sendiri
+- [ ] T19.3 Riwayat siswa (kolom bintang, deretan lencana) dan detail sesi (bintang)
+- [ ] T19.4 Dasbor dan papan
+  - [ ] Kartu Bintang Kelas + ubah target, kartu Paling Berkembang
+  - [ ] Papan proyektor `/kelas/[id]/papan`, hanya guru pemilik
+- [ ] T19.5 Perbarui `seed-demo.ts`: bintang dan lencana beragam, termasuk Naik Terus dan Capai Target
+- [ ] T19.6 README (fitur, aturan bintang, migrasi), deploy, cek di ponsel
+
+### T20 Laporan orang tua (F11, PRD §7.10)
+
+- [ ] T20.1 Migrasi `tautan_ortu` + RLS + uji
+  - [ ] Izin `anon` dicabut, UPDATE hanya kolom `dicabut_pada`, satu tautan aktif per siswa
+  - [ ] Uji RLS: guru A tidak dapat membaca atau mencabut tautan guru B; Security Advisor bersih
+- [ ] T20.2 Buat dan cabut tautan di riwayat siswa: masa berlaku 7/30/90 hari, salin, WhatsApp, status, peringatan wajib
+- [ ] T20.3 Halaman publik `/laporan/[token]`
+  - [ ] `lib/laporan-ortu.ts`: token, hash, saran latihan, penyusun data tanpa kolom terlarang; ≥ 8 kasus Vitest
+  - [ ] Pesan seragam untuk tautan tidak berlaku; `noindex`, `no-store`, `no-referrer`; metadata tanpa nama siswa
+  - [ ] Bot pratinjau tidak memperbarui `terakhir_dibuka`
+- [ ] T20.4 Teks privasi: landing page ("terlihat oleh gurunya saja"), dialog privasi, README; tabel migrasi README
+- [ ] T20.5 Deploy dan uji produksi di ponsel: buka tanpa login, kirim lewat WhatsApp, cabut lalu buka lagi
+
+### T21 Pojok Baca (F12, **opsional**, PRD §7.11)
+
+Hanya bila T19 dan T20 lolos uji produksi. Bila belum mulai pada 26 Des, tulis sebagai rencana di Bab 6 proposal.
+
+- [ ] T21.1 Batasi UPDATE `guru` ke kolom `nama` dan `sekolah` **sebelum** menambah `is_admin`; migrasi `koleksi_buku` + RLS + uji
+- [ ] T21.2 Route pencarian Google Books dan Open Library (kunci API dari tim, hanya di server)
+- [ ] T21.3 Halaman katalog dan kelola, menu navigasi
+- [ ] T21.4 Seed 8–12 buku yang tautannya sudah dibuka satu per satu; akun admin demo dari env
+
+## Hari 7 — Min 27 Des · Materi pengumpulan
 
 ### T18 Bahan proposal & demo
 
@@ -143,8 +187,10 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 - [x] T18.3 Uji skor vs hitungan manual pada satu teks uji (dokumentasikan)
 - [ ] T18.4 Rekam & unggah video demo YouTube
 - [ ] T18.5 Isi Tautan Karya (website, video, repo, akun demo) di proposal — website dan repo sudah diisi, menunggu video dan akun demo
-- [ ] T18.6 Perbaikan akhir, cek ulang produksi, kumpulkan
+- [ ] T18.6 Perbaikan akhir, jalankan ulang `seed:demo`, cek ulang produksi, kumpulkan
+- [ ] T18.7 Bahan F10–F11: Gambar 5.7 (layar perayaan), Gambar 5.8 (laporan orang tua ukuran ponsel), tiga skenario baru Tabel 5.1, catatan cara uji
+- [ ] T18.8 Sebelum final 10 Januari 2027: jalankan ulang `seed:demo` agar kartu bulanan dan 30 hari terisi
 
-## Min 28 Des — Batas pengumpulan
+## Sen 28 Des — Batas pengumpulan
 
 - [ ] Proposal PDF final, website live/video, repo publik + README terkumpul
