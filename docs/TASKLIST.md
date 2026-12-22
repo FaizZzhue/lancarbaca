@@ -128,7 +128,7 @@ Pengelompokan "Hari 1–7" di bawah adalah rencana awal; P0 selesai lebih cepat.
 ### T16 README & kualitas kode
 
 - [ ] T16.1 README lengkap sesuai PRD §13 (+ tangkapan layar) — tinggal kata sandi akun demo
-- [ ] T16.2 `lint`, `typecheck`, `test` bersih; hapus kode mati
+- [x] T16.2 `lint`, `typecheck`, `test` bersih; hapus kode mati
 - [ ] T16.3 (Opsional) GitHub Actions: lint + typecheck + test
 
 ### T17 P1 (hanya bila P0 beres)
@@ -173,10 +173,11 @@ Pengelompokan "Hari 1–7" di bawah adalah rencana awal; P0 selesai lebih cepat.
 
 Hanya bila T19 dan T20 lolos uji produksi. Bila belum mulai pada 26 Des, tulis sebagai rencana di Bab 6 proposal.
 
-- [ ] T21.1 Batasi UPDATE `guru` ke kolom `nama` dan `sekolah` **sebelum** menambah `is_admin`; migrasi `koleksi_buku` + RLS + uji
-- [ ] T21.2 Route pencarian Google Books dan Open Library (kunci API dari tim, hanya di server)
-- [ ] T21.3 Halaman katalog dan kelola, menu navigasi
-- [ ] T21.4 Seed 8–12 buku yang tautannya sudah dibuka satu per satu; akun admin demo dari env
+- [x] T21.1 Batasi UPDATE `guru` ke kolom `nama` dan `sekolah` **sebelum** menambah `is_admin`; migrasi `koleksi_buku` + RLS + uji
+- [x] T21.2 Route pencarian Google Books dan Open Library (kunci API dari tim, hanya di server) — Google Books aktif setelah `GOOGLE_BOOKS_API_KEY` diisi
+- [x] T21.3 Halaman katalog dan kelola, menu navigasi
+- [x] T21.4 Seed 12 buku yang halamannya sudah dibuka satu per satu
+- [ ] T21.5 Angkat satu akun admin lewat SQL, lalu coba tambah, ubah, dan hapus buku
 
 ## Hari 7 — Min 27 Des · Materi pengumpulan
 

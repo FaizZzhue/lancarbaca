@@ -35,6 +35,7 @@ Semua nama siswa pada gambar adalah data contoh.
 | ⭐  | **Bintang & lencana**       | Layar perayaan setelah sesi; siswa dibandingkan dengan dirinya sendiri, tanpa peringkat            |
 | 👪  | **Laporan orang tua**       | Tautan rahasia per siswa untuk dibuka di ponsel tanpa akun; punya masa berlaku dan bisa dicabut    |
 | 📽️  | **Papan kelas**             | Target bintang bersama dan siswa yang paling berkembang, untuk proyektor                           |
+| 📖  | **Pojok Baca**              | Katalog buku cerita gratis per jenjang; bukunya dibaca di situs sumber                             |
 | 📄  | **Ekspor CSV**              | Rekap kelas siap dibuka di Excel                                                                   |
 | 🧪  | **Mode coba**               | `/coba` untuk mencoba sesi membaca tanpa akun, hasilnya tidak disimpan                             |
 
@@ -65,11 +66,22 @@ Lencana: **Langkah Pertama**, **Rekor Baru** (melampaui KCPM tertinggi sebelumny
 
 Semuanya dihitung dari sesi yang tersimpan di server ([`lib/gamifikasi.ts`](lib/gamifikasi.ts)), jadi tidak bisa diubah dari peramban. Siswa tidak pernah diberi peringkat terhadap temannya, dan layar perayaan tidak menyebut penurunan. Guru dapat mematikan layar ini atau mengubah target bintang di pengaturan kelas.
 
+## Pojok Baca
+
+Menu tambahan di luar asesmen, berisi 12 buku awal dari [Let's Read](https://www.letsreadasia.org) dan [Open Library](https://openlibrary.org) / Internet Archive. LancarBaca hanya menyimpan data buku (judul, penulis, jenjang, lisensi, tautan). Isi buku tidak diunggah atau disalin; guru dan siswa membacanya di situs sumber. Buku tanpa sampul berlisensi terbuka memakai sampul bawaan.
+
+Koleksi diubah oleh admin di `/pojok-baca/kelola`: mencari di Open Library atau Google Books, atau mengisi manual. Tautan hanya diterima dari situs sumber yang dikenal. Admin diangkat lewat SQL Editor Supabase, tidak dari aplikasi:
+
+```sql
+update public.guru set is_admin = true
+where id = (select id from auth.users where email = 'email-admin@contoh.id');
+```
+
 ## Privasi dan keamanan
 
 - **Tanpa rekaman audio.** Yang disimpan hanya transkrip teks dan label tiap kata. Saat sesi berjalan, suara siswa diproses oleh layanan pengenalan suara peramban: milik Google di Chrome dan milik Apple di Safari. Hal ini dijelaskan kepada guru sebelum sesi pertama.
 - **Data siswa minimal:** hanya nama panggilan dan nomor absen. Siswa tidak membuat akun.
-- **Row Level Security** aktif di semua tabel: guru hanya dapat melihat kelas, siswa, sesi, dan teks miliknya sendiri.
+- **Row Level Security** aktif di semua tabel: guru hanya dapat melihat kelas, siswa, sesi, dan teks miliknya sendiri. Koleksi Pojok Baca dapat dibaca semua guru, tetapi hanya admin yang dapat mengubahnya.
 - **Laporan orang tua hanya terbuka bila guru membagikannya.** Tautannya berisi token acak 32 byte; basis data hanya menyimpan hash SHA-256-nya. Satu tautan membuka laporan satu siswa, berlaku 7, 30, atau 90 hari, dan bisa dicabut kapan saja. Nomor absen, transkrip, teks lengkap, dan data siswa lain tidak ditampilkan, dan halamannya tidak diindeks mesin pencari.
 - **Kunci rahasia Supabase hanya di server.** Kunci ini dipakai untuk menyimpan sesi lewat fungsi basis data yang hanya boleh dijalankan server dan untuk membaca laporan orang tua setelah tautannya terbukti sah, dan tidak pernah dikirim ke peramban.
 
@@ -113,15 +125,17 @@ cp .env.example .env.local
 
 Jalankan berkas di [`supabase/migrations/`](supabase/migrations) **berurutan** di Supabase Dashboard → SQL Editor:
 
-| Berkas                                     | Isi                                                                         |
-| ------------------------------------------ | --------------------------------------------------------------------------- |
-| `20261221000001_skema.sql`                 | Tabel, relasi, dan trigger pembuatan profil guru                            |
-| `20261221000002_rls.sql`                   | Kebijakan Row Level Security                                                |
-| `20261221000003_simpan_sesi.sql`           | Fungsi `simpan_sesi` untuk menyimpan sesi dan detail kata sekaligus         |
-| `20261221000004_cabut_execute_trigger.sql` | Mencabut izin menjalankan fungsi trigger dari klien                         |
-| `20261222000001_teks_bawaan.sql`           | 8 teks bacaan bawaan                                                        |
-| `20261222000002_gamifikasi.sql`            | Target bintang dan pilihan layar perayaan per kelas                         |
-| `20261222000003_tautan_ortu.sql`           | Tautan laporan orang tua: hash token, masa berlaku, RLS, dan izin per kolom |
+| Berkas                                     | Isi                                                                          |
+| ------------------------------------------ | ---------------------------------------------------------------------------- |
+| `20261221000001_skema.sql`                 | Tabel, relasi, dan trigger pembuatan profil guru                             |
+| `20261221000002_rls.sql`                   | Kebijakan Row Level Security                                                 |
+| `20261221000003_simpan_sesi.sql`           | Fungsi `simpan_sesi` untuk menyimpan sesi dan detail kata sekaligus          |
+| `20261221000004_cabut_execute_trigger.sql` | Mencabut izin menjalankan fungsi trigger dari klien                          |
+| `20261222000001_teks_bawaan.sql`           | 8 teks bacaan bawaan                                                         |
+| `20261222000002_gamifikasi.sql`            | Target bintang dan pilihan layar perayaan per kelas                          |
+| `20261222000003_tautan_ortu.sql`           | Tautan laporan orang tua: hash token, masa berlaku, RLS, dan izin per kolom  |
+| `20261222000004_pojok_baca.sql`            | Koleksi buku, peran admin, dan pembatasan kolom profil yang bisa diubah guru |
+| `20261222000005_buku_awal.sql`             | 12 buku awal Pojok Baca                                                      |
 
 Jika memakai Supabase CLI, cukup jalankan `supabase link` lalu `supabase db push`.
 
@@ -136,6 +150,8 @@ Nilai-nilainya ada di Supabase Dashboard → **Project Settings → API Keys**.
 | `NEXT_PUBLIC_SUPABASE_URL`      | URL proyek, `https://<ref>.supabase.co`                                                           |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | _Publishable key_ (`sb_publishable_…`)                                                            |
 | `SUPABASE_SERVICE_ROLE_KEY`     | _Secret key_ (`sb_secret_…`). Hanya untuk server; jangan pernah di-commit atau dikirim lewat chat |
+| `GOOGLE_BOOKS_API_KEY`          | Opsional. Mengaktifkan pencarian Google Books di `/pojok-baca/kelola`. Hanya untuk server         |
+| `OPEN_LIBRARY_KONTAK`           | Opsional. Email kontak tim yang dikirim ke Open Library saat mencari buku                         |
 | `DEMO_EMAIL`, `DEMO_PASSWORD`   | Akun demo yang dibuat skrip seed                                                                  |
 
 Tanpa `SUPABASE_SERVICE_ROLE_KEY`, semua halaman tetap berjalan, tetapi menyimpan hasil sesi akan ditolak dengan pesan yang jelas.
@@ -179,17 +195,20 @@ app/
   (app)/dasbor                    dasbor kelas
   (app)/kelas, kelas/[id]         kelola kelas dan siswa
   (app)/teks                      bank teks
+  (app)/pojok-baca                katalog buku; pojok-baca/kelola khusus admin
   (app)/sesi/baru                 pilih siswa dan teks, sesi 60 detik
   (app)/sesi/hasil                periksa, koreksi, simpan
   (app)/sesi/[id]/hasil           hasil tersimpan (baca saja)
   (app)/siswa/[id]                riwayat siswa
   api/sesi                        terima transkrip, nilai ulang, simpan
   api/kelas/[id]/ekspor           unduh rekap CSV
+  api/buku/cari                   cari buku di situs sumber (admin)
+  laporan/[token]                 laporan orang tua lewat tautan rahasia
   coba                            mode coba tanpa akun
 components/                       komponen per fitur + components/ui (shadcn)
 hooks/useSpeechRecognition.ts     pembungkus Web Speech API
 lib/scoring.ts                    normalisasi, penjajaran, skor
-lib/supabase/                     klien Supabase untuk peramban dan server
+lib/supabase/                     klien Supabase untuk server dan middleware
 supabase/migrations/              skema, RLS, fungsi, data bawaan
 docs/                             PRD, daftar tugas, dan gambar README
 ```

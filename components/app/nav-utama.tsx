@@ -1,16 +1,17 @@
 "use client";
 
-import { BookOpen, LayoutDashboard, Mic, Users } from "lucide-react";
+import { BookOpen, LayoutDashboard, Library, Mic, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-export const MENU = [
+export const MENU: { href: string; label: string; pendek?: string; ikon: LucideIcon }[] = [
   { href: "/dasbor", label: "Dasbor", ikon: LayoutDashboard },
   { href: "/kelas", label: "Kelas", ikon: Users },
   { href: "/teks", label: "Bank Teks", ikon: BookOpen },
-  { href: "/sesi/baru", label: "Mulai Asesmen", ikon: Mic },
-] as const;
+  { href: "/pojok-baca", label: "Pojok Baca", ikon: Library },
+  { href: "/sesi/baru", label: "Mulai Asesmen", pendek: "Asesmen", ikon: Mic },
+];
 
 const aktif = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
 
@@ -46,19 +47,19 @@ export function NavBawah() {
       aria-label="Menu utama"
       className="bg-background/95 fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden [body:has([data-membaca])_&]:hidden"
     >
-      <ul className="grid grid-cols-4">
-        {MENU.map(({ href, label, ikon: Ikon }) => (
+      <ul className="grid grid-cols-5">
+        {MENU.map(({ href, label, pendek, ikon: Ikon }) => (
           <li key={href}>
             <Link
               href={href}
               aria-current={aktif(path, href) ? "page" : undefined}
               className={cn(
-                "flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
+                "flex min-h-14 flex-col items-center justify-center gap-0.5 text-center text-[11px] leading-tight font-medium",
                 aktif(path, href) ? "text-primary" : "text-muted-foreground",
               )}
             >
               <Ikon className="size-5" aria-hidden="true" />
-              {label}
+              {pendek ?? label}
             </Link>
           </li>
         ))}

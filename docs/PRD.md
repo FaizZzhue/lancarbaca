@@ -81,9 +81,9 @@ Dikerjakan berurutan: F10, F11, lalu F12. Tidak boleh menggeser tugas wajib yang
 |---|---|---|---|
 | F10 | Gamifikasi kemajuan pribadi | Bintang 1–3 per sesi, lencana, layar perayaan, kartu Bintang Kelas dan Paling Berkembang, papan proyektor | Dikerjakan |
 | F11 | Laporan orang tua | Tautan rahasia yang bisa kedaluwarsa dan dicabut, halaman laporan ramah ponsel tanpa login | Dikerjakan |
-| F12 | Pojok Baca | Katalog buku anak yang menaut ke situs sumber | **Opsional**, hanya bila F10–F11 lolos uji produksi |
+| F12 | Pojok Baca | Katalog buku anak yang menaut ke situs sumber | Dikerjakan 22 Des setelah F10–F11 lolos uji produksi |
 
-F10 dan F11 ter-deploy paling lambat **Jumat, 25 Desember 2026**. Bila F12 belum sempat sebelum 26 Desember, hentikan dan tulis sebagai rencana di Bab 6 proposal.
+F10 dan F11 ter-deploy paling lambat **Jumat, 25 Desember 2026**. F12 selesai 22 Desember 2026, sebelum batas 26 Desember.
 
 ### 5.4 Di luar cakupan
 Rekaman audio, model ASR sendiri, aplikasi seluler native, akun siswa, akun orang tua, ranking skor antarsiswa, menyimpan atau menyalin isi buku, akun kepala sekolah, mode luring/PWA, penilaian prosodi, pertanyaan pemahaman. Semua dicatat sebagai pengembangan lanjutan (Bab 6 proposal).
@@ -235,7 +235,8 @@ Menu katalog buku anak, **bukan bagian asesmen**. Aplikasi hanya menyimpan data 
 - **`/pojok-baca`:** kartu buku, filter jenjang, pencarian judul, tombol "Baca di <sumber>" di tab baru dengan `rel="noopener noreferrer"`.
 - **`/pojok-baca/kelola`:** khusus admin; cari lalu tambah, form manual, ubah, hapus.
 - **Admin:** kolom `guru.is_admin`, hanya dapat diubah lewat SQL atau service role.
-- **Data awal:** 8–12 buku yang tautannya benar-benar dibuka. Jangan mengarang judul atau tautan.
+- **Data awal:** 8–12 buku yang tautannya benar-benar dibuka. Jangan mengarang judul atau tautan. Terisi 12 buku (11 Let's Read, 1 Open Library); Google Books menyusul bila kunci API tersedia.
+- **Pengaman tautan:** tautan dan sampul hanya diterima dari host situs sumber yang dikenal.
 - **Uji, minimal 5 kasus:** pemetaan respons kedua API, validasi form manual, RLS guru biasa dan admin.
 
 ## 8. Data (Supabase)
