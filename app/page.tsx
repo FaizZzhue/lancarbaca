@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { LompatKonten } from "@/components/lompat-konten";
 import { Button } from "@/components/ui/button";
 import { GAYA_LABEL } from "@/lib/gaya-kata";
 import type { Label } from "@/lib/scoring";
@@ -24,8 +25,9 @@ export default async function Beranda() {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <LompatKonten />
       <Kepala masuk={masuk} />
-      <main className="flex-1">
+      <main id="konten" tabIndex={-1} className="flex-1 outline-none">
         <Hero masuk={masuk} />
         <Masalah />
         <CaraKerja />
@@ -287,7 +289,10 @@ function CaraKerja() {
       <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {langkah.map(({ ikon: Ikon, ...l }, i) => (
           <li key={l.judul} className="bg-card relative rounded-2xl border p-6">
-            <span className="text-muted-foreground/40 font-heading absolute top-4 right-5 text-4xl font-extrabold">
+            <span
+              aria-hidden="true"
+              className="text-muted-foreground/40 font-heading absolute top-4 right-5 text-4xl font-extrabold"
+            >
               {i + 1}
             </span>
             <span className="bg-accent text-brand mb-4 inline-flex size-11 items-center justify-center rounded-xl">
@@ -337,9 +342,11 @@ function Manfaat() {
             Data membaca yang rapi, tanpa menambah beban guru.
           </Judul>
           <p className="text-muted-foreground text-pretty">
-            Pengenalan suara otomatis sudah terbukti layak untuk menilai kelancaran membaca: skor
-            otomatis berkorelasi r = 0,98 dengan penilai ahli (Henkel dkk., 2025). LancarBaca
-            membawanya ke teks berbahasa Indonesia, langsung di peramban.
+            Pengenalan suara otomatis menjanjikan untuk menilai kelancaran membaca. Pada rekaman
+            siswa di Ghana, skor dari model Whisper berkorelasi r = 0,98 dengan penilai ahli (Henkel
+            dkk., 2025). LancarBaca menerapkan gagasan serupa untuk teks berbahasa Indonesia dengan
+            pengenalan suara bawaan peramban. Akurasinya pada suara anak Indonesia masih perlu
+            diuji, karena itu guru selalu memeriksa hasilnya.
           </p>
         </div>
         <ul className="grid gap-4 sm:grid-cols-2">
@@ -373,7 +380,7 @@ function Ajakan({ masuk }: { masuk: boolean }) {
         >
           Mulai asesmen pertama hari ini.
         </h2>
-        <p className="relative mx-auto mt-3 max-w-xl text-white/85">
+        <p className="relative mx-auto mt-3 max-w-xl text-white">
           Buat kelas, tempel daftar nama siswa, dan jalankan sesi membaca pertama dalam beberapa
           menit.
         </p>

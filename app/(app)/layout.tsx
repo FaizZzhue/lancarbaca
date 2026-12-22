@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { MenuAkun } from "@/components/app/menu-akun";
 import { NavAtas, NavBawah } from "@/components/app/nav-utama";
 import { Logo } from "@/components/logo";
+import { LompatKonten } from "@/components/lompat-konten";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -19,6 +20,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <LompatKonten />
       <header className="bg-background/95 sticky top-0 z-40 border-b backdrop-blur">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4">
           <Logo href="/dasbor" />
@@ -26,7 +28,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <div className="ml-auto">{profil && <MenuAkun {...profil} />}</div>
         </div>
       </header>
-      <div className="flex-1 pb-20 md:pb-0">{children}</div>
+      <div id="konten" tabIndex={-1} className="flex-1 pb-20 outline-none md:pb-0">
+        {children}
+      </div>
       <NavBawah />
     </div>
   );

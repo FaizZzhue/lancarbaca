@@ -105,7 +105,7 @@ Aturan: kerjakan P0 berurutan. P1 hanya disentuh setelah seluruh P0 ter-deploy d
 
 ### T15 Landing & UI
 - [x] T15.1 Landing: hero, masalah (data PISA/Bank Dunia), cara kerja, manfaat, CTA Masuk/Daftar
-- [ ] T15.2 Audit UI/UX: konsistensi, kontras AA, fokus keyboard, loading & error state
+- [x] T15.2 Audit UI/UX: konsistensi, kontras AA, fokus keyboard, loading & error state
 - [ ] T15.3 Uji menyeluruh di ponsel Android (Chrome) dan Edge desktop
 
 ### T16 README & kualitas kode

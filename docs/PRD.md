@@ -222,7 +222,7 @@ README.md
 ```
 
 ## 12. Desain
-- **Palet:** merah `#D10005` (aksen/CTA), hitam `#1D181F` (teks/heading), putih, abu-abu netral. Status kata: hijau `#16A34A`, merah, abu-abu.
+- **Palet:** merah `#D10005` (aksen/CTA), hitam `#1D181F` (teks/heading), putih, abu-abu netral. Status kata: hijau `#15803D`, merah, abu-abu `#6F6A75` (kontras AA pada latar putih).
 - **Huruf:** Montserrat untuk judul & UI; teks bacaan memakai **Lexend** 24–32 px.
 - **Nada:** bersih, hangat, profesional untuk guru; layar baca minim gangguan untuk anak.
 

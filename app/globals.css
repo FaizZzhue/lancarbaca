@@ -59,9 +59,9 @@
   /* Palet LancarBaca */
   --brand: #d10005;
   --ink: #1d181f;
-  --word-benar: #16a34a;
+  --word-benar: #15803d;
   --word-salah: #d10005;
-  --word-terlewat: #8a8590;
+  --word-terlewat: #6f6a75;
   /* Grafik status target; pasangan lolos uji buta warna & kontras (dataviz validator). */
   --target-capai: #3b6fb6;
   --target-bawah: #d10005;
@@ -83,7 +83,8 @@
   --destructive: #b00004;
   --border: #e6e3e8;
   --input: #e6e3e8;
-  --ring: #d10005;
+  /* Hitam, bukan merah: terlihat di tombol merah dan tidak menyerupai galat. */
+  --ring: var(--ink);
   --chart-1: #d10005;
   --chart-2: #1d181f;
   --chart-3: #16a34a;
@@ -140,7 +141,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   body {
     @apply bg-background text-foreground;

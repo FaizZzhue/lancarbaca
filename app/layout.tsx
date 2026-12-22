@@ -32,7 +32,7 @@ export default function RootLayout({
     <html lang="id" className={`${montserrat.variable} ${lexend.variable}`}>
       <body className="antialiased">
         {children}
-        <Toaster richColors position="top-center" />
+        <Toaster theme="light" richColors position="top-center" />
       </body>
     </html>
   );
