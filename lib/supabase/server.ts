@@ -27,8 +27,9 @@ export async function createClient() {
 }
 
 /**
- * Klien service role. HANYA untuk server, dan hanya untuk memanggil `simpan_sesi`
- * setelah guru diverifikasi dan skor dihitung ulang. Melewati RLS.
+ * Klien service role. HANYA untuk server. Melewati RLS, jadi dipakai di dua tempat saja:
+ * memanggil `simpan_sesi` setelah guru diverifikasi dan skor dihitung ulang, dan membaca
+ * laporan orang tua setelah token tautannya terbukti sah.
  */
 export function createAdminClient() {
   const env = supabaseEnv();

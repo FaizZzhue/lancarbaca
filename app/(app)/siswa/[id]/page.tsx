@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BarisBintang } from "@/components/gamifikasi/bintang";
 import { Lencana } from "@/components/gamifikasi/lencana";
+import { BagikanOrtu } from "@/components/siswa/bagikan-ortu";
 import { GrafikRiwayat } from "@/components/siswa/grafik-riwayat";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { bintangPerSesi, hitungLencana } from "@/lib/gamifikasi";
+import { tautanAktif } from "@/lib/laporan-ortu";
 import { ringkasRiwayat } from "@/lib/riwayat";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -32,6 +34,12 @@ const fmtTanggal = new Intl.DateTimeFormat("id-ID", {
   timeZone: "Asia/Jakarta",
 });
 
+const fmtWaktu = new Intl.DateTimeFormat("id-ID", {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "Asia/Jakarta",
+});
+
 /** Riwayat asesmen satu siswa (F8). RLS memastikan hanya guru pemilik kelas yang melihat. */
 export default async function RiwayatSiswaPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -39,15 +47,23 @@ export default async function RiwayatSiswaPage({ params }: { params: Promise<{ i
   const supabase = await createClient();
   if (!supabase) notFound();
 
-  const { data: siswa } = await supabase
-    .from("siswa")
-    .select(
-      `id, nama_panggilan, nomor_absen,
+  const [{ data: siswa }, { data: tautan }] = await Promise.all([
+    supabase
+      .from("siswa")
+      .select(
+        `id, nama_panggilan, nomor_absen,
        kelas:kelas_id ( id, nama_kelas, jenjang, target_kcpm, is_demo ),
        sesi_asesmen ( id, tanggal, kcpm, akurasi, teks:teks_id ( judul ) )`,
-    )
-    .eq("id", id)
-    .maybeSingle();
+      )
+      .eq("id", id)
+      .maybeSingle(),
+    supabase
+      .from("tautan_ortu")
+      .select("kedaluwarsa_pada, dicabut_pada, terakhir_dibuka")
+      .eq("siswa_id", id)
+      .is("dicabut_pada", null)
+      .maybeSingle(),
+  ]);
   if (!siswa) notFound();
 
   const kelas = siswa.kelas as unknown as {
@@ -95,11 +111,26 @@ export default async function RiwayatSiswaPage({ params }: { params: Promise<{ i
             {target != null && ` · target ${target} KCPM`}
           </p>
         </div>
-        <Button asChild className="h-11">
-          <Link href={mulai}>
-            <Mic /> Asesmen {siswa.nama_panggilan}
-          </Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <BagikanOrtu
+            siswaId={siswa.id}
+            nama={siswa.nama_panggilan}
+            adaSesi={r.sesi.length > 0}
+            tautan={
+              tautan && {
+                aktif: tautanAktif(tautan),
+                berlakuSampai: fmtTanggal.format(new Date(tautan.kedaluwarsa_pada)),
+                terakhirDibuka:
+                  tautan.terakhir_dibuka && fmtWaktu.format(new Date(tautan.terakhir_dibuka)),
+              }
+            }
+          />
+          <Button asChild className="h-11">
+            <Link href={mulai}>
+              <Mic /> Asesmen {siswa.nama_panggilan}
+            </Link>
+          </Button>
+        </div>
       </div>
 
       {r.sesi.length === 0 ? (

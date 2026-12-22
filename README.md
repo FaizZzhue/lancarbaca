@@ -33,6 +33,7 @@ Semua nama siswa pada gambar adalah data contoh.
 | 📊  | **Dasbor kelas**            | Rerata KCPM, grafik KCPM per siswa dengan garis target, daftar siswa yang perlu perhatian          |
 | 📈  | **Riwayat siswa**           | Grafik KCPM dan akurasi dari waktu ke waktu, tabel semua sesi                                      |
 | ⭐  | **Bintang & lencana**       | Layar perayaan setelah sesi; siswa dibandingkan dengan dirinya sendiri, tanpa peringkat            |
+| 👪  | **Laporan orang tua**       | Tautan rahasia per siswa untuk dibuka di ponsel tanpa akun; punya masa berlaku dan bisa dicabut    |
 | 📽️  | **Papan kelas**             | Target bintang bersama dan siswa yang paling berkembang, untuk proyektor                           |
 | 📄  | **Ekspor CSV**              | Rekap kelas siap dibuka di Excel                                                                   |
 | 🧪  | **Mode coba**               | `/coba` untuk mencoba sesi membaca tanpa akun, hasilnya tidak disimpan                             |
@@ -69,7 +70,8 @@ Semuanya dihitung dari sesi yang tersimpan di server ([`lib/gamifikasi.ts`](lib/
 - **Tanpa rekaman audio.** Yang disimpan hanya transkrip teks dan label tiap kata. Saat sesi berjalan, pengenalan suara Google Chrome memproses suara di server Google. Hal ini dijelaskan kepada guru sebelum sesi pertama.
 - **Data siswa minimal:** hanya nama panggilan dan nomor absen. Siswa tidak membuat akun.
 - **Row Level Security** aktif di semua tabel: guru hanya dapat melihat kelas, siswa, sesi, dan teks miliknya sendiri.
-- **Kunci rahasia Supabase hanya di server.** Kunci ini dipakai untuk menyimpan sesi lewat fungsi basis data yang hanya boleh dijalankan server, dan tidak pernah dikirim ke peramban.
+- **Laporan orang tua hanya terbuka bila guru membagikannya.** Tautannya berisi token acak 32 byte; basis data hanya menyimpan hash SHA-256-nya. Satu tautan membuka laporan satu siswa, berlaku 7, 30, atau 90 hari, dan bisa dicabut kapan saja. Nomor absen, transkrip, teks lengkap, dan data siswa lain tidak ditampilkan, dan halamannya tidak diindeks mesin pencari.
+- **Kunci rahasia Supabase hanya di server.** Kunci ini dipakai untuk menyimpan sesi lewat fungsi basis data yang hanya boleh dijalankan server dan untuk membaca laporan orang tua setelah tautannya terbukti sah, dan tidak pernah dikirim ke peramban.
 
 ## Peramban yang didukung
 
@@ -106,14 +108,15 @@ cp .env.example .env.local
 
 Jalankan berkas di [`supabase/migrations/`](supabase/migrations) **berurutan** di Supabase Dashboard → SQL Editor:
 
-| Berkas                                     | Isi                                                                 |
-| ------------------------------------------ | ------------------------------------------------------------------- |
-| `20261221000001_skema.sql`                 | Tabel, relasi, dan trigger pembuatan profil guru                    |
-| `20261221000002_rls.sql`                   | Kebijakan Row Level Security                                        |
-| `20261221000003_simpan_sesi.sql`           | Fungsi `simpan_sesi` untuk menyimpan sesi dan detail kata sekaligus |
-| `20261221000004_cabut_execute_trigger.sql` | Mencabut izin menjalankan fungsi trigger dari klien                 |
-| `20261222000001_teks_bawaan.sql`           | 8 teks bacaan bawaan                                                |
-| `20261222000002_gamifikasi.sql`            | Target bintang dan pilihan layar perayaan per kelas                 |
+| Berkas                                     | Isi                                                                         |
+| ------------------------------------------ | --------------------------------------------------------------------------- |
+| `20261221000001_skema.sql`                 | Tabel, relasi, dan trigger pembuatan profil guru                            |
+| `20261221000002_rls.sql`                   | Kebijakan Row Level Security                                                |
+| `20261221000003_simpan_sesi.sql`           | Fungsi `simpan_sesi` untuk menyimpan sesi dan detail kata sekaligus         |
+| `20261221000004_cabut_execute_trigger.sql` | Mencabut izin menjalankan fungsi trigger dari klien                         |
+| `20261222000001_teks_bawaan.sql`           | 8 teks bacaan bawaan                                                        |
+| `20261222000002_gamifikasi.sql`            | Target bintang dan pilihan layar perayaan per kelas                         |
+| `20261222000003_tautan_ortu.sql`           | Tautan laporan orang tua: hash token, masa berlaku, RLS, dan izin per kolom |
 
 Jika memakai Supabase CLI, cukup jalankan `supabase link` lalu `supabase db push`.
 

@@ -327,7 +327,7 @@ function Manfaat() {
     {
       ikon: ShieldCheck,
       judul: "Data anak terlindungi",
-      isi: "Tanpa rekaman suara dan tanpa akun siswa. Hanya nama panggilan dan nomor absen, terlihat oleh gurunya saja.",
+      isi: "Tanpa rekaman suara dan tanpa akun siswa. Hanya nama panggilan dan nomor absen, terlihat oleh gurunya, dan oleh orang tua bila guru membagikan tautan laporan.",
     },
   ];
   return (

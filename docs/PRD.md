@@ -80,7 +80,7 @@ Dikerjakan berurutan: F10, F11, lalu F12. Tidak boleh menggeser tugas wajib yang
 | # | Fitur | Ringkas | Status |
 |---|---|---|---|
 | F10 | Gamifikasi kemajuan pribadi | Bintang 1–3 per sesi, lencana, layar perayaan, kartu Bintang Kelas dan Paling Berkembang, papan proyektor | Dikerjakan |
-| F11 | Laporan orang tua | Tautan rahasia yang bisa kedaluwarsa dan dicabut, halaman laporan ramah ponsel tanpa login | Setelah F10 |
+| F11 | Laporan orang tua | Tautan rahasia yang bisa kedaluwarsa dan dicabut, halaman laporan ramah ponsel tanpa login | Dikerjakan |
 | F12 | Pojok Baca | Katalog buku anak yang menaut ke situs sumber | **Opsional**, hanya bila F10–F11 lolos uji produksi |
 
 F10 dan F11 ter-deploy paling lambat **Jumat, 25 Desember 2026**. Bila F12 belum sempat sebelum 26 Desember, hentikan dan tulis sebagai rencana di Bab 6 proposal.

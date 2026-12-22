@@ -11,7 +11,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 
-const KUNCI = "lancarbaca:privasi-v1";
+const KUNCI = "lancarbaca:privasi-v2";
 
 export function privasiSudahDisetujui(): boolean {
   try {
@@ -52,6 +52,10 @@ export function PrivasiDialog({
               <p>
                 <strong>LancarBaca tidak menyimpan rekaman suara.</strong> Yang disimpan hanya teks
                 hasil pengenalan dan penilaian per kata.
+              </p>
+              <p>
+                Hasilnya hanya terlihat oleh Anda, kecuali Anda membagikan tautan laporan kepada
+                orang tua siswa.
               </p>
             </div>
           </AlertDialogDescription>

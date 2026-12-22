@@ -158,15 +158,15 @@ Pengelompokan "Hari 1–7" di bawah adalah rencana awal; P0 selesai lebih cepat.
 
 ### T20 Laporan orang tua (F11, PRD §7.10)
 
-- [ ] T20.1 Migrasi `tautan_ortu` + RLS + uji
-  - [ ] Izin `anon` dicabut, UPDATE hanya kolom `dicabut_pada`, satu tautan aktif per siswa
-  - [ ] Uji RLS: guru A tidak dapat membaca atau mencabut tautan guru B; Security Advisor bersih
-- [ ] T20.2 Buat dan cabut tautan di riwayat siswa: masa berlaku 7/30/90 hari, salin, WhatsApp, status, peringatan wajib
-- [ ] T20.3 Halaman publik `/laporan/[token]`
-  - [ ] `lib/laporan-ortu.ts`: token, hash, saran latihan, penyusun data tanpa kolom terlarang; ≥ 8 kasus Vitest
-  - [ ] Pesan seragam untuk tautan tidak berlaku; `noindex`, `no-store`, `no-referrer`; metadata tanpa nama siswa
-  - [ ] Bot pratinjau tidak memperbarui `terakhir_dibuka`
-- [ ] T20.4 Teks privasi: landing page ("terlihat oleh gurunya saja"), dialog privasi, README; tabel migrasi README
+- [x] T20.1 Migrasi `tautan_ortu` + RLS + uji
+  - [x] Izin `anon` dicabut, UPDATE hanya kolom `dicabut_pada`, satu tautan aktif per siswa
+  - [x] Uji RLS: guru A tidak dapat membaca atau mencabut tautan guru B; Security Advisor bersih
+- [x] T20.2 Buat dan cabut tautan di riwayat siswa: masa berlaku 7/30/90 hari, salin, WhatsApp, status, peringatan wajib
+- [x] T20.3 Halaman publik `/laporan/[token]`
+  - [x] `lib/laporan-ortu.ts`: token, hash, saran latihan, penyusun data tanpa kolom terlarang; ≥ 8 kasus Vitest
+  - [x] Pesan seragam untuk tautan tidak berlaku; `noindex`, `no-store`, `no-referrer`; metadata tanpa nama siswa
+  - [x] Bot pratinjau tidak memperbarui `terakhir_dibuka`
+- [x] T20.4 Teks privasi: landing page ("terlihat oleh gurunya saja"), dialog privasi, README; tabel migrasi README
 - [ ] T20.5 Deploy dan uji produksi di ponsel: buka tanpa login, kirim lewat WhatsApp, cabut lalu buka lagi
 
 ### T21 Pojok Baca (F12, **opsional**, PRD §7.11)

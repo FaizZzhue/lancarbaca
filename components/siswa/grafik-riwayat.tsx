@@ -32,10 +32,13 @@ export function GrafikRiwayat({
   sesi,
   ukuran,
   target,
+  bacaSaja = false,
 }: {
   sesi: Sesi[];
   ukuran: "kcpm" | "akurasi";
   target?: number | null;
+  /** Untuk laporan orang tua: tanpa tautan ke hasil sesi dan tanpa judul teks. */
+  bacaSaja?: boolean;
 }) {
   const router = useRouter();
   const data: Titik[] = sesi.map((s, i) => ({ ...s, i }));
@@ -50,16 +53,16 @@ export function GrafikRiwayat({
       config={config}
       className="aspect-auto h-56 w-full"
       role="img"
-      aria-label={`Grafik ${nama} ${data.length} sesi. Rincian ada di tabel sesi.`}
+      aria-label={`Grafik ${nama} ${data.length} sesi. ${bacaSaja ? `Nilai: ${data.map((d) => d[ukuran]).join(", ")}.` : "Rincian ada di tabel sesi."}`}
     >
       <LineChart
         data={data}
         margin={{ left: 0, right: 16, top: 12, bottom: 4 }}
         onClick={(s) => {
           const d = data[Number(s?.activeTooltipIndex)];
-          if (d) router.push(`/sesi/${d.id}/hasil`);
+          if (d && !bacaSaja) router.push(`/sesi/${d.id}/hasil`);
         }}
-        className="cursor-pointer"
+        className={bacaSaja ? undefined : "cursor-pointer"}
       >
         <CartesianGrid vertical={false} />
         <XAxis
@@ -89,12 +92,14 @@ export function GrafikRiwayat({
                 <p className="text-muted-foreground text-xs">
                   {fmtPanjang.format(new Date(d.tanggal))}
                 </p>
-                <p className="font-medium">{d.judulTeks ?? "Teks sudah dihapus"}</p>
+                {!bacaSaja && <p className="font-medium">{d.judulTeks ?? "Teks sudah dihapus"}</p>}
                 <p className="tabular-nums">
                   <span className="font-semibold">{d.kcpm}</span> KCPM ·{" "}
                   {d.akurasi.toLocaleString("id-ID")}% akurasi
                 </p>
-                <p className="text-muted-foreground mt-1 text-xs">Klik untuk lihat hasil</p>
+                {!bacaSaja && (
+                  <p className="text-muted-foreground mt-1 text-xs">Klik untuk lihat hasil</p>
+                )}
               </div>
             );
           }}
@@ -107,7 +112,8 @@ export function GrafikRiwayat({
             strokeDasharray="6 4"
             label={{
               value: `Target ${target}`,
-              position: "insideTopLeft",
+              // Di sisi garis yang kosong, supaya tidak menimpa titik pertama.
+              position: data[0].kcpm < target ? "insideBottomLeft" : "insideTopLeft",
               fill: "var(--muted-foreground)",
               fontSize: 12,
             }}
