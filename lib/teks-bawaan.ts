@@ -39,15 +39,15 @@ Kakak datang membawa galah bambu. Mereka berhasil mengambil layang-layang dari d
   },
   {
     id: "b0a7e5a0-0000-4000-8000-000000000003",
-    judul: "Momo Hilang",
+    judul: "Manis Hilang",
     jenjang: 1,
-    isi: `Nina punya kucing belang bernama Momo. Momo suka tidur santai di kursi dekat jendela.
+    isi: `Nina punya kucing belang bernama Manis. Manis suka tidur santai di kursi dekat jendela.
 
-Pagi ini Momo tidak ada di kursi. Nina mencari ke dapur dan ke kamar. Momo tetap tidak ada.
+Pagi ini Manis tidak ada di kursi. Nina mencari ke dapur dan ke kamar. Manis tetap tidak ada.
 
-Lalu Nina mendengar suara pelan dari kebun. Ternyata Momo sedang bermain bola benang. Bola itu tersangkut di pagar bambu.
+Lalu Nina mendengar suara pelan dari kebun. Ternyata Manis sedang bermain bola benang. Bola itu tersangkut di pagar bambu.
 
-Nina tertawa. Ia mengambil bola itu, lalu memeluk Momo erat-erat. Kakak Putri ikut tersenyum melihat mereka.`,
+Nina tertawa. Ia mengambil bola itu, lalu memeluk Manis erat-erat. Kakak Putri ikut tersenyum melihat mereka.`,
   },
   {
     id: "b0a7e5a0-0000-4000-8000-000000000004",

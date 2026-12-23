@@ -12,13 +12,13 @@ Dina tersenyum senang. Ia berjanji akan merawat bunga setiap hari.', 43, null),
 Tiba-tiba benangnya putus. Layang-layang melayang jauh ke arah sungai. Raka berlari mengejar sambil berteriak memanggil kakaknya.
 
 Kakak datang membawa galah bambu. Mereka berhasil mengambil layang-layang dari dahan pohon. Raka tertawa lega, lalu mereka pulang bersama sebelum matahari terbenam.', 55, null),
-  ('b0a7e5a0-0000-4000-8000-000000000003', 'Momo Hilang', 1, 'Nina punya kucing belang bernama Momo. Momo suka tidur santai di kursi dekat jendela.
+  ('b0a7e5a0-0000-4000-8000-000000000003', 'Manis Hilang', 1, 'Nina punya kucing belang bernama Manis. Manis suka tidur santai di kursi dekat jendela.
 
-Pagi ini Momo tidak ada di kursi. Nina mencari ke dapur dan ke kamar. Momo tetap tidak ada.
+Pagi ini Manis tidak ada di kursi. Nina mencari ke dapur dan ke kamar. Manis tetap tidak ada.
 
-Lalu Nina mendengar suara pelan dari kebun. Ternyata Momo sedang bermain bola benang. Bola itu tersangkut di pagar bambu.
+Lalu Nina mendengar suara pelan dari kebun. Ternyata Manis sedang bermain bola benang. Bola itu tersangkut di pagar bambu.
 
-Nina tertawa. Ia mengambil bola itu, lalu memeluk Momo erat-erat. Kakak Putri ikut tersenyum melihat mereka.', 67, null),
+Nina tertawa. Ia mengambil bola itu, lalu memeluk Manis erat-erat. Kakak Putri ikut tersenyum melihat mereka.', 67, null),
   ('b0a7e5a0-0000-4000-8000-000000000004', 'Ke Pasar Bersama Nenek', 2, 'Hari Minggu, Bayu ikut Nenek ke pasar. Pasar itu ramai sekali. Ada penjual sayur, buah, dan ikan. Sebuah truk sayur berhenti di depan pasar.
 
 Nenek membeli tomat, wortel, dan kangkung. Bayu membawa keranjang dengan hati-hati. Di ujung pasar ada penjual kue putu. Asapnya mengepul dan baunya harum.

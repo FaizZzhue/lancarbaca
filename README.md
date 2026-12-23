@@ -137,6 +137,7 @@ Jalankan berkas di [`supabase/migrations/`](supabase/migrations) **berurutan** d
 | `20261222000004_pojok_baca.sql`            | Koleksi buku, peran admin, dan pembatasan kolom profil yang bisa diubah guru |
 | `20261222000005_buku_awal.sql`             | 12 buku awal Pojok Baca                                                      |
 | `20261222000006_pojok_baca_umum.sql`       | Akses baca Pojok Baca untuk umum dan sampul buku awal                        |
+| `20261223000001_nama_teks_manis.sql`       | Nama tokoh teks kelas 1 diganti agar mudah dikenali mesin suara              |
 
 Jika memakai Supabase CLI, cukup jalankan `supabase link` lalu `supabase db push`.
 
