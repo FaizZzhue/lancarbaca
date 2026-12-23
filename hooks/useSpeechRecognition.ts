@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
+  bolehDicobaLagi,
   gabungPotongan,
   getSpeechRecognition,
   klasifikasiGalat,
@@ -16,10 +17,12 @@ export type StatusPengenalan = "diam" | "menyambung" | "mendengar" | "berhenti";
 const MAKS_MULAI_ULANG = 8;
 const JENDELA_MULAI_ULANG_MS = 4000;
 /**
- * Jeda sebelum mencoba lagi bila layanan suara menolak. Di sebagian HP Android, sesi kedua bisa
- * ditolak sesaat padahal izin mikrofon sudah diberikan.
+ * Jeda sebelum mencoba lagi bila layanan suara menolak atau jaringan putus. Chrome Android memakai
+ * galat `not-allowed` juga saat layanan suara kebanyakan permintaan, jadi jedanya makin panjang.
  */
-const JEDA_COBA_LAGI_MS = [400, 800, 1500];
+const JEDA_COBA_LAGI_MS = [400, 800, 1500, 2500, 4000, 5000];
+/** Bila peramban tidak mengirim `audiostart`, mikrofon dianggap siap sekian lama setelah `start`. */
+const BATAS_TUNGGU_SIAP_MS = 2000;
 /** Waktu tunggu hasil final setelah stop() sebelum menyerah. */
 const BATAS_TUNGGU_STOP_MS = 1500;
 
@@ -31,7 +34,8 @@ const berlanggananKosong = () => () => {};
  * - `continuous` + `interimResults`, bahasa `id-ID`.
  * - Chrome menghentikan sesi setelah hening; selama masih aktif, pengenalan dimulai ulang
  *   otomatis di `onend` dan transkrip sebelumnya tetap disimpan.
- * - Bila layanan suara menolak, pengenalan dicoba lagi (status `menyambung`) sebelum menyerah.
+ * - Status `menyambung` sampai mikrofon benar-benar merekam (`audiostart`), agar kata pertama
+ *   tidak hilang. Bila layanan suara menolak, pengenalan dicoba lagi sebelum menyerah.
  * - `transkrip` = gabungan hasil final + interim terbaru, diperbarui setiap ada hasil.
  * - `stop()` mengembalikan transkrip akhir setelah peramban mengirim hasil terakhir.
  */
@@ -45,6 +49,8 @@ export function useSpeechRecognition({ lang = "id-ID" }: { lang?: string } = {})
   const [status, setStatus] = useState<StatusPengenalan>("diam");
   const [transkrip, setTranskrip] = useState("");
   const [galat, setGalat] = useState<JenisGalatSuara | null>(null);
+  /** Kode asli dari peramban, ditampilkan agar kendala di perangkat guru bisa ditelusuri. */
+  const [kodeGalat, setKodeGalat] = useState<string | null>(null);
 
   const recRef = useRef<SpeechRecognitionLike | null>(null);
   const aktifRef = useRef(false);
@@ -107,41 +113,52 @@ export function useSpeechRecognition({ lang = "id-ID" }: { lang?: string } = {})
 
     const rec = new Ctor();
     let tolakan = false;
+    let penungguSiap: ReturnType<typeof setTimeout> | undefined;
+    const siap = () => {
+      clearTimeout(penungguSiap);
+      if (recRef.current === rec && aktifRef.current) setStatus("mendengar");
+    };
     rec.lang = lang;
     rec.continuous = true;
     rec.interimResults = true;
     rec.maxAlternatives = 1;
 
+    // `start` bisa datang sebelum mikrofon merekam; `audiostart` tanda yang sebenarnya.
     rec.onstart = () => {
-      if (recRef.current === rec && aktifRef.current) setStatus("mendengar");
+      clearTimeout(penungguSiap);
+      penungguSiap = setTimeout(siap, BATAS_TUNGGU_SIAP_MS);
     };
+    rec.onaudiostart = siap;
     rec.onresult = (e) => {
       if (recRef.current !== rec) return;
       penolakanRef.current = 0;
+      siap();
       const { final, interim } = pisahkanHasil(e.results);
       sesiFinalRef.current = final;
       sesiInterimRef.current = interim;
       perbarui();
     };
     rec.onerror = (e) => {
+      clearTimeout(penungguSiap);
       if (recRef.current !== rec) return;
       const jenis = klasifikasiGalat(e.error);
       if (!jenis) return;
-      if (jenis === "izin-ditolak" && aktifRef.current) {
-        if (penolakanRef.current < JEDA_COBA_LAGI_MS.length) {
-          tolakan = true; // dicoba lagi di onend
-          setStatus("menyambung");
-          return;
-        }
-        // Izin situs sudah diperiksa sebelum sesi dimulai, jadi yang menolak layanan suaranya.
-        aktifRef.current = false;
-        setGalat("layanan-menolak");
+      if (
+        aktifRef.current &&
+        bolehDicobaLagi(jenis) &&
+        penolakanRef.current < JEDA_COBA_LAGI_MS.length
+      ) {
+        tolakan = true; // dicoba lagi di onend
+        setStatus("menyambung");
         return;
       }
       aktifRef.current = false;
-      setGalat(jenis);
+      setKodeGalat(e.error);
+      // Izin situs sudah diperiksa sebelum sesi dimulai, jadi yang menolak layanan suaranya.
+      setGalat(jenis === "izin-ditolak" ? "layanan-menolak" : jenis);
     };
     rec.onend = () => {
+      clearTimeout(penungguSiap);
       if (recRef.current !== rec) return;
       // Simpan semua hasil sesi ini (termasuk interim yang belum sempat final).
       tersimpanRef.current = [
@@ -173,8 +190,9 @@ export function useSpeechRecognition({ lang = "id-ID" }: { lang?: string } = {})
     transkripRef.current = "";
     setTranskrip("");
     setGalat(null);
+    setKodeGalat(null);
     aktifRef.current = true;
-    setStatus("mendengar");
+    setStatus("menyambung");
     mulaiSesi();
     return true;
   }, [lang, mulaiSesi, perbarui, selesaikanStop]);
@@ -203,5 +221,5 @@ export function useSpeechRecognition({ lang = "id-ID" }: { lang?: string } = {})
     [],
   );
 
-  return { didukung, status, transkrip, galat, start, stop };
+  return { didukung, status, transkrip, galat, kodeGalat, start, stop };
 }

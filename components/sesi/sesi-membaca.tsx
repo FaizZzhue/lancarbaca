@@ -37,6 +37,12 @@ const JEDA_SELESAI_OTOMATIS_MS = 1500;
 
 async function mintaIzinMikrofon(): Promise<JenisGalatSuara | null> {
   if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) return "butuh-https";
+  // Bila sudah diizinkan, mikrofon tidak perlu dibuka di sini agar tidak berebut dengan
+  // layanan suara. Peramban yang tidak mengenal pemeriksaan ini lanjut ke getUserMedia.
+  try {
+    const izin = await navigator.permissions.query({ name: "microphone" as PermissionName });
+    if (izin.state === "granted") return null;
+  } catch {}
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     stream.getTracks().forEach((t) => t.stop());
@@ -163,6 +169,11 @@ export function SesiMembaca({
     onBatal?.();
   };
 
+  const batalMenyambung = () => {
+    setTahap("siap");
+    void berhentiDengar();
+  };
+
   const sisa = Math.max(0, Math.ceil(durasiMaks - detik));
   const progres = Math.min(100, (detik / durasiMaks) * 100);
 
@@ -195,7 +206,12 @@ export function SesiMembaca({
           {galat && (
             <Alert variant="destructive">
               <AlertTitle>{PESAN_GALAT[galat].judul}</AlertTitle>
-              <AlertDescription>{PESAN_GALAT[galat].isi}</AlertDescription>
+              <AlertDescription>
+                <p>{PESAN_GALAT[galat].isi}</p>
+                {!galatMulai && speech.kodeGalat && (
+                  <p className="text-xs">Kode: {speech.kodeGalat}</p>
+                )}
+              </AlertDescription>
             </Alert>
           )}
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
@@ -219,6 +235,24 @@ export function SesiMembaca({
           onSetuju={() => void lanjutkanMulai()}
         />
       </Card>
+    );
+  }
+
+  // Teks baru ditampilkan setelah mikrofon merekam, supaya kata pertama tidak terlewat.
+  if (tahap === "membaca" && menyambung) {
+    return (
+      <div
+        data-membaca
+        className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center"
+        role="status"
+      >
+        <Loader2 className="text-brand size-12 animate-spin" />
+        <p className="text-lg font-semibold">Menyambungkan mikrofon…</p>
+        <p className="text-muted-foreground text-sm">Teks muncul begitu mikrofon siap.</p>
+        <Button variant="outline" className="h-11 px-5" onClick={batalMenyambung}>
+          Batal
+        </Button>
+      </div>
     );
   }
 
@@ -260,11 +294,6 @@ export function SesiMembaca({
                 <>
                   <Loader2 className="size-3 animate-spin" />
                   {teksTuntas ? "Teks selesai dibaca, menghitung hasil…" : "Menghitung hasil…"}
-                </>
-              ) : menyambung ? (
-                <>
-                  <Loader2 className="size-3 animate-spin" />
-                  Menyambungkan mikrofon, tunggu sebentar…
                 </>
               ) : (
                 <>

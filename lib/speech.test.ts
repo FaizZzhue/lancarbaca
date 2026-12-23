@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { gabungPotongan, klasifikasiGalat, pisahkanHasil, type SpeechResultLike } from "./speech";
+import {
+  bolehDicobaLagi,
+  gabungPotongan,
+  klasifikasiGalat,
+  pisahkanHasil,
+  type SpeechResultLike,
+} from "./speech";
 
 const hasil = (teks: string, isFinal: boolean): SpeechResultLike => ({
   isFinal,
@@ -35,5 +41,11 @@ describe("klasifikasiGalat", () => {
     expect(klasifikasiGalat("no-speech")).toBeNull();
     expect(klasifikasiGalat("not-allowed")).toBe("izin-ditolak");
     expect(klasifikasiGalat("network")).toBe("jaringan");
+  });
+  it("mencoba lagi hanya untuk galat yang bisa sesaat", () => {
+    expect(bolehDicobaLagi("izin-ditolak")).toBe(true);
+    expect(bolehDicobaLagi("tidak-ada-mikrofon")).toBe(true);
+    expect(bolehDicobaLagi("jaringan")).toBe(true);
+    expect(bolehDicobaLagi("tidak-didukung")).toBe(false);
   });
 });

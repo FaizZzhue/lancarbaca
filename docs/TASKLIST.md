@@ -124,7 +124,7 @@ Pengelompokan "Hari 1–7" di bawah adalah rencana awal; P0 selesai lebih cepat.
 - [x] T15.1 Landing: hero, masalah (data PISA/Bank Dunia), cara kerja, manfaat, CTA Masuk/Daftar
 - [x] T15.2 Audit UI/UX: konsistensi, kontras AA, fokus keyboard, loading & error state
 - [x] T15.3 Uji menyeluruh di ponsel Android (Chrome) dan Edge desktop
-- [ ] T15.5 Uji dengan anak SD kelas 1 dan 5 (22 Des) — temuan: layanan suara HP menolak di sesi kedua; aplikasi kini mencoba lagi sendiri dan waktu ditahan. Nama "Momo" terdengar "Mama", diganti "Manis". Tinggal memastikan sesi kedua dan ketiga lancar di HP yang sama
+- [ ] T15.5 Uji dengan anak SD kelas 1 dan 5 (22 Des) — temuan: layanan suara HP menolak di sesi kedua; aplikasi mencoba lagi sendiri sampai sekitar 14 detik, dan teks baru muncul setelah mikrofon siap supaya kata pertama tidak hilang. Nama "Momo" terdengar "Mama", diganti "Manis" dan sudah dikenali (23 Des). Tinggal memastikan sesi kedua dan ketiga lancar di HP yang sama
 
 ### T16 README & kualitas kode
 

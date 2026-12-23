@@ -27,6 +27,7 @@ export interface SpeechRecognitionLike {
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
   onstart: (() => void) | null;
+  onaudiostart: (() => void) | null;
 }
 export type SpeechRecognitionCtor = new () => SpeechRecognitionLike;
 
@@ -115,6 +116,11 @@ export function klasifikasiGalat(kode: string): JenisGalatSuara | null {
   }
 }
 
+/** Galat yang sering hanya sesaat (layanan sibuk, jaringan putus-putus), layak dicoba lagi. */
+export function bolehDicobaLagi(jenis: JenisGalatSuara): boolean {
+  return jenis === "izin-ditolak" || jenis === "tidak-ada-mikrofon" || jenis === "jaringan";
+}
+
 /** Galat getUserMedia (DOMException.name) → jenis galat. */
 export function klasifikasiGalatMikrofon(nama: string): JenisGalatSuara {
   if (nama === "NotAllowedError" || nama === "SecurityError") return "izin-ditolak";
@@ -134,7 +140,7 @@ export const PESAN_GALAT: Record<JenisGalatSuara, { judul: string; isi: string }
   },
   "layanan-menolak": {
     judul: "Pengenalan suara belum bisa dimulai",
-    isi: "Izin situs sudah ada, tetapi layanan suara di perangkat ini masih menolak. Tutup tab atau aplikasi lain yang memakai mikrofon, lalu coba lagi. Bila tetap gagal di Android, izinkan Mikrofon untuk aplikasi Google di pengaturan HP.",
+    isi: "Izin situs sudah ada, tetapi layanan suara di perangkat ini masih menolak. Tunggu sekitar satu menit atau muat ulang halaman, lalu coba lagi. Bila tetap gagal di Android, izinkan Mikrofon untuk aplikasi Google di pengaturan HP.",
   },
   "tidak-ada-mikrofon": {
     judul: "Mikrofon tidak ditemukan",
