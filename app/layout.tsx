@@ -6,7 +6,6 @@ import "./globals.css";
 const figtree = Figtree({
   variable: "--font-figtree",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -18,7 +17,7 @@ const lexend = Lexend({
 
 export const metadata: Metadata = {
   title: {
-    default: "LancarBaca — Asesmen Kelancaran Membaca",
+    default: "LancarBaca",
     template: "%s · LancarBaca",
   },
   description: "Asesmen kelancaran membaca nyaring otomatis berbasis web untuk guru Sekolah Dasar.",
