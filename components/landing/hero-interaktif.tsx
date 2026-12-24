@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, MotionConfig } from "framer-motion";
-import { Mic, Play, RotateCcw, Star } from "lucide-react";
+import { BookOpen, Mic, Play, RotateCcw, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -91,13 +91,16 @@ export function HeroInteraktif({ masuk }: { masuk: boolean }) {
             >
               <Magnet>
                 <Button asChild size="lg" className="h-12 rounded-full px-7 text-base font-bold shadow-sm">
-                  <Link href={masuk ? "/sesi/baru" : "/daftar"}>{masuk ? "Mulai Asesmen" : "Daftar Gratis"}</Link>
+                  <Link href={masuk ? "/sesi/baru" : "/coba"}>
+                    <Mic className="size-4" aria-hidden="true" />
+                    {masuk ? "Mulai Asesmen" : "Mulai Latihan"}
+                  </Link>
                 </Button>
               </Magnet>
               <Magnet strength={0.18}>
                 <Button asChild size="lg" variant="outline" className="border-brand/50 text-brand-ink bg-card/85 hover:bg-card h-12 rounded-full px-7 text-base font-bold backdrop-blur-xs">
-                  <Link href="/coba">
-                    <Mic className="text-warm size-4" aria-hidden="true" /> Coba Membaca
+                  <Link href="/pojok-baca">
+                    <BookOpen className="text-warm size-4" aria-hidden="true" /> Pojok Baca
                   </Link>
                 </Button>
               </Magnet>
