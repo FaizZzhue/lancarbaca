@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Lexend, Montserrat } from "next/font/google";
+import { Figtree, Lexend } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -29,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${montserrat.variable} ${lexend.variable}`}>
+    <html lang="id" className={`${figtree.variable} ${lexend.variable}`}>
       <body className="antialiased">
         {children}
         <Toaster theme="light" richColors position="top-center" />
