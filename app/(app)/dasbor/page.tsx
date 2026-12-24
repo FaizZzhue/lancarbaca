@@ -167,7 +167,7 @@ export default async function DasborPage({
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <GrafikKcpmKelas siswa={r.siswa} target={kelas.target_kcpm} />
+              <GrafikKcpmKelas siswa={r.siswa} sesi={sesi ?? []} target={kelas.target_kcpm} />
             </CardContent>
           </Card>
 
