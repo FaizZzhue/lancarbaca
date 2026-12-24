@@ -12,10 +12,10 @@ const MENU = [
   { id: "pojok-baca", href: "/pojok-baca", label: "Pojok Baca" },
 ] as const;
 
-/** Garis baca tepat di bawah kepala halaman (tinggi kepala 64px). */
-const GARIS = 100;
+/** Garis baca tepat di bawah bilah navigasi mengambang. */
+const GARIS = 112;
 
-/** Menu halaman umum; menu yang menyala mengikuti bagian beranda yang sedang dilihat. */
+/** Menu halaman umum; sorotan mengikuti bagian beranda yang sedang dilihat. */
 export function NavSitus() {
   const path = usePathname();
   const [bagian, setBagian] = useState<string | null>(null);
@@ -39,11 +39,10 @@ export function NavSitus() {
   }, [path]);
 
   return (
-    <nav aria-label="Bagian halaman" className="hidden gap-1 text-sm md:flex">
+    <nav aria-label="Bagian halaman" className="hidden items-center gap-1 text-sm md:flex">
       {MENU.map(({ id, href, label }) => {
         const halaman = path === href;
         const aktif = halaman || (path === "/" && bagian === id);
-        // Lompatan di halaman yang sama cukup tautan biasa: Link memuat ulang data beranda dulu.
         const lompat = path === "/" && href.startsWith("/#");
         const Tautan = lompat ? "a" : Link;
         return (
@@ -52,10 +51,10 @@ export function NavSitus() {
             href={lompat ? `#${id}` : href}
             aria-current={halaman ? "page" : aktif ? "location" : undefined}
             className={cn(
-              "rounded-md px-3 py-2 transition-colors",
+              "focus-visible:ring-ring rounded-full px-3.5 py-2 font-medium transition-colors outline-none focus-visible:ring-2",
               aktif
-                ? "bg-accent text-brand font-semibold"
-                : "text-muted-foreground hover:text-foreground",
+                ? "bg-brand-soft text-brand-ink font-semibold"
+                : "text-muted-foreground hover:bg-secondary hover:text-foreground",
             )}
           >
             {label}
