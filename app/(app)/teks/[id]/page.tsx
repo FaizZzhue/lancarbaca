@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ReadingText } from "@/components/sesi/reading-text";
 import { HapusTeks } from "@/components/teks/hapus-teks";
+import { SampulCerita } from "@/components/teks/sampul-cerita";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -48,6 +49,14 @@ export default async function TeksPage({ params }: { params: Promise<{ id: strin
         <ArrowLeft className="size-4" aria-hidden="true" /> Bank teks
       </Link>
 
+      <SampulCerita
+        id={teks.id}
+        judul={teks.judul}
+        jenjang={teks.jenjang}
+        ukuran="spanduk"
+        prioritas
+      />
+
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -55,15 +64,17 @@ export default async function TeksPage({ params }: { params: Promise<{ id: strin
             <Badge variant={milik ? "default" : "secondary"}>
               {milik ? "Milik saya" : "Bawaan"}
             </Badge>
-            <span className="text-muted-foreground text-sm">{teks.jumlah_kata} kata</span>
+            <span className="text-muted-foreground text-sm tabular-nums">
+              {teks.jumlah_kata} kata
+            </span>
           </div>
           <h1 className="font-heading text-2xl font-bold sm:text-3xl">{teks.judul}</h1>
         </div>
         {milik && (
           <div className="flex gap-2">
-            <Button asChild variant="outline" className="h-10">
+            <Button asChild variant="outline" className="h-10 rounded-full">
               <Link href={`/teks/${teks.id}/ubah`}>
-                <Pencil /> Ubah
+                <Pencil className="size-4" aria-hidden="true" /> Ubah
               </Link>
             </Button>
             <HapusTeks id={teks.id} judul={teks.judul} dipakai={dipakai} />
@@ -71,14 +82,14 @@ export default async function TeksPage({ params }: { params: Promise<{ id: strin
         )}
       </div>
 
-      <Button asChild size="lg" className="h-12 w-full text-base sm:w-auto">
+      <Button asChild size="lg" className="h-12 w-full rounded-full px-6 text-base sm:w-auto">
         <Link href={`/sesi/baru?teks=${teks.id}`}>
-          <Mic /> Pakai untuk asesmen
+          <Mic className="size-4" aria-hidden="true" /> Pakai untuk asesmen
         </Link>
       </Button>
 
-      <Card>
-        <CardContent>
+      <Card className="rounded-3xl">
+        <CardContent className="p-6 sm:p-8">
           <ReadingText words={tokenizeReference(teks.isi)} ukuran="sedang" />
         </CardContent>
       </Card>

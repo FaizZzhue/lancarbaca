@@ -102,7 +102,7 @@ function Statistik({
   utama?: boolean;
 }) {
   return (
-    <Card className={cn("gap-1 py-4", utama && "border-brand/40 bg-accent/40")}>
+    <Card className={cn("gap-1 rounded-2xl py-4", utama && "border-brand/40 bg-brand-soft/60")}>
       <CardContent className="space-y-1 px-4">
         <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">{judul}</p>
         <p
@@ -118,7 +118,7 @@ function Statistik({
             className={cn(
               "text-muted-foreground text-xs",
               nada === "baik" && "text-word-benar font-medium",
-              nada === "perhatian" && "text-brand font-medium",
+              nada === "perhatian" && "text-warm-ink font-medium",
             )}
           >
             {catatan}

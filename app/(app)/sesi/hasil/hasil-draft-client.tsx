@@ -115,7 +115,7 @@ export function HasilDraftClient() {
         onLabelChange={ubahLabel}
       />
 
-      <div className="bg-background/95 sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-30 -mx-4 flex flex-wrap items-center gap-2 border-t px-4 py-3 backdrop-blur sm:justify-end md:bottom-0">
+      <div className="bg-background/95 sticky bottom-0 z-30 -mx-4 flex flex-wrap items-center gap-2 border-t px-4 py-3 backdrop-blur sm:justify-end">
         {jumlahKoreksi > 0 && (
           <p className="text-muted-foreground w-full text-sm sm:mr-auto sm:w-auto">
             {jumlahKoreksi} kata dikoreksi guru.{" "}

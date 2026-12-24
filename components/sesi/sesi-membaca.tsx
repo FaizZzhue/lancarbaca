@@ -1,8 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Loader2, Mic, Square, X } from "lucide-react";
+import { Loader2, Mic, Minus, Plus, Square, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { SampulCerita } from "@/components/teks/sampul-cerita";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -21,6 +22,8 @@ export interface HasilMembaca {
 }
 
 interface SesiMembacaProps {
+  teksId?: string;
+  jenjang?: number;
   judul: string;
   isi: string;
   namaSiswa?: string;
@@ -57,6 +60,8 @@ async function mintaIzinMikrofon(): Promise<JenisGalatSuara | null> {
  * teks besar dengan sorotan kata langsung → berhenti otomatis setelah `durasiMaks` detik.
  */
 export function SesiMembaca({
+  teksId,
+  jenjang,
   judul,
   isi,
   namaSiswa,
@@ -75,6 +80,7 @@ export function SesiMembaca({
   const [detik, setDetik] = useState(0);
   const [galatMulai, setGalatMulai] = useState<JenisGalatSuara | null>(null);
   const [privasiTerbuka, setPrivasiTerbuka] = useState(false);
+  const [skalaTeks, setSkalaTeks] = useState<0 | 1 | 2>(1);
   const mulaiRef = useRef(0);
   const selesaiRef = useRef(false);
   const transkripBerubahRef = useRef(0);
@@ -177,22 +183,32 @@ export function SesiMembaca({
   const sisa = Math.max(0, Math.ceil(durasiMaks - detik));
   const progres = Math.min(100, (detik / durasiMaks) * 100);
 
+  const ukuranHuruf = (["sedang", "besar", "ekstra"] as const)[skalaTeks];
+
   if (tahap === "siap") {
     return (
-      <Card className="mx-auto w-full max-w-xl">
-        <CardContent className="space-y-6 py-2">
+      <Card className="mx-auto w-full max-w-xl overflow-hidden rounded-3xl">
+        <CardContent className="space-y-5 p-5 sm:p-6">
+          <SampulCerita
+            id={teksId}
+            judul={judul}
+            jenjang={jenjang}
+            ukuran="sedang"
+            prioritas
+            className="rounded-2xl"
+          />
           <div className="space-y-1 text-center">
             {namaSiswa && (
               <p className="text-muted-foreground text-sm">
                 Pembaca: <span className="text-foreground font-semibold">{namaSiswa}</span>
               </p>
             )}
-            <h2 className="text-2xl font-bold">{judul}</h2>
-            <p className="text-muted-foreground text-sm">
+            <h2 className="font-heading text-2xl font-bold">{judul}</h2>
+            <p className="text-muted-foreground text-sm tabular-nums">
               {refTokens.length} kata · {durasiMaks} detik
             </p>
           </div>
-          <ol className="text-muted-foreground list-decimal space-y-1 pl-5 text-sm">
+          <ol className="bg-secondary/60 text-muted-foreground list-decimal space-y-1.5 rounded-2xl py-3.5 pr-4 pl-8 text-sm">
             <li>Letakkan perangkat dekat siswa, di ruangan yang cukup tenang.</li>
             <li>Setelah hitung mundur, siswa membaca teks dengan suara jelas.</li>
             <li>
@@ -216,16 +232,16 @@ export function SesiMembaca({
           )}
           <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             {onBatal && (
-              <Button variant="outline" className="h-11 px-5" onClick={onBatal}>
+              <Button variant="outline" className="h-11 rounded-full px-5" onClick={onBatal}>
                 Kembali
               </Button>
             )}
             <Button
-              className="h-11 px-6 text-base"
+              className="h-11 rounded-full px-6 text-base font-semibold"
               onClick={mulai}
               disabled={!speech.didukung || galat === "tidak-didukung"}
             >
-              <Mic className="size-5" /> Mulai membaca
+              <Mic className="size-5" aria-hidden="true" /> Mulai membaca
             </Button>
           </div>
         </CardContent>
@@ -346,8 +362,55 @@ export function SesiMembaca({
         </Alert>
       )}
 
-      <ReadingText words={alignment.words} posisiAktif={posisiAktif} className="px-1 pb-24" />
-      <KeteranganLabel className="mt-2 border-t pt-4" />
+      <div className="bg-card border-border overflow-hidden rounded-3xl border shadow-sm">
+        <div className="p-3 pb-0 sm:p-4 sm:pb-0">
+          <SampulCerita
+            id={teksId}
+            judul={judul}
+            jenjang={jenjang}
+            ukuran="spanduk"
+            className="rounded-2xl"
+          />
+        </div>
+        <div className="p-5 sm:p-8">
+          <ReadingText
+            words={alignment.words}
+            posisiAktif={posisiAktif}
+            ukuran={ukuranHuruf}
+            className="pb-6"
+          />
+          <div className="border-border flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+            <KeteranganLabel />
+            <div className="inline-flex items-center gap-1.5" aria-label="Atur ukuran huruf">
+              <Button
+                type="button"
+                variant="outline"
+                size="icon-sm"
+                className="rounded-full"
+                aria-label="Perkecil huruf"
+                disabled={skalaTeks === 0}
+                onClick={() => setSkalaTeks((s) => (s > 0 ? ((s - 1) as 0 | 1 | 2) : s))}
+              >
+                <Minus className="size-4" aria-hidden="true" />
+              </Button>
+              <span className="text-muted-foreground min-w-12 text-center text-xs font-medium">
+                {skalaTeks === 0 ? "Sedang" : skalaTeks === 1 ? "Besar" : "Ekstra"}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon-sm"
+                className="rounded-full"
+                aria-label="Perbesar huruf"
+                disabled={skalaTeks === 2}
+                onClick={() => setSkalaTeks((s) => (s < 2 ? ((s + 1) as 0 | 1 | 2) : s))}
+              >
+                <Plus className="size-4" aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

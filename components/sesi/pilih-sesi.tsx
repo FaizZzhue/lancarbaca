@@ -4,6 +4,7 @@ import { BookOpen, Check, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { SampulCerita } from "@/components/teks/sampul-cerita";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -69,6 +70,8 @@ export function PilihSesi({ kelas, teks, awal }: PilihSesiProps) {
     };
     return (
       <SesiMembaca
+        teksId={teksAktif.id}
+        jenjang={teksAktif.jenjang}
         judul={teksAktif.judul}
         isi={teksAktif.isi}
         namaSiswa={siswa.nama_panggilan}
@@ -185,7 +188,7 @@ export function PilihSesi({ kelas, teks, awal }: PilihSesiProps) {
               </Link>
             </p>
           ) : (
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
               {daftarTeks.map((t) => (
                 <button
                   key={t.id}
@@ -193,16 +196,17 @@ export function PilihSesi({ kelas, teks, awal }: PilihSesiProps) {
                   onClick={() => setTeksId(t.id)}
                   aria-pressed={t.id === teksId}
                   className={cn(
-                    "rounded-lg border p-3 text-left transition-colors",
-                    "hover:bg-secondary focus-visible:ring-ring outline-none focus-visible:ring-2",
-                    t.id === teksId && "border-brand bg-accent",
+                    "bg-card flex flex-col gap-2.5 rounded-2xl border p-3 text-left transition-colors",
+                    "hover:border-brand/50 focus-visible:ring-ring cursor-pointer outline-none focus-visible:ring-2",
+                    t.id === teksId && "border-brand bg-brand-soft/60",
                   )}
                 >
+                  <SampulCerita id={t.id} judul={t.judul} jenjang={t.jenjang} ukuran="kecil" />
                   <span className="flex items-center gap-2 font-semibold">
-                    {t.judul}
-                    {t.id === teksId && <Check className="text-brand size-4" />}
+                    <span className="min-w-0 truncate">{t.judul}</span>
+                    {t.id === teksId && <Check className="text-brand ml-auto size-4 shrink-0" />}
                   </span>
-                  <span className="text-muted-foreground mt-1 flex items-center gap-2 text-xs">
+                  <span className="text-muted-foreground flex items-center gap-2 text-xs">
                     Kelas {t.jenjang} · {t.jumlah_kata} kata
                     {t.dibuat_oleh && <Badge variant="secondary">Teks saya</Badge>}
                   </span>
@@ -213,7 +217,7 @@ export function PilihSesi({ kelas, teks, awal }: PilihSesiProps) {
         </CardContent>
       </Card>
 
-      <div className="bg-background/95 sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-10 -mx-4 flex items-center gap-3 border-t px-4 py-3 backdrop-blur md:bottom-0">
+      <div className="bg-background/95 sticky bottom-0 z-10 -mx-4 flex items-center gap-3 border-t px-4 py-3 backdrop-blur">
         <p className="text-muted-foreground min-w-0 flex-1 truncate text-sm">
           {siswa && teksAktif ? (
             <>

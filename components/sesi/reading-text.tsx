@@ -17,7 +17,7 @@ interface ReadingTextProps {
   words: KataTampil[];
   /** Urutan kata berikutnya yang akan dibaca; diberi penanda posisi dan digulir ke tengah. */
   posisiAktif?: number;
-  ukuran?: "besar" | "sedang";
+  ukuran?: "sedang" | "besar" | "ekstra";
   /** Bila diisi, setiap kata menjadi tombol yang membuka pilihan label (koreksi guru). */
   onLabelChange?: (urutan: number, label: LabelKoreksi) => void;
   className?: string;
@@ -48,9 +48,11 @@ export function ReadingText({
     <div
       className={cn(
         "font-reading text-ink space-y-[0.9em]",
-        ukuran === "besar"
-          ? "text-[1.6rem] leading-[1.9] sm:text-[2rem]"
-          : "text-xl leading-[1.8] sm:text-2xl",
+        ukuran === "ekstra"
+          ? "text-[1.95rem] leading-[1.95] sm:text-[2.35rem]"
+          : ukuran === "besar"
+            ? "text-[1.6rem] leading-[1.9] sm:text-[2rem]"
+            : "text-xl leading-[1.8] sm:text-2xl",
         className,
       )}
     >

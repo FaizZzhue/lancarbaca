@@ -1,6 +1,7 @@
 import { BookOpen, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SampulCerita } from "@/components/teks/sampul-cerita";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -19,7 +20,7 @@ const SUMBER: { nilai: Sumber; label: string }[] = [
 
 const cuplikan = (isi: string) => {
   const kata = isi.split(/\s+/);
-  return kata.length > 22 ? `${kata.slice(0, 22).join(" ")}…` : isi;
+  return kata.length > 20 ? `${kata.slice(0, 20).join(" ")}…` : isi;
 };
 
 export default async function BankTeksPage({
@@ -70,12 +71,12 @@ export default async function BankTeksPage({
         <div>
           <h1 className="font-heading text-2xl font-bold sm:text-3xl">Bank Teks</h1>
           <p className="text-muted-foreground mt-1">
-            Teks bacaan untuk asesmen. Pakai teks bawaan atau tulis teks sendiri.
+            Cerita bergambar untuk asesmen. Pakai teks bawaan atau tulis teks sendiri.
           </p>
         </div>
-        <Button asChild className="h-11">
+        <Button asChild className="h-11 rounded-full px-5">
           <Link href="/teks/baru">
-            <Plus /> Tulis teks sendiri
+            <Plus className="size-4" aria-hidden="true" /> Tulis teks sendiri
           </Link>
         </Button>
       </div>
@@ -103,7 +104,7 @@ export default async function BankTeksPage({
       {teks.length === 0 ? (
         <Card className="border-dashed">
           <CardContent className="flex flex-col items-center gap-4 py-12 text-center">
-            <div className="bg-accent text-brand flex size-14 items-center justify-center rounded-full">
+            <div className="bg-brand-soft text-brand flex size-14 items-center justify-center rounded-full">
               <BookOpen className="size-7" aria-hidden="true" />
             </div>
             <div className="space-y-1">
@@ -118,34 +119,37 @@ export default async function BankTeksPage({
                   : "Coba pilih jenjang lain, atau tulis teks sendiri."}
               </p>
             </div>
-            <Button asChild>
+            <Button asChild className="rounded-full">
               <Link href="/teks/baru">
-                <Plus /> Tulis teks sendiri
+                <Plus className="size-4" aria-hidden="true" /> Tulis teks sendiri
               </Link>
             </Button>
           </CardContent>
         </Card>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {teks.map((t) => (
             <li key={t.id}>
               <Link
                 href={`/teks/${t.id}`}
-                className="bg-card hover:border-brand/40 focus-visible:ring-ring flex h-full flex-col gap-2 rounded-xl border p-4 transition-colors outline-none focus-visible:ring-2"
+                className="bg-card hover:border-brand/50 focus-visible:ring-ring flex h-full flex-col gap-3 rounded-2xl border p-3.5 transition-colors outline-none focus-visible:ring-2"
               >
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <Badge variant="outline">Kelas {t.jenjang}</Badge>
-                  <Badge variant={t.dibuat_oleh ? "default" : "secondary"}>
-                    {t.dibuat_oleh ? "Milik saya" : "Bawaan"}
-                  </Badge>
-                  <span className="text-muted-foreground ml-auto text-xs tabular-nums">
-                    {t.jumlah_kata} kata
-                  </span>
+                <SampulCerita id={t.id} judul={t.judul} jenjang={t.jenjang} ukuran="kecil" />
+                <div className="flex flex-1 flex-col gap-2 px-0.5">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <Badge variant="outline">Kelas {t.jenjang}</Badge>
+                    <Badge variant={t.dibuat_oleh ? "default" : "secondary"}>
+                      {t.dibuat_oleh ? "Milik saya" : "Bawaan"}
+                    </Badge>
+                    <span className="text-muted-foreground ml-auto text-xs tabular-nums">
+                      {t.jumlah_kata} kata
+                    </span>
+                  </div>
+                  <p className="font-heading text-ink font-bold">{t.judul}</p>
+                  <p className="text-muted-foreground font-reading line-clamp-2 text-sm">
+                    {cuplikan(t.isi)}
+                  </p>
                 </div>
-                <p className="font-heading font-semibold">{t.judul}</p>
-                <p className="text-muted-foreground font-reading line-clamp-3 text-sm">
-                  {cuplikan(t.isi)}
-                </p>
               </Link>
             </li>
           ))}
@@ -172,11 +176,11 @@ function Chip({
       aria-current={aktif ? "page" : undefined}
       scroll={false}
       className={cn(
-        "inline-flex items-center rounded-full border font-medium transition-colors",
+        "focus-visible:ring-ring inline-flex items-center rounded-full border font-medium transition-colors outline-none focus-visible:ring-2",
         kecil ? "h-8 px-3 text-xs" : "h-9 px-4 text-sm",
         aktif
-          ? "bg-ink border-ink text-white"
-          : "bg-background text-muted-foreground hover:text-foreground",
+          ? "bg-brand border-brand text-white"
+          : "bg-card text-muted-foreground hover:text-foreground",
       )}
     >
       {children}
