@@ -1,17 +1,14 @@
 "use client";
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 const KUNCI = "lancarbaca:privasi-v2";
+
+interface PrivasiDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSetuju: () => void;
+}
 
 export function privasiSudahDisetujui(): boolean {
   try {
@@ -25,19 +22,11 @@ function setujuiPrivasi() {
   try {
     localStorage.setItem(KUNCI, "ya");
   } catch {
-    // mode privat: cukup tampilkan lagi lain kali
+    // Mode privat peramban: dialog tetap ditampilkan pada sesi berikutnya.
   }
 }
 
-export function PrivasiDialog({
-  open,
-  onOpenChange,
-  onSetuju,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  onSetuju: () => void;
-}) {
+export function PrivasiDialog({ open, onOpenChange, onSetuju }: PrivasiDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
