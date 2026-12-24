@@ -1,24 +1,25 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** Logotipe LancarBaca: "Lancar" hitam, "Baca" merah, dengan tanda buku terbuka. */
+/** Logotipe LancarBaca dengan ikon buku terbuka berpalet hijau daun lembut. */
 export function Logo({ href = "/", className }: { href?: string; className?: string }) {
   return (
     <Link
       href={href}
       className={cn(
-        "font-heading inline-flex items-center gap-2 text-xl font-extrabold",
+        "font-heading focus-visible:ring-ring inline-flex items-center gap-2.5 rounded-lg text-xl font-extrabold outline-none focus-visible:ring-2",
         className,
       )}
       aria-label="LancarBaca, ke beranda"
     >
-      <svg viewBox="0 0 32 32" className="size-7 shrink-0" aria-hidden="true">
-        <rect width="32" height="32" rx="8" className="fill-brand" />
+      <svg viewBox="0 0 36 36" className="size-8 shrink-0" aria-hidden="true">
+        <rect width="36" height="36" rx="10" className="fill-brand" />
         <path
-          d="M8 10.5c2.7-1 5.4-.7 8 1 2.6-1.7 5.3-2 8-1v11c-2.7-1-5.4-.7-8 1-2.6-1.7-5.3-2-8-1z"
+          d="M9 12c3-1.1 6-.8 9 1.2 3-2 6-2.3 9-1.2v12.5c-3-1.1-6-.8-9 1.2-3-2-6-2.3-9-1.2z"
           className="fill-white"
         />
-        <path d="M16 11.5v11" className="stroke-brand" strokeWidth="1.5" />
+        <path d="M18 13.2v12.5" className="stroke-brand" strokeWidth="1.8" />
+        <circle cx="27" cy="9" r="3" className="fill-bintang" />
       </svg>
       <span>
         <span className="text-ink">Lancar</span>
