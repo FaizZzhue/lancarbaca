@@ -54,10 +54,10 @@ export function PeranInteraktif() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.25 }}
-            className={cn("border-border space-y-6 rounded-3xl border p-6 sm:p-10", detail.latar)}
+            className={cn("border-border space-y-6 overflow-hidden rounded-3xl border p-5 sm:p-10", detail.latar)}
           >
             <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr]">
-              <div className="space-y-4">
+              <div className="min-w-0 space-y-4">
                 <div className={cn("inline-flex items-center gap-2 text-sm font-semibold", detail.teks)}>
                   <IkonAktif className="size-4" aria-hidden="true" />
                   <span>{detail.badge}</span>
@@ -74,7 +74,7 @@ export function PeranInteraktif() {
                 </ul>
               </div>
 
-              <div className="flex flex-col items-center">
+              <div className="flex min-w-0 flex-col items-center">
                 <BounceCards items={detail.kartu} />
                 <p className="text-muted-foreground text-xs font-medium">Arahkan kursor atau ketuk kartu untuk memantulkan cerita!</p>
               </div>

@@ -24,7 +24,7 @@ export default async function Beranda() {
     <ClickSpark className="flex min-h-dvh flex-col">
       <LompatKonten />
       <KepalaSitus masuk={masuk} diAtasHero />
-      <main id="konten" tabIndex={-1} className="flex-1 outline-none">
+      <main id="konten" tabIndex={-1} className="flex-1 overflow-x-clip outline-none">
         <HeroInteraktif masuk={masuk} />
         <PetaPetualangan />
         <TamanCerita />
