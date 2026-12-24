@@ -6,9 +6,9 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const MENU = [
-  { id: "masalah", href: "/#masalah", label: "Masalah" },
-  { id: "cara-kerja", href: "/#cara-kerja", label: "Cara kerja" },
-  { id: "manfaat", href: "/#manfaat", label: "Manfaat" },
+  { id: "cara-kerja", href: "/#cara-kerja", label: "Petualangan" },
+  { id: "taman-cerita", href: "/#taman-cerita", label: "Taman Cerita" },
+  { id: "fakta-seru", href: "/#fakta-seru", label: "Fakta Seru" },
   { id: "pojok-baca", href: "/pojok-baca", label: "Pojok Baca" },
 ] as const;
 
