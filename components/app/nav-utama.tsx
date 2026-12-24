@@ -15,54 +15,65 @@ export const MENU: { href: string; label: string; pendek?: string; ikon: LucideI
 
 const aktif = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
 
-/** Navigasi atas untuk layar lebar. */
+/** Navigasi atas bergaya pil lembut untuk layar desktop. */
 export function NavAtas() {
   const path = usePathname();
   return (
     <nav aria-label="Menu utama" className="hidden items-center gap-1 md:flex">
-      {MENU.map(({ href, label }) => (
-        <Link
-          key={href}
-          href={href}
-          aria-current={aktif(path, href) ? "page" : undefined}
-          className={cn(
-            "rounded-md px-3 py-2 text-sm font-medium transition-colors",
-            aktif(path, href)
-              ? "bg-secondary text-foreground"
-              : "text-muted-foreground hover:text-foreground",
-          )}
-        >
-          {label}
-        </Link>
-      ))}
+      {MENU.map(({ href, label }) => {
+        const menyala = aktif(path, href);
+        return (
+          <Link
+            key={href}
+            href={href}
+            aria-current={menyala ? "page" : undefined}
+            className={cn(
+              "focus-visible:ring-ring rounded-full px-3.5 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2",
+              menyala
+                ? "bg-brand-soft text-brand-ink font-semibold"
+                : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+            )}
+          >
+            {label}
+          </Link>
+        );
+      })}
     </nav>
   );
 }
 
-/** Bilah tab bawah untuk ponsel; disembunyikan hanya selama siswa membaca (`data-membaca`). */
-export function NavBawah() {
+/**
+ * Navigasi web responsif di bawah kepala halaman untuk layar ponsel (bukan tab bar aplikasi native).
+ * Disembunyikan saat siswa sedang membaca (`data-membaca`) agar bebas gangguan.
+ */
+export function NavResponsif() {
   const path = usePathname();
   return (
     <nav
-      aria-label="Menu utama"
-      className="bg-background/95 fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden [body:has([data-membaca])_&]:hidden"
+      aria-label="Menu utama ponsel"
+      className="border-border bg-card/90 border-b md:hidden [body:has([data-membaca])_&]:hidden"
     >
-      <ul className="grid grid-cols-5">
-        {MENU.map(({ href, label, pendek, ikon: Ikon }) => (
-          <li key={href}>
-            <Link
-              href={href}
-              aria-current={aktif(path, href) ? "page" : undefined}
-              className={cn(
-                "flex min-h-14 flex-col items-center justify-center gap-0.5 text-center text-[11px] leading-tight font-medium",
-                aktif(path, href) ? "text-primary" : "text-muted-foreground",
-              )}
-            >
-              <Ikon className="size-5" aria-hidden="true" />
-              {pendek ?? label}
-            </Link>
-          </li>
-        ))}
+      <ul className="mx-auto flex max-w-6xl gap-1.5 overflow-x-auto px-4 py-2">
+        {MENU.map(({ href, label, pendek, ikon: Ikon }) => {
+          const menyala = aktif(path, href);
+          return (
+            <li key={href} className="shrink-0">
+              <Link
+                href={href}
+                aria-current={menyala ? "page" : undefined}
+                className={cn(
+                  "focus-visible:ring-ring inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition-colors outline-none focus-visible:ring-2",
+                  menyala
+                    ? "bg-brand text-white"
+                    : "bg-secondary text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <Ikon className="size-3.5" aria-hidden="true" />
+                {pendek ?? label}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

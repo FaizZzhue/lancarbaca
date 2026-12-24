@@ -1,11 +1,12 @@
-import { BookOpen, ChevronRight, Download, Mic, Pencil, Presentation, Users } from "lucide-react";
+import { BookOpen, ChevronRight, Mic, Pencil, Presentation, Users } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GrafikKcpmKelas } from "@/components/dasbor/grafik-kcpm-kelas";
+import { HeroDasbor } from "@/components/dasbor/hero-dasbor";
+import { StatistikKelas } from "@/components/dasbor/statistik-kelas";
 import { StatusTargetLabel } from "@/components/dasbor/status-target";
 import { KartuBintangKelas, KartuPalingBerkembang } from "@/components/gamifikasi/kartu-kelas";
 import { DialogKelas } from "@/components/kelas/form-kelas";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -49,13 +50,8 @@ export default async function DasborPage({
   ]);
   if (error) throw new Error(error.message);
 
-  const sapaan = (
-    <h1 className="font-heading text-2xl font-bold sm:text-3xl">
-      Halo, {guru?.nama ?? "Bapak/Ibu Guru"}
-    </h1>
-  );
-
-  if (!daftarKelas?.length) return <Sambutan sapaan={sapaan} />;
+  const namaGuru = guru?.nama ?? "Bapak/Ibu Guru";
+  if (!daftarKelas?.length) return <Sambutan namaGuru={namaGuru} />;
 
   const kelas = daftarKelas.find((k) => k.id === kelasDipilih) ?? daftarKelas[0];
   const [{ data: siswa }, { data: sesi }] = await Promise.all([
@@ -69,26 +65,26 @@ export default async function DasborPage({
       .select("id, siswa_id, tanggal, kcpm, akurasi, siswa!inner(kelas_id)")
       .eq("siswa.kelas_id", kelas.id),
   ]);
+
   const r = ringkasKelas(siswa ?? [], sesi ?? [], kelas.target_kcpm);
+  const infoBintang = bintangKelas(sesi ?? [], r.jumlahSiswa, kelas.target_bintang);
+  const siswaDinilai = r.siswa.filter((s) => s.sesiTerakhir !== null);
+  const rerataAkurasi =
+    siswaDinilai.length > 0
+      ? Math.round(
+          (siswaDinilai.reduce((acc, s) => acc + s.sesiTerakhir!.akurasi, 0) /
+            siswaDinilai.length) *
+            10,
+        ) / 10
+      : null;
+  const mencapaiTarget = r.siswa.filter((s) => s.status === "capai").length;
   const perluPerhatian = r.siswa
     .filter((s) => s.status === "bawah")
     .sort((a, b) => a.sesiTerakhir!.kcpm - b.sesiTerakhir!.kcpm);
   const acuan = TARGET_ACUAN[kelas.jenjang];
 
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          {sapaan}
-          <p className="text-muted-foreground mt-1">Pantau kelancaran membaca kelas Anda.</p>
-        </div>
-        <Button asChild className="h-11">
-          <Link href={`/sesi/baru?kelas=${kelas.id}`}>
-            <Mic /> Mulai asesmen
-          </Link>
-        </Button>
-      </div>
-
+    <main className="mx-auto w-full max-w-6xl space-y-7 px-4 py-6 sm:py-8">
       {daftarKelas.length > 1 && (
         <nav aria-label="Pilih kelas" className="flex flex-wrap gap-2">
           {daftarKelas.map((k) => (
@@ -98,10 +94,10 @@ export default async function DasborPage({
               scroll={false}
               aria-current={k.id === kelas.id ? "page" : undefined}
               className={cn(
-                "inline-flex h-9 items-center rounded-full border px-4 text-sm font-medium transition-colors",
+                "focus-visible:ring-ring inline-flex h-9 items-center rounded-full border px-4 text-sm font-semibold transition-colors outline-none focus-visible:ring-2",
                 k.id === kelas.id
-                  ? "bg-ink border-ink text-white"
-                  : "bg-background text-muted-foreground hover:text-foreground",
+                  ? "bg-brand border-brand text-white"
+                  : "bg-card text-muted-foreground hover:text-foreground",
               )}
             >
               Kelas {k.nama_kelas}
@@ -110,59 +106,41 @@ export default async function DasborPage({
         </nav>
       )}
 
-      <section aria-labelledby="judul-kelas" className="space-y-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 id="judul-kelas" className="font-heading text-xl font-bold">
-            Kelas {kelas.nama_kelas}
+      <HeroDasbor
+        namaGuru={namaGuru}
+        kelas={kelas}
+        jumlahSiswa={r.jumlahSiswa}
+        sudahDinilai={r.sudahDinilai}
+        totalBintangBulan={infoBintang.total}
+      />
+
+      <section aria-labelledby="judul-statistik" className="space-y-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="judul-statistik" className="font-heading text-ink text-lg font-bold">
+            Statistik Kelas {kelas.nama_kelas}
           </h2>
-          {kelas.is_demo && <Badge variant="secondary">Data contoh</Badge>}
-          <div className="ml-auto flex items-center gap-1">
-            {r.jumlahSiswa > 0 && (
-              <Button asChild variant="ghost" size="sm">
-                <a href={`/api/kelas/${kelas.id}/ekspor`} download>
-                  <Download /> Ekspor CSV
-                </a>
-              </Button>
-            )}
-            <Button asChild variant="ghost" size="sm">
-              <Link href={`/kelas/${kelas.id}`}>
-                Kelola kelas <ChevronRight />
-              </Link>
-            </Button>
-          </div>
+          {kelas.target_kcpm && (
+            <p className="text-muted-foreground text-xs">
+              {kelas.target_kcpm === acuan
+                ? `Target ${acuan} KCPM (acuan awal Kusumaningtyas dkk., 2025)`
+                : `Target ${kelas.target_kcpm} KCPM ditetapkan guru`}
+            </p>
+          )}
         </div>
 
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Angka judul="Siswa" nilai={r.jumlahSiswa} />
-          <Angka
-            judul="Sudah dinilai"
-            nilai={r.sudahDinilai}
-            catatan={`dari ${r.jumlahSiswa} siswa`}
-          />
-          <Angka
-            judul="Rerata KCPM"
-            nilai={r.rerataKcpm ?? "–"}
-            catatan={kelas.target_kcpm ? `target ${kelas.target_kcpm}` : "sesi terakhir tiap siswa"}
-            utama
-          />
-          <Angka
-            judul="Di bawah target"
-            nilai={r.diBawahTarget ?? "–"}
-            catatan={kelas.target_kcpm ? "siswa" : "kelas tanpa target"}
-            perhatian={(r.diBawahTarget ?? 0) > 0}
-          />
-        </div>
-        {kelas.target_kcpm && (
-          <p className="text-muted-foreground text-xs">
-            {kelas.target_kcpm === acuan
-              ? `Target ${acuan} KCPM untuk kelas ${kelas.jenjang}: acuan awal dari Kusumaningtyas dkk. (2025), bukan norma nasional.`
-              : `Target ${kelas.target_kcpm} KCPM ditetapkan guru.`}
-          </p>
-        )}
+        <StatistikKelas
+          jumlahSiswa={r.jumlahSiswa}
+          sudahDinilai={r.sudahDinilai}
+          rerataKcpm={r.rerataKcpm}
+          rerataAkurasi={rerataAkurasi}
+          targetKcpm={kelas.target_kcpm}
+          mencapaiTarget={mencapaiTarget}
+          diBawahTarget={r.diBawahTarget ?? 0}
+        />
       </section>
 
       {r.sudahDinilai === 0 ? (
-        <Card className="border-dashed">
+        <Card className="rounded-3xl border-dashed">
           <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
             <p className="font-heading font-semibold">Belum ada asesmen di kelas ini</p>
             <p className="text-muted-foreground max-w-sm text-sm">
@@ -170,7 +148,7 @@ export default async function DasborPage({
                 ? "Tambahkan siswa ke kelas ini terlebih dahulu."
                 : "Mulai asesmen untuk melihat grafik KCPM tiap siswa di sini."}
             </p>
-            <Button asChild>
+            <Button asChild className="rounded-full">
               <Link
                 href={r.jumlahSiswa === 0 ? `/kelas/${kelas.id}` : `/sesi/baru?kelas=${kelas.id}`}
               >
@@ -180,12 +158,12 @@ export default async function DasborPage({
           </CardContent>
         </Card>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
-          <Card>
+        <div className="grid gap-4 lg:grid-cols-[1fr_21rem]">
+          <Card className="rounded-3xl">
             <CardHeader>
-              <CardTitle>KCPM terakhir per siswa</CardTitle>
+              <CardTitle>Analisis KCPM &amp; Distribusi Kelas</CardTitle>
               <CardDescription>
-                {r.sudahDinilai} siswa sudah dinilai. Klik batang untuk melihat riwayat.
+                {r.sudahDinilai} siswa sudah dinilai. Klik batang untuk melihat riwayat lengkap.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -193,40 +171,60 @@ export default async function DasborPage({
             </CardContent>
           </Card>
 
-          <Card className="h-fit">
+          <Card className="h-fit rounded-3xl">
             <CardHeader>
               <CardTitle>Perlu perhatian</CardTitle>
               <CardDescription>
                 {kelas.target_kcpm
-                  ? "Siswa dengan KCPM terakhir di bawah target."
+                  ? "Siswa dengan KCPM terakhir di bawah target kelas."
                   : "Atur target KCPM kelas untuk melihat daftar ini."}
               </CardDescription>
             </CardHeader>
             <CardContent>
               {kelas.target_kcpm && perluPerhatian.length === 0 && (
-                <p className="text-muted-foreground text-sm">
-                  Semua siswa yang sudah dinilai mencapai target.
+                <p className="bg-brand-soft/60 text-brand-ink rounded-2xl p-4 text-sm font-medium">
+                  Semua siswa yang sudah dinilai sudah mencapai target kelas!
                 </p>
               )}
-              {perluPerhatian.length > 0 && (
-                <ul className="-mx-2 space-y-1">
-                  {perluPerhatian.map((s) => (
-                    <li key={s.id}>
-                      <Link
-                        href={`/siswa/${s.id}`}
-                        className="hover:bg-secondary flex items-center gap-3 rounded-md px-2 py-2"
-                      >
-                        <span className="min-w-0 flex-1 truncate font-medium">
-                          {s.nama_panggilan}
-                        </span>
-                        <span className="text-sm tabular-nums">
-                          <span className="font-semibold">{s.sesiTerakhir!.kcpm}</span>
-                          <span className="text-muted-foreground"> / {kelas.target_kcpm}</span>
-                        </span>
-                        <ChevronRight className="text-muted-foreground size-4" aria-hidden="true" />
-                      </Link>
-                    </li>
-                  ))}
+              {perluPerhatian.length > 0 && kelas.target_kcpm && (
+                <ul className="space-y-2.5">
+                  {perluPerhatian.map((s) => {
+                    const kcpm = s.sesiTerakhir!.kcpm;
+                    const persen = Math.min(100, Math.round((kcpm / kelas.target_kcpm!) * 100));
+                    return (
+                      <li key={s.id}>
+                        <Link
+                          href={`/siswa/${s.id}`}
+                          className="bg-warm-soft/45 hover:bg-warm-soft/85 block rounded-2xl p-3 transition-colors"
+                        >
+                          <div className="flex items-center justify-between gap-2 text-sm">
+                            <span className="font-heading text-ink min-w-0 truncate font-bold">
+                              {s.nama_panggilan}
+                            </span>
+                            <span className="shrink-0 tabular-nums">
+                              <span className="text-warm-ink font-extrabold">{kcpm}</span>
+                              <span className="text-muted-foreground text-xs">
+                                {" "}
+                                / {kelas.target_kcpm}
+                              </span>
+                            </span>
+                          </div>
+                          <div className="mt-2 flex items-center gap-2">
+                            <div className="bg-card h-2 flex-1 overflow-hidden rounded-full">
+                              <div
+                                className="bg-target-bawah h-full rounded-full"
+                                style={{ width: `${persen}%` }}
+                              />
+                            </div>
+                            <ChevronRight
+                              className="text-muted-foreground size-4 shrink-0"
+                              aria-hidden="true"
+                            />
+                          </div>
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </CardContent>
@@ -237,26 +235,26 @@ export default async function DasborPage({
       {r.sudahDinilai > 0 && (
         <section aria-labelledby="judul-kemajuan" className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="judul-kemajuan" className="font-heading text-xl font-bold">
+            <h2 id="judul-kemajuan" className="font-heading text-ink text-lg font-bold">
               Kemajuan bersama
             </h2>
-            <Button asChild variant="outline" className="h-10">
+            <Button asChild variant="outline" className="h-10 rounded-full">
               <Link href={`/kelas/${kelas.id}/papan`}>
-                <Presentation /> Papan proyektor
+                <Presentation className="size-4" aria-hidden="true" /> Papan proyektor
               </Link>
             </Button>
           </div>
           <div className="grid items-start gap-4 md:grid-cols-2">
             <KartuBintangKelas
               bulan={namaBulan()}
-              bintang={bintangKelas(sesi ?? [], r.jumlahSiswa, kelas.target_bintang)}
+              bintang={infoBintang}
               aksi={
                 <DialogKelas
                   key={kelas.id}
                   kelas={kelas}
                   pemicu={
-                    <Button variant="ghost" size="sm">
-                      <Pencil /> Atur target
+                    <Button variant="ghost" size="sm" className="rounded-full">
+                      <Pencil className="size-3.5" aria-hidden="true" /> Atur target
                     </Button>
                   }
                 />
@@ -268,7 +266,7 @@ export default async function DasborPage({
       )}
 
       {r.jumlahSiswa > 0 && (
-        <Card className="gap-0 pb-0">
+        <Card className="gap-0 overflow-hidden rounded-3xl pb-0">
           <CardHeader className="pb-4">
             <CardTitle>Semua siswa</CardTitle>
           </CardHeader>
@@ -320,39 +318,8 @@ export default async function DasborPage({
   );
 }
 
-function Angka({
-  judul,
-  nilai,
-  catatan,
-  utama,
-  perhatian,
-}: {
-  judul: string;
-  nilai: number | string;
-  catatan?: string;
-  utama?: boolean;
-  perhatian?: boolean;
-}) {
-  return (
-    <Card className={cn("gap-1 py-4", utama && "border-brand/40 bg-accent/40")}>
-      <CardContent className="space-y-1 px-4">
-        <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">{judul}</p>
-        <p
-          className={cn(
-            "font-heading text-3xl font-extrabold tabular-nums",
-            perhatian && "text-target-bawah",
-          )}
-        >
-          {nilai}
-        </p>
-        {catatan && <p className="text-muted-foreground text-xs">{catatan}</p>}
-      </CardContent>
-    </Card>
-  );
-}
-
 /** Dasbor guru baru: langkah awal sebelum ada kelas. */
-function Sambutan({ sapaan }: { sapaan: React.ReactNode }) {
+function Sambutan({ namaGuru }: { namaGuru: string }) {
   const langkah = [
     {
       ikon: Users,
@@ -364,8 +331,8 @@ function Sambutan({ sapaan }: { sapaan: React.ReactNode }) {
     },
     {
       ikon: BookOpen,
-      judul: "2. Pilih teks bacaan",
-      isi: "Pakai teks bawaan per jenjang atau tulis teks sendiri.",
+      judul: "2. Pilih cerita bacaan",
+      isi: "Pakai cerita bergambar bawaan per jenjang atau tulis teks sendiri.",
       href: "/teks",
       tombol: "Lihat bank teks",
     },
@@ -379,20 +346,26 @@ function Sambutan({ sapaan }: { sapaan: React.ReactNode }) {
   ];
   return (
     <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8">
-      <div>
-        {sapaan}
-        <p className="text-muted-foreground mt-1">Tiga langkah untuk asesmen pertama Anda.</p>
+      <div className="bg-hero-banner rounded-3xl p-6 text-white sm:p-8">
+        <h1 className="font-heading text-2xl font-extrabold sm:text-3xl">Halo, {namaGuru}</h1>
+        <p className="mt-1 text-white/85">Tiga langkah sederhana untuk asesmen pertama Anda.</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-3">
         {langkah.map(({ ikon: Ikon, ...l }) => (
-          <Card key={l.href}>
+          <Card key={l.href} className="rounded-3xl">
             <CardHeader>
-              <Ikon className="text-brand size-6" aria-hidden="true" />
+              <span className="bg-brand-soft text-brand mb-2 inline-flex size-11 items-center justify-center rounded-2xl">
+                <Ikon className="size-5" aria-hidden="true" />
+              </span>
               <CardTitle>{l.judul}</CardTitle>
               <CardDescription>{l.isi}</CardDescription>
             </CardHeader>
             <CardContent className="mt-auto">
-              <Button asChild variant={l.utama ? "default" : "outline"} className="w-full">
+              <Button
+                asChild
+                variant={l.utama ? "default" : "outline"}
+                className="w-full rounded-full"
+              >
                 <Link href={l.href}>{l.tombol}</Link>
               </Button>
             </CardContent>

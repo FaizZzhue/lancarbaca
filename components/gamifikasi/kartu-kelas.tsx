@@ -28,7 +28,7 @@ export function KartuBintangKelas({
   const { total, target, persen } = bintang;
   const sisa = target - total;
   return (
-    <Card className={cn(besar && "gap-8 rounded-3xl py-10")}>
+    <Card className={cn("rounded-3xl", besar && "gap-8 py-10")}>
       <CardHeader className={cn(besar && "px-10")}>
         <CardTitle className={cn(besar && "text-4xl")}>Bintang Kelas</CardTitle>
         <CardDescription className={cn(besar && "text-xl")}>
@@ -85,7 +85,7 @@ export function KartuPalingBerkembang({
   besar?: boolean;
 }) {
   return (
-    <Card className={cn(besar && "gap-8 rounded-3xl py-10")}>
+    <Card className={cn("rounded-3xl", besar && "gap-8 py-10")}>
       <CardHeader className={cn(besar && "px-10")}>
         <CardTitle className={cn(besar && "text-4xl")}>Paling Berkembang</CardTitle>
         <CardDescription className={cn(besar && "text-xl")}>
