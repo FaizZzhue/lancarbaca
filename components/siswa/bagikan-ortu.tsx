@@ -32,20 +32,28 @@ export function BagikanOrtu({
   nama,
   tautan,
   adaSesi,
+  diBanner,
 }: {
   siswaId: string;
   nama: string;
   tautan: StatusTautan | null;
   adaSesi: boolean;
+  diBanner?: boolean;
 }) {
   const [buka, setBuka] = useState(false);
+  const gayaTombol = diBanner
+    ? "h-10 rounded-full border-white/40 bg-white/15 text-white hover:bg-white/25 hover:text-white"
+    : "h-11 rounded-full";
   if (!adaSesi) {
     return (
       <div className="space-y-1">
-        <Button variant="outline" className="h-11" disabled aria-describedby="alasan-bagikan">
-          <Share2 /> Bagikan ke orang tua
+        <Button variant="outline" className={gayaTombol} disabled aria-describedby="alasan-bagikan">
+          <Share2 className="size-4" aria-hidden="true" /> Bagikan ke orang tua
         </Button>
-        <p id="alasan-bagikan" className="text-muted-foreground text-xs">
+        <p
+          id="alasan-bagikan"
+          className={cn("text-xs", diBanner ? "text-white/80" : "text-muted-foreground")}
+        >
           Tersedia setelah sesi pertama disimpan.
         </p>
       </div>
@@ -54,8 +62,8 @@ export function BagikanOrtu({
   return (
     <Dialog open={buka} onOpenChange={setBuka}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="h-11">
-          <Share2 /> Bagikan ke orang tua
+        <Button variant="outline" className={gayaTombol}>
+          <Share2 className="size-4" aria-hidden="true" /> Bagikan ke orang tua
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">

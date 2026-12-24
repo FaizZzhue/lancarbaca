@@ -2,7 +2,7 @@ import { ArrowLeft, ChevronRight, Mic } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BarisBintang } from "@/components/gamifikasi/bintang";
+import { BarisBintang, IkonBintang } from "@/components/gamifikasi/bintang";
 import { Lencana } from "@/components/gamifikasi/lencana";
 import { BagikanOrtu } from "@/components/siswa/bagikan-ortu";
 import { GrafikRiwayat } from "@/components/siswa/grafik-riwayat";
@@ -87,6 +87,9 @@ export default async function RiwayatSiswaPage({ params }: { params: Promise<{ i
   const target = kelas.target_kcpm;
   const mulai = `/sesi/baru?kelas=${kelas.id}&siswa=${siswa.id}`;
   const bintang = bintangPerSesi(r.sesi);
+  const totalBintang = [...bintang.values()].reduce((a, b) => a + b, 0);
+  const persenTarget =
+    target != null && r.terakhir != null ? Math.min(100, Math.round((r.terakhir / target) * 100)) : null;
   const lencana = hitungLencana(r.sesi, target);
   const terbaruDulu = [...r.sesi].reverse();
 
@@ -99,39 +102,76 @@ export default async function RiwayatSiswaPage({ params }: { params: Promise<{ i
         <ArrowLeft className="size-4" aria-hidden="true" /> Dasbor kelas {kelas.nama_kelas}
       </Link>
 
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-heading text-2xl font-bold sm:text-3xl">{siswa.nama_panggilan}</h1>
-            {kelas.is_demo && <Badge variant="secondary">Data contoh</Badge>}
+      <section className="bg-hero-banner rounded-3xl p-6 text-white shadow-sm sm:p-7">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="font-heading text-2xl font-extrabold sm:text-3xl">
+                {siswa.nama_panggilan}
+              </h1>
+              {kelas.is_demo && (
+                <Badge className="bg-bintang text-ink hover:bg-bintang">Data contoh</Badge>
+              )}
+            </div>
+            <p className="text-sm text-white/85">
+              Kelas {kelas.nama_kelas}
+              {siswa.nomor_absen != null && ` · No. absen ${siswa.nomor_absen}`}
+              {target != null && ` · target ${target} KCPM`}
+            </p>
           </div>
-          <p className="text-muted-foreground">
-            Kelas {kelas.nama_kelas}
-            {siswa.nomor_absen != null && ` · No. absen ${siswa.nomor_absen}`}
-            {target != null && ` · target ${target} KCPM`}
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <BagikanOrtu
-            siswaId={siswa.id}
-            nama={siswa.nama_panggilan}
-            adaSesi={r.sesi.length > 0}
-            tautan={
-              tautan && {
-                aktif: tautanAktif(tautan),
-                berlakuSampai: fmtTanggal.format(new Date(tautan.kedaluwarsa_pada)),
-                terakhirDibuka:
-                  tautan.terakhir_dibuka && fmtWaktu.format(new Date(tautan.terakhir_dibuka)),
+          <div className="flex flex-wrap items-center gap-2">
+            {totalBintang > 0 && (
+              <span className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white/15 px-3.5 text-sm font-semibold tabular-nums">
+                <IkonBintang className="size-4" /> {totalBintang} bintang
+              </span>
+            )}
+            <BagikanOrtu
+              siswaId={siswa.id}
+              nama={siswa.nama_panggilan}
+              adaSesi={r.sesi.length > 0}
+              diBanner
+              tautan={
+                tautan && {
+                  aktif: tautanAktif(tautan),
+                  berlakuSampai: fmtTanggal.format(new Date(tautan.kedaluwarsa_pada)),
+                  terakhirDibuka:
+                    tautan.terakhir_dibuka && fmtWaktu.format(new Date(tautan.terakhir_dibuka)),
+                }
               }
-            }
-          />
-          <Button asChild className="h-11">
-            <Link href={mulai}>
-              <Mic /> Asesmen {siswa.nama_panggilan}
-            </Link>
-          </Button>
+            />
+            <Button
+              asChild
+              className="bg-warm hover:bg-warm/90 h-10 rounded-full px-5 font-semibold text-white"
+            >
+              <Link href={mulai}>
+                <Mic className="size-4" aria-hidden="true" /> Asesmen {siswa.nama_panggilan}
+              </Link>
+            </Button>
+          </div>
         </div>
-      </div>
+
+        {persenTarget !== null && target !== null && (
+          <div className="mt-5 max-w-md space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-medium text-white/90">
+              <span>Progres menuju target ({target} KCPM)</span>
+              <span className="tabular-nums">{persenTarget}%</span>
+            </div>
+            <div
+              role="progressbar"
+              aria-label="Progres menuju target KCPM"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={persenTarget}
+              className="h-2.5 overflow-hidden rounded-full bg-white/20"
+            >
+              <div
+                className="bg-bintang h-full rounded-full"
+                style={{ width: `${persenTarget}%` }}
+              />
+            </div>
+          </div>
+        )}
+      </section>
 
       {r.sesi.length === 0 ? (
         <Card className="border-dashed">
@@ -169,7 +209,7 @@ export default async function RiwayatSiswaPage({ params }: { params: Promise<{ i
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
-            <Card>
+            <Card className="rounded-3xl">
               <CardHeader>
                 <CardTitle>KCPM</CardTitle>
                 <CardDescription>Kata benar per menit tiap sesi.</CardDescription>
@@ -189,7 +229,7 @@ export default async function RiwayatSiswaPage({ params }: { params: Promise<{ i
             </Card>
           </div>
 
-          <Card>
+          <Card className="rounded-3xl">
             <CardHeader>
               <CardTitle>Lencana</CardTitle>
               <CardDescription>
@@ -208,7 +248,7 @@ export default async function RiwayatSiswaPage({ params }: { params: Promise<{ i
             </CardContent>
           </Card>
 
-          <Card className="gap-0 pb-0">
+          <Card className="gap-0 overflow-hidden rounded-3xl pb-0">
             <CardHeader className="pb-4">
               <CardTitle>Semua sesi</CardTitle>
             </CardHeader>
@@ -281,10 +321,10 @@ function Angka({
   catatan?: string;
 }) {
   return (
-    <Card className="gap-1 py-4">
+    <Card className="gap-1 rounded-2xl py-4">
       <CardContent className="space-y-1 px-4">
-        <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">{judul}</p>
-        <p className="font-heading text-2xl font-extrabold tabular-nums sm:text-3xl">{nilai}</p>
+        <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">{judul}</p>
+        <p className="font-heading text-ink text-2xl font-extrabold tabular-nums sm:text-3xl">{nilai}</p>
         {catatan && <p className="text-muted-foreground text-xs">{catatan}</p>}
       </CardContent>
     </Card>
