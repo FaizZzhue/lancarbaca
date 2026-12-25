@@ -3,8 +3,13 @@
 import { motion, MotionConfig } from "framer-motion";
 import { ArrowRight, Sparkles, X } from "lucide-react";
 import Link from "next/link";
+import { BlurText } from "@/components/reactbits/blur-text";
+import { ClickSpark } from "@/components/reactbits/click-spark";
+import { Magnet } from "@/components/reactbits/magnet";
+import { RollingCounter } from "@/components/reactbits/rolling-counter";
+import { ShinyText } from "@/components/reactbits/shiny-text";
 import { Button } from "@/components/ui/button";
-import type { Perayaan } from "@/lib/gamifikasi";
+import type { Perayaan } from "@/types/gamifikasi";
 import { IkonBintang } from "./bintang";
 import { Lencana } from "./lencana";
 import { MaskotBuku } from "./maskot-buku";
@@ -49,7 +54,8 @@ export function LayarPerayaan({
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className="bg-brand-soft/65 text-ink font-reading relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-8">
+      <ClickSpark>
+        <main className="bg-brand-soft/65 text-ink font-reading relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-8">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden"
@@ -129,10 +135,11 @@ export function LayarPerayaan({
 
             <div className="space-y-1.5">
               <p className="bg-warm-soft text-warm-ink inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-sans text-xs font-bold">
-                <Sparkles className="size-3.5" aria-hidden="true" />+{bintang} Bintang Membaca
+                <Sparkles className="size-3.5" aria-hidden="true" />
+                <RollingCounter value={bintang * 100} prefix="+" suffix=" Poin" /> · +{bintang} Bintang
               </p>
               <h1 className="font-heading text-ink text-3xl font-extrabold break-words sm:text-4xl">
-                Hebat, {nama}!
+                <BlurText text={`Hebat, ${nama}!`} />
               </h1>
             </div>
 
@@ -192,17 +199,17 @@ export function LayarPerayaan({
               </motion.section>
             )}
 
-            <Button
-              asChild
-              className="h-12 w-full rounded-full font-sans text-base font-bold sm:w-64"
-            >
-              <Link href={lanjut} replace>
-                Lanjut! <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </Button>
+            <Magnet strength={0.18} className="w-full sm:w-64">
+              <Button asChild className="h-12 w-full rounded-full font-sans text-base font-bold">
+                <Link href={lanjut} replace>
+                  <ShinyText text="Lanjut!" /> <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </Button>
+            </Magnet>
           </div>
         </motion.div>
       </main>
+      </ClickSpark>
     </MotionConfig>
   );
 }

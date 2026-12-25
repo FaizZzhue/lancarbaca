@@ -1,16 +1,17 @@
 "use client";
 
-import { AnimatePresence, motion, MotionConfig } from "framer-motion";
-import { Brain, Compass, Heart, Mic, Star, Volume2 } from "lucide-react";
+import { MotionConfig } from "framer-motion";
+import { Brain, Compass, Heart, Mic, RotateCw, Star, Volume2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { CountUp } from "@/components/reactbits/count-up";
+import { FlipCard } from "@/components/reactbits/flip-card";
 import { Magnet } from "@/components/reactbits/magnet";
+import { RollingCounter } from "@/components/reactbits/rolling-counter";
 import { SplitText } from "@/components/reactbits/split-text";
 import { TiltedCard } from "@/components/reactbits/tilted-card";
 import { Button } from "@/components/ui/button";
-import { GAYA_NADA } from "@/lib/ilustrasi-cerita";
-import { FAKTA_SERU_MEMBACA, PILIHAN_MENIT_BACA } from "@/lib/taman-cerita";
+import { GAYA_NADA } from "@/constants/ilustrasi-cerita";
+import { FAKTA_SERU_MEMBACA, PILIHAN_MENIT_BACA } from "@/constants/taman-cerita";
 import { cn } from "@/lib/utils";
 
 const IKON_FAKTA = [Brain, Volume2, Compass, Heart] as const;
@@ -20,8 +21,8 @@ export function FaktaSeruMembaca() {
   const [menitDipilih, setMenitDipilih] = useState<number>(10);
   const infoMenit = PILIHAN_MENIT_BACA.find((m) => m.menit === menitDipilih) ?? PILIHAN_MENIT_BACA[1];
 
-  const toggleKartu = (id: string) =>
-    setTerbukaIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  const ubahKartu = (id: string, terbuka: boolean) =>
+    setTerbukaIds((prev) => (terbuka ? [...new Set([...prev, id])] : prev.filter((x) => x !== id)));
 
   return (
     <MotionConfig reducedMotion="user">
@@ -32,7 +33,7 @@ export function FaktaSeruMembaca() {
               <SplitText text="Rahasia seru membaca dengan suara nyaring!" />
             </h2>
             <p className="text-muted-foreground text-sm sm:text-base">
-              Ketuk kartu-kartu di bawah untuk membuka rahasianya, lalu lihat seberapa banyak cerita yang bisa kamu tamatkan dalam sebulan.
+              Balik kartu-kartu 3D di bawah untuk membuka rahasianya, lalu lihat seberapa banyak cerita yang bisa kamu tamatkan dalam sebulan.
             </p>
           </div>
           <span className="bg-card border-border inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-bold shadow-xs">
@@ -48,41 +49,45 @@ export function FaktaSeruMembaca() {
               const nada = GAYA_NADA[item.nada];
               const terbuka = terbukaIds.includes(item.id);
               return (
-                <TiltedCard key={item.id} maxTilt={7} scaleOnHover={1.02}>
-                  <button
-                    type="button"
-                    onClick={() => toggleKartu(item.id)}
-                    aria-expanded={terbuka}
-                    className={cn(
-                      "focus-visible:ring-ring flex h-full w-full cursor-pointer flex-col justify-between gap-3 rounded-3xl border p-5 text-left transition-colors outline-none focus-visible:ring-2",
-                      terbuka ? `${nada.latar} border-brand/35 shadow-sm` : "bg-card border-border hover:border-brand/40 shadow-xs",
-                    )}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-2xl", terbuka ? "bg-card shadow-xs" : nada.latar, nada.teks)}>
-                        <Ikon className="size-5" aria-hidden="true" />
-                      </span>
-                      <span className="bg-card/85 text-muted-foreground rounded-full px-2.5 py-0.5 text-[11px] font-bold">
-                        {terbuka ? "Terbuka" : "Ketuk!"}
-                      </span>
+                <FlipCard
+                  key={item.id}
+                  flipped={terbuka}
+                  onFlipChange={(v) => ubahKartu(item.id, v)}
+                  ariaLabel={`${item.judul} — ketuk untuk membalik kartu`}
+                  className="min-h-44"
+                  front={
+                    <div className="bg-card border-border hover:border-brand/40 flex h-full flex-col justify-between gap-3 rounded-3xl border p-5 shadow-xs transition-colors">
+                      <div className="flex items-start justify-between gap-3">
+                        <span className={cn("flex size-11 shrink-0 items-center justify-center rounded-2xl", nada.latar, nada.teks)}>
+                          <Ikon className="size-5" aria-hidden="true" />
+                        </span>
+                        <span className="bg-secondary text-muted-foreground inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold">
+                          <RotateCw className="size-3" aria-hidden="true" /> Balik!
+                        </span>
+                      </div>
+                      <div className="space-y-1">
+                        <h3 className="font-heading text-ink text-lg font-bold">{item.judul}</h3>
+                        <p className="text-muted-foreground text-xs font-medium">{item.singkat}</p>
+                      </div>
                     </div>
-
-                    <div className="space-y-1.5">
-                      <h3 className="font-heading text-ink text-lg font-bold">{item.judul}</h3>
-                      <AnimatePresence mode="wait">
-                        {terbuka ? (
-                          <motion.p key="rahasia" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.22 }} className="text-ink/85 text-sm leading-relaxed">
-                            {item.rahasia}
-                          </motion.p>
-                        ) : (
-                          <motion.p key="singkat" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-muted-foreground text-xs font-medium">
-                            {item.singkat}
-                          </motion.p>
-                        )}
-                      </AnimatePresence>
+                  }
+                  back={
+                    <div className={cn("border-brand/35 flex h-full flex-col justify-between gap-3 rounded-3xl border p-5 shadow-sm", nada.latar)}>
+                      <div className="flex items-start justify-between gap-3">
+                        <span className={cn("bg-card flex size-10 shrink-0 items-center justify-center rounded-2xl shadow-xs", nada.teks)}>
+                          <Ikon className="size-5" aria-hidden="true" />
+                        </span>
+                        <span className="bg-card/85 text-brand-ink rounded-full px-2.5 py-0.5 text-[11px] font-bold">
+                          Rahasia terbuka
+                        </span>
+                      </div>
+                      <div className="space-y-1">
+                        <h3 className="font-heading text-ink text-base font-bold">{item.judul}</h3>
+                        <p className="text-ink/85 text-sm leading-relaxed">{item.rahasia}</p>
+                      </div>
                     </div>
-                  </button>
-                </TiltedCard>
+                  }
+                />
               );
             })}
           </div>
@@ -114,13 +119,13 @@ export function FaktaSeruMembaca() {
                 <div className="grid grid-cols-2 gap-3 rounded-2xl bg-white/10 p-4 text-center">
                   <div>
                     <p className="font-heading text-bintang text-3xl font-bold tabular-nums">
-                      <CountUp key={`c-${infoMenit.menit}`} to={infoMenit.ceritaBulan} />
+                      <RollingCounter value={infoMenit.ceritaBulan} />
                     </p>
                     <p className="text-xs font-medium text-white/85">cerita / bulan</p>
                   </div>
                   <div>
                     <p className="font-heading text-3xl font-bold text-white tabular-nums">
-                      <CountUp key={`k-${infoMenit.menit}`} to={infoMenit.kataBulan} suffix="+" />
+                      <RollingCounter value={infoMenit.kataBulan} suffix="+" />
                     </p>
                     <p className="text-xs font-medium text-white/85">kata terbaca / bulan</p>
                   </div>
