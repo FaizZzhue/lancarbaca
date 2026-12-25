@@ -9,9 +9,9 @@ import { MaskotKelinci } from "@/components/landing/maskot-kancil";
 import { Magnet } from "@/components/reactbits/magnet";
 import { SampulCerita } from "@/components/teks/sampul-cerita";
 import { Button } from "@/components/ui/button";
-import { KATA_DEMO_BERANDA } from "@/lib/demo-beranda";
-import { GAYA_LABEL, NAMA_LABEL } from "@/lib/gaya-kata";
-import type { Label } from "@/lib/scoring";
+import { KATA_DEMO_BERANDA } from "@/constants/demo-beranda";
+import { GAYA_LABEL, NAMA_LABEL } from "@/constants/gaya-kata";
+import type { Label } from "@/types/scoring";
 import { hitungStatistikDemo } from "@/lib/taman-cerita";
 import { cn } from "@/lib/utils";
 

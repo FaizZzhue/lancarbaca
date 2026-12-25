@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { KatalogPojokBaca } from "@/components/pojok-baca/katalog-pojok-baca";
 import { ClickSpark } from "@/components/reactbits/click-spark";
-import { JENJANG } from "@/lib/kelas";
+import { JENJANG } from "@/constants/kelas";
 import { adminBuku, ambilBuku } from "@/lib/koleksi-buku";
 
 export const metadata: Metadata = { title: "Pojok Baca" };

@@ -5,7 +5,9 @@ import { ArrowRight, Bookmark } from "lucide-react";
 import { SampulBuku } from "@/components/pojok-baca/sampul-buku";
 import { SpotlightCard } from "@/components/reactbits/spotlight-card";
 import { TiltedCard } from "@/components/reactbits/tilted-card";
-import { labelJenjang, SUMBER_BUKU, tautanLisensi, type Buku } from "@/lib/buku";
+import { labelJenjang, tautanLisensi } from "@/lib/buku";
+import { SUMBER_BUKU } from "@/constants/buku";
+import type { Buku } from "@/types/domain";
 import { cn } from "@/lib/utils";
 
 interface KartuBukuProps {

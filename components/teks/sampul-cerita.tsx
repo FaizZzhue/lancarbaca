@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { GAYA_NADA, ilustrasiCerita } from "@/lib/ilustrasi-cerita";
+import { GAYA_NADA } from "@/constants/ilustrasi-cerita";
+import { ilustrasiCerita } from "@/lib/ilustrasi-cerita";
 import { cn } from "@/lib/utils";
 
 interface SampulCeritaProps {

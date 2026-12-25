@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { analisisTeks, rapikanIsi, skemaTeks } from "./teks";
+import { analisisTeks, rapikanIsi } from "./teks";
+import { skemaTeks } from "@/schemas/teks";
 
 const kalimat = (n: number) => Array.from({ length: n }, () => "kata").join(" ");
 

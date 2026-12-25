@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { LayarPerayaan } from "@/components/gamifikasi/layar-perayaan";
-import { susunPerayaan, type SesiSkor } from "@/lib/gamifikasi";
+import { susunPerayaan } from "@/lib/gamifikasi";
+import type { SesiSkor } from "@/types/gamifikasi";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Kerja bagus" };

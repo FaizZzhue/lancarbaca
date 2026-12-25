@@ -1,13 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  bintangKelas,
-  bintangPerSesi,
-  hitungBintang,
-  hitungLencana,
-  palingBerkembang,
-  susunPerayaan,
-  type SesiSkor,
-} from "./gamifikasi";
+import { bintangKelas, bintangPerSesi, hitungBintang, hitungLencana, palingBerkembang, susunPerayaan } from "./gamifikasi";
+import type { SesiSkor } from "@/types/gamifikasi";
 
 /** Riwayat harian mulai 1 Desember 2026 dari daftar KCPM. */
 const riwayat = (kcpm: number[], akurasi: number | number[] = 80): SesiSkor[] =>

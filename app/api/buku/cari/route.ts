@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { petakanGoogleBooks, petakanOpenLibrary, skemaCari } from "@/lib/buku";
+import { petakanGoogleBooks, petakanOpenLibrary } from "@/lib/buku";
+import { skemaCari } from "@/schemas/buku";
 import { createClient } from "@/lib/supabase/server";
 
 const galat = (status: number, pesan: string) => NextResponse.json({ galat: pesan }, { status });

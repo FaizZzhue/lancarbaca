@@ -6,7 +6,9 @@ import { Magnet } from "@/components/reactbits/magnet";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { labelJenjang, SUMBER_BUKU, tautanLisensi, type Buku } from "@/lib/buku";
+import { labelJenjang, tautanLisensi } from "@/lib/buku";
+import { SUMBER_BUKU } from "@/constants/buku";
+import type { Buku } from "@/types/domain";
 import { cn } from "@/lib/utils";
 
 interface DialogBukuProps {

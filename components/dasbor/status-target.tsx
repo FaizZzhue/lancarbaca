@@ -1,5 +1,5 @@
 import { CircleAlert, CircleCheck, CircleDashed, Minus } from "lucide-react";
-import type { StatusTarget } from "@/lib/dasbor";
+import type { StatusTarget } from "@/types/dasbor";
 import { cn } from "@/lib/utils";
 
 const ISI: Record<StatusTarget, { label: string; ikon: typeof CircleCheck; kelas: string }> = {

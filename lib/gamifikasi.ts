@@ -1,37 +1,18 @@
-/**
- * Gamifikasi kemajuan pribadi (F10): bintang, lencana, dan ringkasan kelas.
- * Semua dihitung dari sesi yang sudah tersimpan di server dan tidak disimpan di basis data.
- * Siswa hanya dibandingkan dengan dirinya sendiri; tidak ada peringkat antarsiswa.
- */
+import { AKURASI_BINTANG_PERTAMA, AKURASI_EMAS, BINTANG_PER_SISWA, LENCANA, SESI_RAJIN } from "@/constants/gamifikasi";
+import type { BintangKelas, JumlahBintang, KodeLencana, LencanaSiswa, Perayaan, SesiSiswa, SesiSkor, SiswaBerkembang } from "@/types/gamifikasi";
 
-export interface SesiSkor {
-  id: string;
-  tanggal: string;
-  kcpm: number;
-  akurasi: number | string;
-}
-
-export type JumlahBintang = 1 | 2 | 3;
-
-export const AKURASI_BINTANG_PERTAMA = 90;
-export const AKURASI_EMAS = 95;
-export const SESI_RAJIN = 5;
-export const BINTANG_PER_SISWA = 3;
 const KENAIKAN_BERTURUT = 3;
 const HARI_BERKEMBANG = 30;
 const MAKS_BERKEMBANG = 5;
 
+const fmtBulan = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", timeZone: "Asia/Jakarta" });
+const fmtNamaBulan = new Intl.DateTimeFormat("id-ID", { month: "long", timeZone: "Asia/Jakarta" });
+
 /** Urut dari sesi terlama; `id` menjadi penentu bila waktunya sama. */
 export function urutkanSesi<T extends SesiSkor>(sesi: readonly T[]): T[] {
-  return [...sesi].sort(
-    (a, b) => Date.parse(a.tanggal) - Date.parse(b.tanggal) || (a.id < b.id ? -1 : 1),
-  );
+  return [...sesi].sort((a, b) => Date.parse(a.tanggal) - Date.parse(b.tanggal) || (a.id < b.id ? -1 : 1));
 }
 
-/**
- * 1 bintang karena menyelesaikan sesi, +1 bila KCPM naik dari sesi sebelumnya
- * (sesi pertama: akurasi minimal 90%), +1 bila akurasi minimal 95%.
- */
 export function hitungBintang(
   sekarang: Pick<SesiSkor, "kcpm" | "akurasi">,
   sebelumnya: Pick<SesiSkor, "kcpm"> | null,
@@ -41,36 +22,12 @@ export function hitungBintang(
   return (1 + Number(maju) + Number(akurasi >= AKURASI_EMAS)) as JumlahBintang;
 }
 
-/** Bintang tiap sesi milik satu siswa, dengan kunci id sesi. */
 export function bintangPerSesi(riwayat: readonly SesiSkor[]): Map<string, JumlahBintang> {
   const urut = urutkanSesi(riwayat);
   return new Map(urut.map((s, i) => [s.id, hitungBintang(s, urut[i - 1] ?? null)]));
 }
 
-export const LENCANA = {
-  "langkah-pertama": { nama: "Langkah Pertama", syarat: "Menyelesaikan sesi pertama" },
-  "rekor-baru": { nama: "Rekor Baru", syarat: "Melampaui KCPM tertinggi sebelumnya" },
-  "akurasi-emas": { nama: "Akurasi Emas", syarat: "Akurasi 95% atau lebih" },
-  "naik-terus": { nama: "Naik Terus", syarat: "KCPM naik tiga kali berturut-turut" },
-  "rajin-membaca": { nama: "Rajin Membaca", syarat: "Sudah lima sesi membaca" },
-  "capai-target": { nama: "Capai Target", syarat: "Mencapai target KCPM kelas" },
-} as const;
-
-export type KodeLencana = keyof typeof LENCANA;
-
-export interface LencanaSiswa {
-  kode: KodeLencana;
-  /** Sesi tempat lencana pertama kali diperoleh. */
-  sesiId: string;
-  /** Diperoleh pada sesi terakhir. */
-  baru: boolean;
-}
-
-/** Lencana yang sudah diperoleh satu siswa, sesuai urutan di LENCANA. */
-export function hitungLencana(
-  riwayat: readonly SesiSkor[],
-  targetKelas: number | null,
-): LencanaSiswa[] {
+export function hitungLencana(riwayat: readonly SesiSkor[], targetKelas: number | null): LencanaSiswa[] {
   const urut = urutkanSesi(riwayat);
   const pertama = new Map<KodeLencana, string>();
   let tertinggi = -Infinity;
@@ -100,16 +57,6 @@ export function hitungLencana(
     });
 }
 
-export interface Perayaan {
-  bintang: JumlahBintang;
-  lencanaBaru: KodeLencana[];
-  pesan: string;
-}
-
-/**
- * Isi layar perayaan untuk satu sesi, dinilai menurut keadaan saat sesi itu berlangsung.
- * Pesan tidak pernah menyebut penurunan. Null bila sesi tidak ada di riwayat.
- */
 export function susunPerayaan(
   nama: string,
   riwayat: readonly SesiSkor[],
@@ -138,38 +85,17 @@ export function susunPerayaan(
   };
 }
 
-export interface SesiSiswa extends SesiSkor {
-  siswa_id: string;
-}
-
 function kelompokkan(sesi: readonly SesiSiswa[]): Map<string, SesiSiswa[]> {
   const per = new Map<string, SesiSiswa[]>();
   for (const s of sesi) per.set(s.siswa_id, [...(per.get(s.siswa_id) ?? []), s]);
   return per;
 }
 
-const fmtBulan = new Intl.DateTimeFormat("en-CA", {
-  year: "numeric",
-  month: "2-digit",
-  timeZone: "Asia/Jakarta",
-});
-
-const fmtNamaBulan = new Intl.DateTimeFormat("id-ID", { month: "long", timeZone: "Asia/Jakarta" });
-
 /** Nama bulan berjalan menurut waktu Jakarta, mis. "Desember". */
-export const namaBulan = (sekarang = new Date()) => fmtNamaBulan.format(sekarang);
-
-export interface BintangKelas {
-  total: number;
-  target: number;
-  /** 0–100, untuk bilah kemajuan. */
-  persen: number;
+export function namaBulan(sekarang = new Date()): string {
+  return fmtNamaBulan.format(sekarang);
 }
 
-/**
- * Total bintang kelas pada bulan berjalan (waktu Jakarta). `sesi` harus memuat riwayat lengkap,
- * karena bintang sesi pertama bulan ini dibandingkan dengan sesi bulan sebelumnya.
- */
 export function bintangKelas(
   sesi: readonly SesiSiswa[],
   jumlahSiswa: number,
@@ -187,16 +113,6 @@ export function bintangKelas(
   return { total, target, persen: target > 0 ? Math.min(100, (total / target) * 100) : 0 };
 }
 
-export interface SiswaBerkembang {
-  id: string;
-  nama: string;
-  kenaikan: number;
-}
-
-/**
- * Hingga 5 siswa dengan kenaikan KCPM terbesar dalam 30 hari terakhir (sesi terakhir dikurangi
- * sesi pertama pada periode itu). Diurutkan menurut nama agar tidak terbaca sebagai peringkat.
- */
 export function palingBerkembang(
   siswa: readonly { id: string; nama_panggilan: string }[],
   sesi: readonly SesiSiswa[],
@@ -210,8 +126,7 @@ export function palingBerkembang(
       return t >= awal && t <= akhir;
     }),
   );
-  const menurutNama = (a: SiswaBerkembang, b: SiswaBerkembang) =>
-    a.nama.localeCompare(b.nama, "id");
+  const menurutNama = (a: SiswaBerkembang, b: SiswaBerkembang) => a.nama.localeCompare(b.nama, "id");
   return siswa
     .flatMap((s) => {
       const urut = urutkanSesi(per.get(s.id) ?? []);

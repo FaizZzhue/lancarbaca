@@ -24,9 +24,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { SUMBER_BUKU, type Buku, type HasilBuku, type SumberBuku } from "@/lib/buku";
-import { kirimTanpaReset, type StatusForm } from "@/lib/form";
-import { JENJANG } from "@/lib/kelas";
+import { SUMBER_BUKU } from "@/constants/buku";
+import type { Buku, HasilBuku, SumberBuku } from "@/types/domain";
+import { kirimTanpaReset } from "@/lib/form";
+import type { StatusForm } from "@/types/domain";
+import { JENJANG } from "@/constants/kelas";
 
 type Awal = Partial<Buku> & Partial<HasilBuku>;
 

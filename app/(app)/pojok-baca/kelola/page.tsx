@@ -6,7 +6,8 @@ import { CariBuku } from "@/components/pojok-baca/cari-buku";
 import { FormBuku } from "@/components/pojok-baca/form-buku";
 import { HapusBuku } from "@/components/pojok-baca/hapus-buku";
 import { Button } from "@/components/ui/button";
-import { labelJenjang, SUMBER_BUKU } from "@/lib/buku";
+import { labelJenjang } from "@/lib/buku";
+import { SUMBER_BUKU } from "@/constants/buku";
 import { adminBuku, ambilBuku } from "@/lib/koleksi-buku";
 
 export const metadata: Metadata = { title: "Kelola Pojok Baca" };

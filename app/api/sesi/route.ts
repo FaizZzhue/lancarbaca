@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { GalatSimpan, siapkanSimpan, skemaSimpanSesi } from "@/lib/sesi-simpan";
+import { GalatSimpan, siapkanSimpan } from "@/lib/sesi-simpan";
+import { skemaSimpanSesi } from "@/schemas/sesi";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 
 const galat = (status: number, pesan: string) => NextResponse.json({ galat: pesan }, { status });

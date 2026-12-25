@@ -1,13 +1,7 @@
 import { describe, expect, it } from "vitest";
-import {
-  botPratinjau,
-  kondisiBaca,
-  masaBerlakuSah,
-  SARAN,
-  susunLaporan,
-  tautanAktif,
-  type SumberLaporan,
-} from "./laporan-ortu";
+import { botPratinjau, kondisiBaca, masaBerlakuSah, susunLaporan, tautanAktif } from "./laporan-ortu";
+import { SARAN } from "@/constants/laporan-ortu";
+import type { SumberLaporan } from "@/types/gamifikasi";
 import { alamatDasar, bentukTokenSah, buatToken, hashToken } from "./token-ortu";
 
 const sesi = (n: number, kcpm: number, akurasi = 96) => ({

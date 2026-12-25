@@ -1,13 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  hostDiizinkan,
-  labelJenjang,
-  petakanGoogleBooks,
-  petakanOpenLibrary,
-  saringBuku,
-  skemaBuku,
-  tautanLisensi,
-} from "./buku";
+import { hostDiizinkan, labelJenjang, petakanGoogleBooks, petakanOpenLibrary, saringBuku, tautanLisensi } from "./buku";
+import { skemaBuku } from "@/schemas/buku";
 
 const form = {
   judul: " Bola Tiwi ",

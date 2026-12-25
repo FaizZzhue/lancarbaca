@@ -3,8 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { galatPerKolom } from "@/lib/auth";
-import type { StatusForm } from "@/lib/form";
-import { skemaKelas, skemaSiswa, skemaUbahKelas, uraiDaftarSiswa } from "@/lib/kelas";
+import type { StatusForm } from "@/types/domain";
+import { uraiDaftarSiswa } from "@/lib/kelas";
+import { skemaKelas, skemaSiswa, skemaUbahKelas } from "@/schemas/kelas";
 import { createClient } from "@/lib/supabase/server";
 
 const ambil = (fd: FormData, k: string) => String(fd.get(k) ?? "");

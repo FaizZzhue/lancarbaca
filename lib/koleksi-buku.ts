@@ -1,5 +1,5 @@
 import "server-only";
-import type { Buku } from "@/lib/buku";
+import type { Buku } from "@/types/domain";
 import { createClient } from "@/lib/supabase/server";
 
 /** Koleksi Pojok Baca, terbuka juga untuk pengunjung tanpa akun. */

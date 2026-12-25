@@ -1,21 +1,4 @@
-/** Ringkasan riwayat asesmen satu siswa. */
-
-export interface SesiRiwayat {
-  id: string;
-  tanggal: string;
-  kcpm: number;
-  akurasi: number | string;
-  judulTeks: string | null;
-}
-
-export interface RingkasanRiwayat {
-  /** Urut dari sesi terlama ke terbaru; akurasi sudah berupa angka. */
-  sesi: (Omit<SesiRiwayat, "akurasi"> & { akurasi: number })[];
-  terakhir: number | null;
-  /** Selisih KCPM sesi terakhir terhadap sesi pertama; null bila kurang dari 2 sesi. */
-  perubahan: number | null;
-  tertinggi: number | null;
-}
+import type { RingkasanRiwayat, SesiRiwayat } from "@/types/dasbor";
 
 export function ringkasRiwayat(sesi: SesiRiwayat[]): RingkasanRiwayat {
   const urut = [...sesi]

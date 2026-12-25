@@ -18,8 +18,10 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { nilaiSesi, type Koreksi, type LabelKoreksi } from "@/lib/scoring";
-import { bacaDraft, hapusDraft, type SesiDraft } from "@/lib/sesi-draft";
+import { nilaiSesi } from "@/lib/scoring";
+import type { Koreksi, LabelKoreksi } from "@/types/scoring";
+import { bacaDraft, hapusDraft } from "@/lib/sesi-draft";
+import type { SesiDraft } from "@/types/scoring";
 
 const tanpaLangganan = () => () => {};
 

@@ -1,9 +1,4 @@
-import type { Label } from "./scoring";
-
-export interface KataDemo {
-  kata: string;
-  labelAwal: Label;
-}
+import type { KataDemo } from "@/types/landing";
 
 /** Kalimat singkat untuk pratinjau interaktif di beranda (dari cerita Liburan di Pulau Kecil). */
 export const KATA_DEMO_BERANDA: readonly KataDemo[] = [

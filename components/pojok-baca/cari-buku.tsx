@@ -13,7 +13,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { SUMBER_BUKU, type HasilBuku } from "@/lib/buku";
+import { SUMBER_BUKU } from "@/constants/buku";
+import type { HasilBuku } from "@/types/domain";
 
 /** Cari buku di situs sumber lewat server, lalu tambahkan ke koleksi. */
 export function CariBuku({ googleAktif }: { googleAktif: boolean }) {

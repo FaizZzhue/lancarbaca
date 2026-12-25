@@ -10,7 +10,8 @@ import { Magnet } from "@/components/reactbits/magnet";
 import { SplitText } from "@/components/reactbits/split-text";
 import { TiltedCard } from "@/components/reactbits/tilted-card";
 import { Button } from "@/components/ui/button";
-import { POS_PETUALANGAN, type PosPetualangan } from "@/lib/taman-cerita";
+import { POS_PETUALANGAN } from "@/constants/taman-cerita";
+import type { PosPetualangan } from "@/types/landing";
 import { cn } from "@/lib/utils";
 
 const IKON_POS = [BookOpen, Volume2, Sparkles, Mic] as const;

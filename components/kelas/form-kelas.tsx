@@ -24,8 +24,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { kirimTanpaReset, type StatusForm } from "@/lib/form";
-import { JENJANG, TARGET_ACUAN } from "@/lib/kelas";
+import { kirimTanpaReset } from "@/lib/form";
+import type { StatusForm } from "@/types/domain";
+import { JENJANG, TARGET_ACUAN } from "@/constants/kelas";
 
 export interface KelasForm {
   id: string;

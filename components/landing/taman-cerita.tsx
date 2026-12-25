@@ -6,8 +6,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { CardStack } from "@/components/reactbits/card-stack";
 import { SplitText } from "@/components/reactbits/split-text";
-import { GAYA_NADA } from "@/lib/ilustrasi-cerita";
-import { KARTU_TAMAN_CERITA } from "@/lib/taman-cerita";
+import { GAYA_NADA } from "@/constants/ilustrasi-cerita";
+import { KARTU_TAMAN_CERITA } from "@/constants/taman-cerita";
 import { cn } from "@/lib/utils";
 
 export function TamanCerita() {

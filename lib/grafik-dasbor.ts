@@ -1,34 +1,6 @@
-import type { BarisSiswa } from "@/lib/dasbor";
+import type { BarisSiswa, ItemDistribusi, SesiRingkasGrafik, TitikSiswa, TitikTren } from "@/types/dasbor";
 
 const fmtHari = new Intl.DateTimeFormat("id-ID", { day: "numeric", month: "short", timeZone: "Asia/Jakarta" });
-
-export interface SesiRingkasGrafik {
-  tanggal: string;
-  kcpm: number;
-  akurasi: number | string;
-}
-
-export interface TitikSiswa {
-  id: string;
-  nama: string;
-  kcpm: number;
-  akurasi: number;
-  status: BarisSiswa["status"];
-}
-
-export interface TitikTren {
-  kunci: string;
-  label: string;
-  rerataKcpm: number;
-  rerataAkurasi: number;
-  jumlahSesi: number;
-}
-
-export interface ItemDistribusi {
-  nama: string;
-  nilai: number;
-  warna: string;
-}
 
 export function susunTitikSiswa(siswa: readonly BarisSiswa[]): TitikSiswa[] {
   return siswa

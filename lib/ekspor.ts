@@ -1,42 +1,10 @@
-/**
- * Rekap kelas dalam CSV (F9). Format mengikuti pengaturan regional Indonesia di Excel:
- * pemisah kolom titik koma, desimal koma, dan BOM UTF-8 agar huruf terbaca benar.
- */
-import { ringkasKelas, type SesiRingkas, type SiswaKelas } from "./dasbor";
-
-export interface SesiEkspor extends SesiRingkas {
-  judulTeks: string | null;
-}
-
-export interface KelasEkspor {
-  nama_kelas: string;
-  jenjang: number;
-  target_kcpm: number | null;
-}
+import { KOLOM_EKSPOR, LABEL_STATUS_EKSPOR } from "@/constants/ekspor";
+import { ringkasKelas } from "@/lib/dasbor";
+import type { KelasEkspor, SesiEkspor, SiswaKelas } from "@/types/dasbor";
 
 const PEMISAH = ";";
 const BOM = "\uFEFF";
-const LABEL_STATUS = {
-  capai: "Mencapai target",
-  bawah: "Di bawah target",
-  "tanpa-target": "Tanpa target",
-  "belum-dinilai": "Belum dinilai",
-} as const;
-
-export const KOLOM_EKSPOR = [
-  "No absen",
-  "Nama",
-  "Tanggal sesi terakhir",
-  "Teks sesi terakhir",
-  "KCPM terakhir",
-  "Akurasi terakhir (%)",
-  "Jumlah sesi",
-  "Rerata KCPM",
-  "Target KCPM",
-  "Status",
-] as const;
-
-const fmtTanggal = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }); // yyyy-mm-dd
+const fmtTanggal = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" });
 
 /** Satu sel CSV: tanda kutip bila perlu, dan cegah teks dibaca sebagai rumus. */
 export function selCsv(nilai: string | number | null | undefined): string {
@@ -56,9 +24,7 @@ export function buatCsvRekap(kelas: KelasEkspor, siswa: SiswaKelas[], sesi: Sesi
   const baris = r.siswa.map((s) => {
     const t = s.sesiTerakhir;
     const semua = kcpmPerSiswa.get(s.id) ?? [];
-    const rerata = semua.length
-      ? Math.round(semua.reduce((a, b) => a + b, 0) / semua.length)
-      : null;
+    const rerata = semua.length ? Math.round(semua.reduce((a, b) => a + b, 0) / semua.length) : null;
     return [
       s.nomor_absen,
       s.nama_panggilan,
@@ -69,13 +35,11 @@ export function buatCsvRekap(kelas: KelasEkspor, siswa: SiswaKelas[], sesi: Sesi
       s.jumlahSesi,
       rerata,
       kelas.target_kcpm,
-      LABEL_STATUS[s.status],
+      LABEL_STATUS_EKSPOR[s.status],
     ];
   });
 
-  return (
-    BOM + [KOLOM_EKSPOR, ...baris].map((b) => b.map(selCsv).join(PEMISAH)).join("\r\n") + "\r\n"
-  );
+  return BOM + [KOLOM_EKSPOR, ...baris].map((b) => b.map(selCsv).join(PEMISAH)).join("\r\n") + "\r\n";
 }
 
 export function namaFileRekap(namaKelas: string, tanggal = new Date()): string {

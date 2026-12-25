@@ -16,9 +16,13 @@ import { Magnet } from "@/components/reactbits/magnet";
 import { TiltedCard } from "@/components/reactbits/tilted-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { labelJenjang, SUMBER_BUKU, type Buku } from "@/lib/buku";
-import { JENJANG } from "@/lib/kelas";
-import { bacaBukuSimpan, hitungBukuKelompok, KELOMPOK_JENJANG, kelompokDariJenjang, saringKoleksiTampil, tulisBukuSimpan, type KelompokJenjang } from "@/lib/pojok-baca-ui";
+import { labelJenjang } from "@/lib/buku";
+import { SUMBER_BUKU } from "@/constants/buku";
+import type { Buku } from "@/types/domain";
+import { JENJANG } from "@/constants/kelas";
+import { KELOMPOK_JENJANG } from "@/constants/pojok-baca";
+import { bacaBukuSimpan, hitungBukuKelompok, kelompokDariJenjang, saringKoleksiTampil, tulisBukuSimpan } from "@/lib/pojok-baca-ui";
+import type { KelompokJenjang } from "@/types/landing";
 import { cn } from "@/lib/utils";
 
 interface KatalogPojokBacaProps {

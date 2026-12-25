@@ -5,7 +5,7 @@ import { SampulCerita } from "@/components/teks/sampul-cerita";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { JENJANG } from "@/lib/kelas";
+import { JENJANG } from "@/constants/kelas";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 

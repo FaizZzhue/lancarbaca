@@ -2,15 +2,9 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import {
-  galatDaftar,
-  galatPerKolom,
-  pesanGalatAuth,
-  skemaDaftar,
-  skemaMasuk,
-  tujuanAman,
-} from "@/lib/auth";
-import type { StatusForm } from "@/lib/form";
+import { galatDaftar, galatPerKolom, pesanGalatAuth, tujuanAman } from "@/lib/auth";
+import { skemaDaftar, skemaMasuk } from "@/schemas/auth";
+import type { StatusForm } from "@/types/domain";
 import { createClient } from "@/lib/supabase/server";
 
 const SUPABASE_BELUM_SIAP: StatusForm = {

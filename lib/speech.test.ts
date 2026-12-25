@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  bolehDicobaLagi,
-  gabungPotongan,
-  klasifikasiGalat,
-  pisahkanHasil,
-  type SpeechResultLike,
-} from "./speech";
+import { bolehDicobaLagi, gabungPotongan, klasifikasiGalat, pisahkanHasil } from "./speech";
+import type { SpeechResultLike } from "@/types/scoring";
 
 const hasil = (teks: string, isFinal: boolean): SpeechResultLike => ({
   isFinal,

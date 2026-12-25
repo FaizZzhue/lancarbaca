@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { BERANDA_APLIKASI, butuhMasuk, khususTamu } from "@/lib/auth";
+import { butuhMasuk, khususTamu } from "@/lib/auth";
+import { BERANDA_APLIKASI } from "@/constants/auth";
 import { supabaseEnv } from "./env";
 
 /**

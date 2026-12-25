@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { GalatSimpan, siapkanSimpan, skemaSimpanSesi, susunKataTersimpan } from "./sesi-simpan";
+import { GalatSimpan, siapkanSimpan, susunKataTersimpan } from "./sesi-simpan";
+import { skemaSimpanSesi } from "@/schemas/sesi";
 
 const ISI = "Ibu memasak nasi.\n\nAdik bermain bola.";
 const ID = "8d0c2a8e-6a5b-4c1e-9f0a-1b2c3d4e5f60";

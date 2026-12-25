@@ -6,7 +6,7 @@
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { countWords } from "../lib/scoring.ts";
-import { TEKS_BAWAAN } from "../lib/teks-bawaan.ts";
+import { TEKS_BAWAAN } from "../constants/teks-bawaan.ts";
 
 const sql = (s: string) => `'${s.replace(/'/g, "''")}'`;
 

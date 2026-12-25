@@ -2,11 +2,13 @@ import { ArrowRight, History } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BarisBintang } from "@/components/gamifikasi/bintang";
+import { BarisBintang } from "@/components/gamifikasi/baris-bintang";
 import { HasilRingkas } from "@/components/sesi/hasil-ringkas";
 import { Button } from "@/components/ui/button";
-import { bintangPerSesi, type SesiSkor } from "@/lib/gamifikasi";
-import { skorTersimpan, susunKataTersimpan, type DetailKataBaris } from "@/lib/sesi-simpan";
+import { bintangPerSesi } from "@/lib/gamifikasi";
+import type { SesiSkor } from "@/types/gamifikasi";
+import { skorTersimpan, susunKataTersimpan } from "@/lib/sesi-simpan";
+import type { DetailKataBaris } from "@/types/scoring";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Hasil tersimpan" };

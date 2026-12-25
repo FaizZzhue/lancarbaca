@@ -4,7 +4,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useActionState } from "react";
 import { daftar } from "@/app/(auth)/actions";
-import type { StatusForm } from "@/lib/form";
+import type { StatusForm } from "@/types/domain";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { GalatForm } from "@/components/galat-form";
 import { Button } from "@/components/ui/button";

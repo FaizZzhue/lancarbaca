@@ -1,5 +1,6 @@
 import { BookHeart, Crosshair, Flag, Footprints, TrendingUp, Trophy } from "lucide-react";
-import { LENCANA, type KodeLencana } from "@/lib/gamifikasi";
+import { LENCANA } from "@/constants/gamifikasi";
+import type { KodeLencana } from "@/types/gamifikasi";
 import { cn } from "@/lib/utils";
 
 const IKON: Record<KodeLencana, typeof Flag> = {

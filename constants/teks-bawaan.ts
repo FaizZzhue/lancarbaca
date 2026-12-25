@@ -1,19 +1,9 @@
+import type { TeksBawaan } from "@/types/domain";
+
 /**
  * Teks bacaan bawaan LancarBaca, ditulis asli (bukan salinan buku atau situs).
  * Sumber tunggal untuk migrasi seed (scripts/buat-seed-teks.ts) dan halaman /coba.
- *
- * Aturan (PRD §9): tanpa angka; 60–180 kata sesuai jenjang; ada kata panjang,
- * diftong (ai, au, oi), dan gugus konsonan (pr, tr, kl, str).
- * `id` tetap agar seed dapat dijalankan ulang tanpa duplikat.
  */
-export interface TeksBawaan {
-  id: string;
-  judul: string;
-  jenjang: number;
-  latihan?: boolean;
-  isi: string;
-}
-
 export const TEKS_BAWAAN: TeksBawaan[] = [
   {
     id: "b0a7e5a0-0000-4000-8000-000000000001",
@@ -114,3 +104,5 @@ Kakek Hamid lalu mengajak pelajar dan warga menanam kembali bibit bakau. Mereka 
 Kini hutan bakau kembali hijau. Wisatawan datang untuk belajar tentang lingkungan pesisir. Kakek Hamid tersenyum puas. Ia berharap generasi muda mau meneruskan perjuangannya menjaga pantai dari kerusakan.`,
   },
 ];
+
+export const TEKS_LATIHAN: TeksBawaan[] = TEKS_BAWAAN.filter((t) => t.latihan);

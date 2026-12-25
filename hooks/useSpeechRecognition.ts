@@ -1,15 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import {
-  bolehDicobaLagi,
-  gabungPotongan,
-  getSpeechRecognition,
-  klasifikasiGalat,
-  pisahkanHasil,
-  type JenisGalatSuara,
-  type SpeechRecognitionLike,
-} from "@/lib/speech";
+import { bolehDicobaLagi, gabungPotongan, getSpeechRecognition, klasifikasiGalat, pisahkanHasil } from "@/lib/speech";
+import type { JenisGalatSuara, SpeechRecognitionLike } from "@/types/scoring";
 
 export type StatusPengenalan = "diam" | "menyambung" | "mendengar" | "berhenti";
 

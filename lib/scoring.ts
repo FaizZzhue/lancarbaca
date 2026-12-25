@@ -7,60 +7,7 @@
  * Alur: tokenizeReference(isi) + transkrip → align() → applyCorrections() → rescore()
  */
 
-export type Label = "benar" | "salah" | "terlewat" | "belum_dibaca";
-/** Label yang boleh dipilih guru saat koreksi. */
-export type LabelKoreksi = Exclude<Label, "belum_dibaca">;
-
-export const LABEL_KOREKSI: readonly LabelKoreksi[] = ["benar", "salah", "terlewat"] as const;
-
-/** Satu kata pada teks acuan. */
-export interface RefToken {
-  /** Indeks 0..n-1 di antara kata yang dinilai. */
-  urutan: number;
-  /** Bentuk asli untuk ditampilkan, termasuk tanda baca ("Budi,"). */
-  tampil: string;
-  /** Bentuk ternormalisasi untuk dibandingkan ("budi"). */
-  token: string;
-  /** Indeks paragraf, untuk menjaga tata letak teks saat ditampilkan. */
-  paragraf: number;
-}
-
-export interface WordResult extends RefToken {
-  /** Kata transkrip yang dipasangkan; null bila terlewat/belum dibaca. */
-  kataTerbaca: string | null;
-  label: Label;
-  dikoreksiGuru: boolean;
-}
-
-export interface Insertion {
-  /** Kata sisipan muncul setelah kata acuan dengan urutan ini (-1 = sebelum kata pertama). */
-  setelahUrutan: number;
-  kata: string;
-}
-
-export interface Alignment {
-  words: WordResult[];
-  insertions: Insertion[];
-  /** Urutan kata acuan terakhir berlabel benar/salah; -1 bila belum ada. */
-  posisiTerakhir: number;
-}
-
-export interface Koreksi {
-  urutan: number;
-  label: LabelKoreksi;
-}
-
-export interface Skor {
-  jumlahBenar: number;
-  jumlahSalah: number;
-  jumlahTerlewat: number;
-  jumlahBelumDibaca: number;
-  durasiDetik: number;
-  /** Kata benar per menit, dibulatkan ke bilangan bulat. */
-  kcpm: number;
-  /** Persentase 0–100, dibulatkan satu desimal. */
-  akurasi: number;
-}
+import type { Alignment, Insertion, Koreksi, Label, RefToken, Skor, WordResult } from "@/types/scoring";
 
 /* -------------------------------------------------------------------------- */
 /* Normalisasi                                                                */

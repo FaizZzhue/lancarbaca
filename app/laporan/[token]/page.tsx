@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { BarisBintang, IkonBintang } from "@/components/gamifikasi/bintang";
+import { BarisBintang } from "@/components/gamifikasi/baris-bintang";
+import { IkonBintang } from "@/components/gamifikasi/bintang";
 import { Lencana } from "@/components/gamifikasi/lencana";
 import { Logo } from "@/components/logo";
 import { GrafikRiwayat } from "@/components/siswa/grafik-riwayat";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { SesiSkor } from "@/lib/gamifikasi";
-import { botPratinjau, susunLaporan, tautanAktif, type LaporanOrtu } from "@/lib/laporan-ortu";
+import type { SesiSkor } from "@/types/gamifikasi";
+import { botPratinjau, susunLaporan, tautanAktif } from "@/lib/laporan-ortu";
+import type { LaporanOrtu } from "@/types/gamifikasi";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 import { bentukTokenSah, hashToken } from "@/lib/token-ortu";
 

@@ -5,8 +5,10 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Area, AreaChart, Bar, CartesianGrid, Cell, ComposedChart, LabelList, Line, Pie, PieChart, ReferenceLine, XAxis, YAxis } from "recharts";
 import { ChartContainer, ChartTooltip, type ChartConfig } from "@/components/ui/chart";
-import { sumbuKcpm, type BarisSiswa } from "@/lib/dasbor";
-import { susunDistribusiKelas, susunTitikSiswa, susunTrenHarian, type ItemDistribusi, type SesiRingkasGrafik, type TitikSiswa, type TitikTren } from "@/lib/grafik-dasbor";
+import { sumbuKcpm } from "@/lib/dasbor";
+import type { BarisSiswa } from "@/types/dasbor";
+import { susunDistribusiKelas, susunTitikSiswa, susunTrenHarian } from "@/lib/grafik-dasbor";
+import type { ItemDistribusi, SesiRingkasGrafik, TitikSiswa, TitikTren } from "@/types/dasbor";
 import { cn } from "@/lib/utils";
 
 const config = { kcpm: { label: "KCPM" }, akurasi: { label: "Akurasi (%)" } } satisfies ChartConfig;

@@ -5,7 +5,8 @@ import { CheckCircle2, HeartHandshake, Smile, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { BounceCards } from "@/components/reactbits/bounce-cards";
 import { SplitText } from "@/components/reactbits/split-text";
-import { DAFTAR_PERAN, type PeranId } from "@/lib/taman-cerita";
+import { DAFTAR_PERAN } from "@/constants/taman-cerita";
+import type { PeranId } from "@/types/landing";
 import { cn } from "@/lib/utils";
 
 const IKON_PERAN = { anak: Smile, ortu: HeartHandshake, belajar: Sparkles } as const;

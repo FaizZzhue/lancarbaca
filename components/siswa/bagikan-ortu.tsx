@@ -15,8 +15,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import type { StatusForm } from "@/lib/form";
-import { MASA_BERLAKU, MASA_BERLAKU_BAWAAN } from "@/lib/laporan-ortu";
+import type { StatusForm } from "@/types/domain";
+import { MASA_BERLAKU, MASA_BERLAKU_BAWAAN } from "@/constants/laporan-ortu";
 import { cn } from "@/lib/utils";
 
 export interface StatusTautan {

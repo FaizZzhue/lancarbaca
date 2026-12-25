@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { skemaKelas, skemaSiswa, skemaUbahKelas, uraiDaftarSiswa } from "./kelas";
+import { uraiDaftarSiswa } from "./kelas";
+import { skemaKelas, skemaSiswa, skemaUbahKelas } from "@/schemas/kelas";
 
 describe("skemaKelas", () => {
   it("menerima target kosong sebagai null", () => {

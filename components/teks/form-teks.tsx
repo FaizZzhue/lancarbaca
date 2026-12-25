@@ -16,9 +16,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { kirimTanpaReset, type StatusForm } from "@/lib/form";
-import { JENJANG } from "@/lib/kelas";
-import { analisisTeks, KATA_MAKS, KATA_MIN } from "@/lib/teks";
+import { kirimTanpaReset } from "@/lib/form";
+import type { StatusForm } from "@/types/domain";
+import { JENJANG } from "@/constants/kelas";
+import { analisisTeks } from "@/lib/teks";
+import { KATA_MAKS, KATA_MIN } from "@/constants/teks";
 import { cn } from "@/lib/utils";
 
 export interface TeksForm {

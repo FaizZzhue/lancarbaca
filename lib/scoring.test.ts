@@ -1,16 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  align,
-  angkaKeKata,
-  applyCorrections,
-  countWords,
-  nilaiSesi,
-  normalizeWord,
-  rescore,
-  tokenizeReference,
-  tokenizeTranscript,
-  type Label,
-} from "./scoring";
+import { align, angkaKeKata, applyCorrections, countWords, nilaiSesi, normalizeWord, rescore, tokenizeReference, tokenizeTranscript } from "./scoring";
+import type { Label } from "@/types/scoring";
 
 const labels = (isi: string, transkrip: string): Label[] =>
   align(isi, transkrip).words.map((w) => w.label);

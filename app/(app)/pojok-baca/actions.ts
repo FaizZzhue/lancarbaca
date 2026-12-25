@@ -2,8 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { galatPerKolom } from "@/lib/auth";
-import { skemaBuku } from "@/lib/buku";
-import type { StatusForm } from "@/lib/form";
+import { skemaBuku } from "@/schemas/buku";
+import type { StatusForm } from "@/types/domain";
 import { createClient } from "@/lib/supabase/server";
 
 const KOLOM = [

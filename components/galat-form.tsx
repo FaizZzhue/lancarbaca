@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import type { StatusForm } from "@/lib/form";
+import type { StatusForm } from "@/types/domain";
 
 /**
  * Pesan galat di atas form. Digulir ke layar dan diberi fokus setiap kali aksi gagal,

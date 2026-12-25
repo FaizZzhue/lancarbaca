@@ -11,8 +11,10 @@ import { SesiMembaca, type HasilMembaca } from "@/components/sesi/sesi-membaca";
 import { SampulCerita } from "@/components/teks/sampul-cerita";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { countWords, nilaiSesi, type Koreksi, type LabelKoreksi, type Skor } from "@/lib/scoring";
-import { TEKS_LATIHAN, type TeksLatihan } from "@/lib/teks-latihan";
+import { countWords, nilaiSesi } from "@/lib/scoring";
+import type { Koreksi, LabelKoreksi, Skor } from "@/types/scoring";
+import { TEKS_LATIHAN } from "@/constants/teks-bawaan";
+import type { TeksLatihan } from "@/types/domain";
 
 export function CobaClient() {
   const [teks, setTeks] = useState<TeksLatihan | null>(null);

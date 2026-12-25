@@ -1,13 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  butuhMasuk,
-  galatDaftar,
-  galatPerKolom,
-  khususTamu,
-  pesanGalatAuth,
-  skemaDaftar,
-  tujuanAman,
-} from "./auth";
+import { butuhMasuk, galatDaftar, galatPerKolom, khususTamu, pesanGalatAuth, tujuanAman } from "./auth";
+import { skemaDaftar } from "@/schemas/auth";
 
 describe("tujuanAman", () => {
   it("menerima jalur relatif di situs ini", () => {

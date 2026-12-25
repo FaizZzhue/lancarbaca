@@ -4,7 +4,7 @@ import { Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useActionState } from "react";
 import { masuk } from "@/app/(auth)/actions";
-import type { StatusForm } from "@/lib/form";
+import type { StatusForm } from "@/types/domain";
 import { GalatForm } from "@/components/galat-form";
 import { Button } from "@/components/ui/button";
 import { Kolom } from "@/components/kolom";

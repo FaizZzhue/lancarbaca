@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { CartesianGrid, Line, LineChart, ReferenceLine, XAxis, YAxis } from "recharts";
 import { ChartContainer, ChartTooltip, type ChartConfig } from "@/components/ui/chart";
 import { sumbuKcpm } from "@/lib/dasbor";
-import type { RingkasanRiwayat } from "@/lib/riwayat";
+import type { RingkasanRiwayat } from "@/types/dasbor";
 
 const config = { nilai: { label: "Nilai" } } satisfies ChartConfig;
 
