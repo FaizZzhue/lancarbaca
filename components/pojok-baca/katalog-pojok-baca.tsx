@@ -27,11 +27,13 @@ import { cn } from "@/lib/utils";
 interface KatalogPojokBacaProps {
   semua: readonly Buku[];
   admin: boolean;
+  penggunaId: string | null;
   jenjangAwal: number | null;
   cariAwal: string;
 }
 
-export function KatalogPojokBaca({ semua, admin, jenjangAwal, cariAwal }: KatalogPojokBacaProps) {
+export function KatalogPojokBaca({ semua, admin, penggunaId, jenjangAwal, cariAwal }: KatalogPojokBacaProps) {
+  const ruangSimpan = penggunaId ?? "tamu";
   const [kelompok, setKelompok] = useState<KelompokJenjang["id"]>(() => kelompokDariJenjang(jenjangAwal));
   const [jenjangSpesifik, setJenjangSpesifik] = useState<number | null>(jenjangAwal);
   const [cari, setCari] = useState(cariAwal);
@@ -45,12 +47,12 @@ export function KatalogPojokBaca({ semua, admin, jenjangAwal, cariAwal }: Katalo
   }, [semua]);
   const [urutanDeck, setUrutanDeck] = useState<string[]>(() => bukuSorotan.map((b) => b.id));
 
-  useEffect(() => setSimpanIds(bacaBukuSimpan()), []);
+  useEffect(() => setSimpanIds(bacaBukuSimpan(ruangSimpan)), [ruangSimpan]);
 
   const toggleSimpan = (id: string) => {
     setSimpanIds((prev) => {
       const baru = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
-      tulisBukuSimpan(baru);
+      tulisBukuSimpan(baru, ruangSimpan);
       return baru;
     });
   };

@@ -3,7 +3,8 @@ import { saringBuku } from "@/lib/buku";
 import type { Buku } from "@/types/domain";
 import type { KelompokJenjang } from "@/types/landing";
 
-const KUNCI_SIMPAN = "lancarbaca:buku-simpan";
+const KUNCI_SIMPAN_AWALAN = "lancarbaca:buku-simpan";
+const kunciSimpan = (ruang: string) => `${KUNCI_SIMPAN_AWALAN}:${ruang}`;
 
 export function kelompokDariJenjang(jenjang: number | null): KelompokJenjang["id"] {
   if (!jenjang) return "semua";
@@ -30,9 +31,9 @@ export function saringKoleksiTampil(
   return opsi.hanyaSimpan ? berdasarKelompok.filter((b) => opsi.simpanIds.includes(b.id)) : berdasarKelompok;
 }
 
-export function bacaBukuSimpan(): string[] {
+export function bacaBukuSimpan(ruang: string): string[] {
   try {
-    const mentah = window.localStorage.getItem(KUNCI_SIMPAN);
+    const mentah = window.localStorage.getItem(kunciSimpan(ruang));
     if (!mentah) return [];
     const parsed = JSON.parse(mentah) as unknown;
     return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
@@ -41,10 +42,10 @@ export function bacaBukuSimpan(): string[] {
   }
 }
 
-export function tulisBukuSimpan(ids: readonly string[]): void {
+export function tulisBukuSimpan(ids: readonly string[], ruang: string): void {
   try {
-    window.localStorage.setItem(KUNCI_SIMPAN, JSON.stringify(ids));
+    window.localStorage.setItem(kunciSimpan(ruang), JSON.stringify(ids));
   } catch {
-    // Abaikan galat kuota penyimpanan peramban.
+    // Abaikan galat kuota penyimpanan browser.
   }
 }
