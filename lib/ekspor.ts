@@ -39,7 +39,12 @@ export function buatCsvRekap(kelas: KelasEkspor, siswa: SiswaKelas[], sesi: Sesi
     ];
   });
 
-  return BOM + [KOLOM_EKSPOR, ...baris].map((b) => b.map(selCsv).join(PEMISAH)).join("\r\n") + "\r\n";
+  return (
+    BOM +
+    `sep=${PEMISAH}\r\n` +
+    [KOLOM_EKSPOR, ...baris].map((b) => b.map(selCsv).join(PEMISAH)).join("\r\n") +
+    "\r\n"
+  );
 }
 
 export function namaFileRekap(namaKelas: string, tanggal = new Date()): string {

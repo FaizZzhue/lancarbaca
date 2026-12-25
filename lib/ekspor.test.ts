@@ -40,13 +40,14 @@ describe("buatCsvRekap", () => {
         },
       ],
     );
-    expect(csv.startsWith("\uFEFF")).toBe(true);
+    expect(csv.startsWith("\uFEFFsep=;\r\n")).toBe(true);
     const baris = csv.slice(1).trimEnd().split("\r\n");
-    expect(baris).toHaveLength(3);
-    expect(baris[0].split(";")[0]).toBe("No absen");
+    expect(baris).toHaveLength(4);
+    expect(baris[0]).toBe("sep=;");
+    expect(baris[1].split(";")[0]).toBe("No absen");
     // 20:00 UTC 20 Des = 21 Des WIB
-    expect(baris[1]).toBe('1;Ani;2026-12-21;"Baru; Seru";85;95,5;2;78;81;Mencapai target');
-    expect(baris[2]).toBe("2;Budi;;;;;0;;81;Belum dinilai");
+    expect(baris[2]).toBe('1;Ani;2026-12-21;"Baru; Seru";85;95,5;2;78;81;Mencapai target');
+    expect(baris[3]).toBe("2;Budi;;;;;0;;81;Belum dinilai");
   });
 });
 
