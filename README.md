@@ -14,13 +14,15 @@ Platform web asesmen kelancaran membaca nyaring untuk guru Sekolah Dasar. Siswa 
 
 ## Fitur Utama
 
-- **Asesmen Membaca 60 Detik:** Penyorotan kata langsung dengan pengatur ukuran huruf (Lexend), latar cerita lembut, koreksi guru per kata, dan verifikasi skor ulang di server.
-- **Game Asesmen Peta Level (`/asesmen`):** Jalur level per siswa bergaya peta petualangan hewan yang mengacu pada tahap perjenjangan buku **BSKAP Kemendikbudristek No. 030/P/2022** (`B1`, `B2`, `B3`, `C`).
-- **Dasbor & Manajemen Kelas (`/dasbor`, `/kelas`):** Navigasi responsif (sidebar desktop + bottom dock mobile), grafik KCPM/akurasi/tren/distribusi, tambah siswa massal, serta ekspor rekap CSV siap Excel.
-- **Gamifikasi Ramah Anak (`/kelas/[id]/papan`, `/sesi/[id]/perayaan`):** Bintang 1–3, lencana kemajuan pribadi (tanpa ranking antarsiswa), layar perayaan petasan, dan Papan Kelas layar penuh untuk proyektor.
-- **Laporan Orang Tua (`/laporan/[token]`):** Tautan rahasia bertoken (hash SHA-256) dengan masa berlaku 7/30/90 hari dan dapat dicabut kapan saja, tanpa akun orang tua.
-- **Bank Teks & Pojok Baca (`/teks`, `/pojok-baca`):** 8 teks asli kelas 1–6, teks buatan guru, serta katalog buku cerita anak gratis dari Let's Read dan Open Library.
-- **Mode Coba & Profil Guru (`/coba`, `/profil`):** Latihan bebas tanpa akun (8 cerita + Susun Kata + perayaan) serta pengelolaan profil dan kata sandi guru.
+|     | Fitur | Keterangan |
+| --- | --- | --- |
+| 🎙️ | **Asesmen Membaca 60 Detik** | Sorotan kata *real-time*, pengatur ukuran huruf Lexend, latar cerita lembut, koreksi guru per kata, dan verifikasi skor di server |
+| 🗺️ | **Game Asesmen Peta Level** | Jalur level per siswa bergaya peta hewan mengacu pada tahap resmi **BSKAP Kemendikbudristek No. 030/P/2022** (`B1`–`C`) |
+| 📊 | **Dasbor & Manajemen Kelas** | Navigasi responsif (sidebar desktop + bottom dock mobile), grafik KCPM/akurasi/tren/distribusi, tambah siswa massal, & ekspor CSV |
+| ⭐ | **Gamifikasi Ramah Anak** | Bintang 1–3, lencana kemajuan pribadi tanpa ranking, layar perayaan petasan, dan Papan Kelas layar penuh untuk proyektor |
+| 👪 | **Laporan Orang Tua** | Tautan rahasia bertoken (hash SHA-256) berlaku 7/30/90 hari dan dapat dicabut kapan saja, tanpa akun orang tua |
+| 📖 | **Bank Teks & Pojok Baca** | 8 teks asli kelas 1–6, teks buatan guru, serta katalog buku cerita gratis dari Let's Read dan Open Library |
+| 🧪 | **Mode Coba & Profil Guru** | Latihan bebas tanpa akun di `/coba` (8 cerita + Susun Kata + petasan) serta edit profil dan ganti kata sandi di `/profil` |
 
 ## Penilaian, Privasi & Peramban
 
@@ -92,4 +94,4 @@ supabase/migrations/  Skema database, RLS, dan seed awal
 
 ## Lisensi
 
-Proyek ini dirilis di bawah lisensi **[MIT](https://opensource.org/licenses/MIT)**.
+Proyek ini dirilis di bawah lisensi **[MIT](LICENSE)**.
