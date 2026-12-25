@@ -69,7 +69,7 @@ export function NavSitusPonsel({ masuk }: NavSitusPonselProps) {
                 <Button asChild className="bg-warm hover:bg-warm/90 h-11 w-full rounded-full font-semibold text-white">
                   <Link href={masuk ? "/dasbor" : "/coba"} onClick={() => setTerbuka(false)}>
                     {masuk ? (
-                      <>Buka dasbor <ArrowRight className="size-4" aria-hidden="true" /></>
+                      <>Buka dashboard <ArrowRight className="size-4" aria-hidden="true" /></>
                     ) : (
                       <><Mic className="size-4" aria-hidden="true" /> Mulai Latihan Suara</>
                     )}

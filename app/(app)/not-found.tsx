@@ -10,7 +10,7 @@ export default function DataTidakDitemukan() {
       isi="Data ini mungkin sudah dihapus, atau bukan milik akun Anda."
     >
       <Button asChild className="h-11">
-        <Link href="/dasbor">Ke dasbor</Link>
+        <Link href="/dasbor">Ke dashboard</Link>
       </Button>
     </PesanHalaman>
   );

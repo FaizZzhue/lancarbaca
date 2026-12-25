@@ -55,7 +55,7 @@ export function KontenDasbor({
 
   return (
     <div className="space-y-5">
-      <div role="tablist" aria-label="Bagian dasbor" className="bg-card border-border grid grid-cols-3 gap-1 rounded-2xl border p-1 shadow-xs sm:inline-flex">
+      <div role="tablist" aria-label="Bagian dashboard" className="bg-card border-border grid grid-cols-3 gap-1 rounded-2xl border p-1 shadow-xs sm:inline-flex">
         {([["ringkasan", "Ringkasan", LayoutGrid], ["grafik", "Grafik & Bintang", BarChart3], ["siswa", `Siswa (${jumlahSiswa})`, Users]] as const).map(([id, label, Ikon]) => (
           <button
             key={id}

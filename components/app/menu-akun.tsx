@@ -94,7 +94,7 @@ export function MenuAkun({ nama, sekolah, avatarUrl, lengkap = false }: MenuAkun
           <AlertDialogHeader>
             <AlertDialogTitle>Apakah Anda yakin ingin keluar?</AlertDialogTitle>
             <AlertDialogDescription>
-              Anda perlu masuk kembali menggunakan email dan kata sandi untuk mengakses dasbor guru.
+              Anda perlu masuk kembali menggunakan email dan kata sandi untuk mengakses dashboard guru.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

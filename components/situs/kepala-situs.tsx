@@ -23,7 +23,7 @@ export function KepalaSitus({ masuk, diAtasHero }: KepalaSitusProps) {
           <Button asChild className="bg-warm hover:bg-warm/90 hidden h-10 rounded-full px-5 font-semibold text-white md:inline-flex">
             <Link href={masuk ? "/dasbor" : "/coba"}>
               {masuk ? (
-                <>Buka dasbor <ArrowRight className="size-4" aria-hidden="true" /></>
+                <>Buka dashboard <ArrowRight className="size-4" aria-hidden="true" /></>
               ) : (
                 <><Mic className="size-4" aria-hidden="true" /> Mulai Latihan</>
               )}

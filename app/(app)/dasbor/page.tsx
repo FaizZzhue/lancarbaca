@@ -13,7 +13,7 @@ import { TARGET_ACUAN } from "@/constants/kelas";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Dasbor" };
+export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function DasborPage({ searchParams }: { searchParams: Promise<{ kelas?: string }> }) {
   const { kelas: kelasDipilih } = await searchParams;

@@ -2,7 +2,7 @@ import { BookOpen, Gamepad2, LayoutDashboard, Library, Mic, Users } from "lucide
 import type { ItemNavGuru, ItemNavSitus } from "@/types/navigasi";
 
 export const MENU_SIDEBAR_GURU: readonly ItemNavGuru[] = [
-  { href: "/dasbor", label: "Dasbor", labelSingkat: "Dasbor", ikon: LayoutDashboard },
+  { href: "/dasbor", label: "Dashboard", labelSingkat: "Dashboard", ikon: LayoutDashboard },
   { href: "/asesmen", label: "Game Asesmen", labelSingkat: "Asesmen", ikon: Gamepad2 },
   { href: "/kelas", label: "Kelas & Siswa", labelSingkat: "Kelas", ikon: Users },
   { href: "/teks", label: "Bank Teks", labelSingkat: "Teks", ikon: BookOpen },
@@ -10,7 +10,7 @@ export const MENU_SIDEBAR_GURU: readonly ItemNavGuru[] = [
 ] as const;
 
 export const MENU_BAWAH_GURU: readonly ItemNavGuru[] = [
-  { href: "/dasbor", label: "Dasbor", labelSingkat: "Dasbor", ikon: LayoutDashboard },
+  { href: "/dasbor", label: "Dashboard", labelSingkat: "Dashboard", ikon: LayoutDashboard },
   { href: "/kelas", label: "Kelas", labelSingkat: "Kelas", ikon: Users },
   { href: "/asesmen", label: "Asesmen", labelSingkat: "Asesmen", ikon: Mic, utama: true },
   { href: "/teks", label: "Teks", labelSingkat: "Teks", ikon: BookOpen },

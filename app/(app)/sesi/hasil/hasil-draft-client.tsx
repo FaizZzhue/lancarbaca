@@ -79,7 +79,7 @@ export function HasilDraftClient() {
       if (!res.ok || !data.id) {
         if (res.status === 401) {
           toast.error(data.galat ?? "Sesi masuk berakhir.", {
-            description: "Hasil masih tersimpan di peramban ini. Masuk lagi, lalu simpan.",
+            description: "Hasil masih tersimpan di browser ini. Masuk lagi, lalu simpan.",
           });
           router.push("/masuk?lanjut=/sesi/hasil");
           return;

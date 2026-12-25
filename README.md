@@ -2,7 +2,7 @@
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-Platform web asesmen kelancaran membaca nyaring untuk guru Sekolah Dasar. Siswa membaca teks selama 60 detik langsung di peramban, sistem mengenali suara secara *real-time*, menyorot status tiap kata (**benar**, **salah**, **terlewat**), serta menghitung **KCPM** (kata benar per menit) dan **akurasi**. Guru dapat meninjau, mengoreksi, menyimpan hasil, dan memantau perkembangan kelas secara terstruktur.
+Platform web asesmen kelancaran membaca nyaring untuk guru Sekolah Dasar. Siswa membaca teks selama 60 detik langsung di browser, sistem mengenali suara secara *real-time*, menyorot status tiap kata (**benar**, **salah**, **terlewat**), serta menghitung **KCPM** (kata benar per menit) dan **akurasi**. Guru dapat meninjau, mengoreksi, menyimpan hasil, dan memantau perkembangan kelas secara terstruktur.
 
 > **Tim Dak Lemak Eror** · Universitas Multi Data Palembang (IT Competition 2026, Web Development)
 > Achmad Faiz Yudha Ramadhan · Wasilah Maulia
@@ -18,17 +18,17 @@ Platform web asesmen kelancaran membaca nyaring untuk guru Sekolah Dasar. Siswa 
 | --- | --- | --- |
 | 🎙️ | **Asesmen Membaca 60 Detik** | Sorotan kata *real-time*, pengatur ukuran huruf Lexend, latar cerita lembut, koreksi guru per kata, dan verifikasi skor di server |
 | 🗺️ | **Game Asesmen Peta Level** | Jalur level per siswa bergaya peta hewan mengacu pada tahap resmi **BSKAP Kemendikbudristek No. 030/P/2022** (`B1`–`C`) |
-| 📊 | **Dasbor & Manajemen Kelas** | Navigasi responsif (sidebar desktop + bottom dock mobile), grafik KCPM/akurasi/tren/distribusi, tambah siswa massal, & ekspor CSV |
+| 📊 | **Dashboard & Manajemen Kelas** | Navigasi responsif (sidebar desktop + bottom dock mobile), grafik KCPM/akurasi/tren/distribusi, tambah siswa massal, & ekspor CSV |
 | ⭐ | **Gamifikasi Ramah Anak** | Bintang 1–3, lencana kemajuan pribadi tanpa ranking, layar perayaan petasan, dan Papan Kelas layar penuh untuk proyektor |
 | 👪 | **Laporan Orang Tua** | Tautan rahasia bertoken (hash SHA-256) berlaku 7/30/90 hari dan dapat dicabut kapan saja, tanpa akun orang tua |
 | 📖 | **Bank Teks & Pojok Baca** | 8 teks asli kelas 1–6, teks buatan guru, serta katalog buku cerita gratis dari Let's Read dan Open Library |
 | 🧪 | **Mode Coba & Profil Guru** | Latihan bebas tanpa akun di `/coba` (8 cerita + Susun Kata + petasan) serta edit profil dan ganti kata sandi di `/profil` |
 
-## Penilaian, Privasi & Peramban
+## Penilaian, Privasi & Browser
 
 - **Penilaian:** Teks dinormalisasi lalu disejajarkan dengan transkrip suara memakai *Levenshtein edit distance* tingkat kata ([`lib/scoring.ts`](lib/scoring.ts)). Acuan awal KCPM kelas 2–4 (66 / 81 / 122) merujuk pada Kusumaningtyas dkk. (2025) dan dapat disesuaikan guru.
 - **Privasi:** Tidak menyimpan rekaman audio (hanya teks transkrip & penilaian kata), tanpa akun siswa, dan seluruh tabel dilindungi **Row Level Security (RLS)** Supabase.
-- **Dukungan Peramban:** Google Chrome (desktop/Android), Microsoft Edge (desktop), dan Safari (iPhone) melalui HTTPS/`localhost`. Firefox belum mendukung Web Speech API.
+- **Dukungan Browser:** Google Chrome (desktop/Android), Microsoft Edge (desktop), dan Safari (iPhone) melalui HTTPS/`localhost`. Firefox belum mendukung Web Speech API.
 
 ## Teknologi
 

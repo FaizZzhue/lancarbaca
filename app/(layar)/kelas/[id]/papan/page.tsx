@@ -80,7 +80,7 @@ export default async function PapanKelasPage({ params }: { params: Promise<{ id:
             </div>
             <Button asChild variant="outline" className="bg-card/90 h-11 rounded-full px-4 font-semibold">
               <Link href={`/dasbor?kelas=${kelas.id}`}>
-                <ArrowLeft className="size-4" aria-hidden="true" /> Dasbor
+                <ArrowLeft className="size-4" aria-hidden="true" /> Dashboard
               </Link>
             </Button>
           </header>

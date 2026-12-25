@@ -7,7 +7,7 @@ export const TRANSKRIP_MAKS = 20_000;
 
 export const PESAN_GALAT: Record<JenisGalatSuara, { judul: string; isi: string }> = {
   "tidak-didukung": {
-    judul: "Peramban belum didukung",
+    judul: "Browser belum didukung",
     isi: "Gunakan Chrome atau Edge di laptop, Chrome di Android, atau Safari di iPhone untuk menjalankan sesi membaca.",
   },
   "izin-ditolak": {

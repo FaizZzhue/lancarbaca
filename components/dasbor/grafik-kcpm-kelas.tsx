@@ -36,7 +36,7 @@ export function GrafikKcpmKelas({ siswa, sesi = [], target }: GrafikKcpmKelasPro
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div role="tablist" aria-label="Jenis grafik dasbor" className="bg-secondary inline-flex rounded-full p-1">
+        <div role="tablist" aria-label="Jenis grafik dashboard" className="bg-secondary inline-flex rounded-full p-1">
           {([["perbandingan", "KCPM & Akurasi", BarChart3], ["tren", "Tren Kelas", TrendingUp], ["distribusi", "Distribusi", PieIcon]] as const).map(([id, label, Ikon]) => (
             <button
               key={id}

@@ -249,7 +249,7 @@ export const DAFTAR_PERAN: readonly DetailPeran[] = [
     ringkas: "Orang tua tidak perlu membuat akun atau repot mengatur aplikasi. Cukup ajak anak memilih cerita di Pojok Baca atau berlatih suara bersama.",
     poin: [
       "Koleksi buku cerita gratis di Pojok Baca untuk dibaca bersama di rumah.",
-      "Mode latihan suara gratis langsung dari peramban tanpa menyimpan rekaman audio.",
+      "Mode latihan suara gratis langsung dari browser tanpa menyimpan rekaman audio.",
       "Bila sekolah memakai LancarBaca, orang tua menerima tautan laporan ringkas khusus anaknya.",
     ],
     badge: "Tanpa akun · Aman untuk anak",
@@ -276,7 +276,7 @@ export const DAFTAR_PERAN: readonly DetailPeran[] = [
       "Tanpa rekaman audio tersimpan dan tanpa akun siswa, jadi privasi anak selalu terjaga.",
       "Cocok untuk pemanasan membaca 1 menit sebelum belajar atau bersantai di rumah.",
     ],
-    badge: "Gratis · Langsung di peramban",
+    badge: "Gratis · Langsung di browser",
     latar: "bg-brand-soft/80",
     teks: "text-brand-ink",
     sorotan: [
