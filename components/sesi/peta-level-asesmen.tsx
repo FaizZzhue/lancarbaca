@@ -1,19 +1,19 @@
 "use client";
 
 import { motion, MotionConfig } from "framer-motion";
-import { BookOpen, Check, Cloud, Flag, Mic, Sparkles, Star, Trophy } from "lucide-react";
+import { Check, Cloud, Flag, Star, Trophy } from "lucide-react";
 import Image from "next/image";
+import { useState } from "react";
 import { MaskotKelinci } from "@/components/landing/maskot-kancil";
-import { Magnet } from "@/components/reactbits/magnet";
 import { RollingCounter } from "@/components/reactbits/rolling-counter";
-import { ShinyText } from "@/components/reactbits/shiny-text";
 import { SpotlightCard } from "@/components/reactbits/spotlight-card";
+import { DialogLevelAsesmen } from "@/components/sesi/dialog-level-asesmen";
+import { IkonHewanLevel } from "@/components/sesi/ikon-hewan-level";
 import { PemilihSiswaLevel } from "@/components/sesi/pemilih-siswa-level";
-import { SampulCerita } from "@/components/teks/sampul-cerita";
-import { Button } from "@/components/ui/button";
+import { HEWAN_LEVEL, KOORDINAT_JALUR_X, POSISI_JALUR_KELAS, TAHAP_BACA_BSKAP } from "@/constants/asesmen";
+import { cn } from "@/lib/utils";
 import type { LevelBacaan, RingkasanPetaSiswa } from "@/types/asesmen";
 import type { SiswaRingkas } from "@/types/domain";
-import { cn } from "@/lib/utils";
 
 interface PetaLevelAsesmenProps {
   namaKelas: string;
@@ -27,13 +27,6 @@ interface PetaLevelAsesmenProps {
   onMulai: () => void;
 }
 
-const POSISI_JALUR = [
-  "justify-center",
-  "justify-start pl-2 sm:pl-16",
-  "justify-center",
-  "justify-end pr-2 sm:pr-16",
-] as const;
-
 export function PetaLevelAsesmen({
   namaKelas,
   jenjang,
@@ -45,7 +38,13 @@ export function PetaLevelAsesmen({
   onPilihLevel,
   onMulai,
 }: PetaLevelAsesmenProps) {
+  const [dialogTerbuka, setDialogTerbuka] = useState(false);
   const persen = peta.levels.length > 0 ? Math.round((peta.jumlahSelesai / peta.levels.length) * 100) : 0;
+
+  const bukaLevel = (item: LevelBacaan) => {
+    onPilihLevel(item);
+    setDialogTerbuka(true);
+  };
 
   return (
     <MotionConfig reducedMotion="user">
@@ -96,49 +95,9 @@ export function PetaLevelAsesmen({
                 siswaAktif={siswaAktif}
                 onPilihSiswa={onPilihSiswa}
               />
-              <span className="text-brand-ink text-xs font-semibold tabular-nums">{persen}% selesai</span>
-            </div>
-
-            <div className="bg-secondary/60 border-border/80 flex flex-col items-stretch justify-between gap-4 rounded-2xl border p-3.5 sm:flex-row sm:items-center">
-              <div className="flex min-w-0 items-center gap-3.5">
-                <SampulCerita
-                  id={levelAktif.teks.id}
-                  judul={levelAktif.teks.judul}
-                  jenjang={levelAktif.teks.jenjang}
-                  ukuran="kecil"
-                  className="hidden w-28 shrink-0 sm:block"
-                />
-                <div className="min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                    <span className="bg-warm text-white rounded-full px-2.5 py-0.5">
-                      <ShinyText text={`Level ${levelAktif.level}`} />
-                    </span>
-                    <span className="text-muted-foreground font-medium">
-                      {levelAktif.teks.jumlah_kata} kata · Kelas {levelAktif.teks.jenjang}
-                    </span>
-                  </div>
-                  <p className="font-heading text-ink truncate text-base font-bold sm:text-lg">
-                    {levelAktif.teks.judul}
-                  </p>
-                  <p className="text-muted-foreground flex items-center gap-1 text-xs">
-                    <BookOpen className="size-3.5 shrink-0" aria-hidden="true" />
-                    {levelAktif.selesai
-                      ? `Pernah selesai · ${levelAktif.kcpmTerbaik} KCPM · +${levelAktif.poin} poin`
-                      : "Siap dibaca untuk meraih hingga 3 bintang!"}
-                  </p>
-                </div>
-              </div>
-
-              <Magnet strength={0.16} className="shrink-0">
-                <Button
-                  size="lg"
-                  onClick={onMulai}
-                  className="bg-warm hover:bg-warm/90 h-12 w-full rounded-full px-6 text-sm font-bold text-white shadow-sm sm:w-auto sm:text-base"
-                >
-                  <Mic className="size-4" aria-hidden="true" />
-                  {levelAktif.selesai ? `Ulangi Level ${levelAktif.level}` : `Mulai Level ${levelAktif.level}`}
-                </Button>
-              </Magnet>
+              <span className="text-brand-ink text-xs font-semibold tabular-nums">
+                {persen}% selesai · Ketuk hewan untuk mulai
+              </span>
             </div>
           </div>
         </SpotlightCard>
@@ -173,106 +132,130 @@ export function PetaLevelAsesmen({
           </div>
 
           <div className="relative px-4 py-10 sm:px-8 sm:py-12">
-            <div
-              aria-hidden="true"
-              className="border-brand/35 pointer-events-none absolute inset-y-12 left-1/2 -translate-x-1/2 border-l-[10px] border-dashed"
-            />
-
-            <ol className="relative mx-auto max-w-xl space-y-6">
+            <ol className="relative mx-auto max-w-lg">
               {peta.levels.map((item, idx) => {
                 const aktif = item.level === levelAktif.level;
-                const posisi = POSISI_JALUR[idx % POSISI_JALUR.length];
+                const posisi = POSISI_JALUR_KELAS[idx % POSISI_JALUR_KELAS.length];
+                const hewan = HEWAN_LEVEL[idx % HEWAN_LEVEL.length];
+                const tahap = TAHAP_BACA_BSKAP[item.teks.jenjang] ?? TAHAP_BACA_BSKAP[1];
+                const adaBerikutnya = idx < peta.levels.length - 1;
+                const x1 = KOORDINAT_JALUR_X[idx % KOORDINAT_JALUR_X.length];
+                const x2 = KOORDINAT_JALUR_X[(idx + 1) % KOORDINAT_JALUR_X.length];
+
                 return (
-                  <li key={item.teks.id} className={cn("flex items-center", posisi)}>
-                    <div className="relative flex items-center gap-3">
-                      {aktif && (
-                        <motion.div
-                          layoutId="maskot-level-siswa"
-                          transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                          className="pointer-events-none hidden sm:block"
-                        >
-                          <MaskotKelinci className="w-16 drop-shadow-sm" />
-                        </motion.div>
-                      )}
-
-                      <motion.button
-                        type="button"
-                        whileHover={{ scale: 1.03, y: -2 }}
-                        whileTap={{ scale: 0.97 }}
-                        onClick={() => onPilihLevel(item)}
-                        aria-pressed={aktif}
-                        className={cn(
-                          "focus-visible:ring-ring flex max-w-[19rem] cursor-pointer items-center gap-3.5 rounded-3xl border-2 px-4 py-3 text-left shadow-sm backdrop-blur-xs transition-colors outline-none focus-visible:ring-2 sm:max-w-xs",
-                          aktif
-                            ? "border-warm bg-card ring-warm/25 shadow-md ring-4"
-                            : item.selesai
-                              ? "border-brand/55 bg-card/95 hover:border-brand"
-                              : "border-white/90 bg-card/85 hover:border-brand/50",
+                  <li key={item.teks.id} className="flex flex-col">
+                    <div className={cn("relative z-10 flex items-center", posisi)}>
+                      <div className="relative flex items-center gap-3">
+                        {aktif && (
+                          <motion.div
+                            layoutId="maskot-level-siswa"
+                            transition={{ type: "spring", stiffness: 260, damping: 22 }}
+                            className="pointer-events-none hidden sm:block"
+                          >
+                            <MaskotKelinci className="w-15 drop-shadow-sm" />
+                          </motion.div>
                         )}
-                      >
-                        <span
-                          className={cn(
-                            "font-heading flex size-12 shrink-0 items-center justify-center rounded-full text-base font-extrabold shadow-xs",
-                            item.selesai
-                              ? "bg-brand text-white"
-                              : aktif
-                                ? "bg-warm text-white"
-                                : "bg-brand-soft text-brand-ink",
-                          )}
-                        >
-                          {item.selesai ? (
-                            <Check className="size-6 stroke-[2.5]" aria-hidden="true" />
-                          ) : aktif ? (
-                            <Flag className="size-5" aria-hidden="true" />
-                          ) : (
-                            item.level
-                          )}
-                        </span>
 
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-2">
-                            <span className="text-muted-foreground text-[11px] font-bold uppercase tracking-wider">
-                              Level {item.level}
-                            </span>
-                            {item.selesai ? (
-                              <span className="inline-flex items-center gap-0.5" aria-label={`${item.bintang} bintang`}>
-                                {[1, 2, 3].map((n) => (
-                                  <Star
-                                    key={n}
-                                    aria-hidden="true"
-                                    className={cn(
-                                      "size-3.5",
-                                      n <= item.bintang
-                                        ? "fill-bintang text-bintang-tepi"
-                                        : "text-muted-foreground/35 fill-none",
-                                    )}
-                                  />
-                                ))}
-                              </span>
-                            ) : aktif ? (
-                              <span className="bg-warm-soft text-warm-ink inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-bold">
-                                <Sparkles className="size-2.5" aria-hidden="true" /> Aktif
-                              </span>
-                            ) : null}
+                        <motion.button
+                          type="button"
+                          whileHover={{ scale: 1.07, y: -3 }}
+                          whileTap={{ scale: 0.94 }}
+                          onClick={() => bukaLevel(item)}
+                          aria-label={`Level ${item.level} ${hewan.nama}: ${item.teks.judul} (${item.bintang} bintang)`}
+                          className="focus-visible:ring-ring group flex cursor-pointer flex-col items-center gap-1.5 rounded-3xl p-1 outline-none focus-visible:ring-2"
+                        >
+                          <div className="flex items-center gap-0.5" aria-hidden="true">
+                            {[1, 2, 3].map((n) => (
+                              <Star
+                                key={n}
+                                className={cn(
+                                  n === 2 ? "size-5 -translate-y-0.5" : "size-4",
+                                  n <= item.bintang
+                                    ? "fill-bintang text-bintang-tepi drop-shadow-xs"
+                                    : "fill-white/75 text-muted-foreground/35",
+                                )}
+                              />
+                            ))}
                           </div>
 
-                          <p className="font-heading text-ink truncate text-sm font-bold sm:text-base">
-                            {item.teks.judul}
-                          </p>
-                          <p className="text-muted-foreground truncate text-xs">
-                            {item.selesai
-                              ? `${item.kcpmTerbaik} KCPM · +${item.poin} poin`
-                              : `${item.teks.jumlah_kata} kata · Siap dibaca`}
-                          </p>
-                        </div>
-                      </motion.button>
+                          <div
+                            className={cn(
+                              "relative flex size-22 items-center justify-center rounded-full border-4 shadow-md transition-shadow sm:size-24",
+                              hewan.latar,
+                              aktif
+                                ? "border-warm ring-warm/30 ring-4"
+                                : item.selesai
+                                  ? "border-brand"
+                                  : "border-white group-hover:border-brand/60",
+                            )}
+                          >
+                            <IkonHewanLevel jenis={hewan.jenis} className="size-15 sm:size-16" />
+
+                            <span
+                              className={cn(
+                                "font-heading absolute -right-1 -bottom-1 flex size-7 items-center justify-center rounded-full border-2 border-white text-xs font-extrabold shadow-xs",
+                                item.selesai
+                                  ? "bg-brand text-white"
+                                  : aktif
+                                    ? "bg-warm text-white"
+                                    : "bg-ink text-white",
+                              )}
+                            >
+                              {item.selesai ? (
+                                <Check className="size-4 stroke-[2.5]" aria-hidden="true" />
+                              ) : (
+                                item.level
+                              )}
+                            </span>
+                          </div>
+
+                          <span className="bg-card/90 border-border/80 text-ink rounded-full border px-3 py-0.5 text-[11px] font-bold shadow-xs">
+                            Lv. {item.level} · {tahap.kode}
+                          </span>
+                        </motion.button>
+                      </div>
                     </div>
+
+                    {adaBerikutnya && (
+                      <svg
+                        viewBox="0 0 400 56"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                        className="pointer-events-none -my-2 h-14 w-full overflow-visible"
+                      >
+                        <path
+                          d={`M ${x1} 0 C ${x1} 32, ${x2} 24, ${x2} 56`}
+                          fill="none"
+                          stroke="var(--brand)"
+                          strokeOpacity={item.selesai ? 0.25 : 0.14}
+                          strokeWidth="18"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          d={`M ${x1} 0 C ${x1} 32, ${x2} 24, ${x2} 56`}
+                          fill="none"
+                          stroke="var(--brand)"
+                          strokeOpacity={item.selesai ? 0.85 : 0.45}
+                          strokeWidth="6"
+                          strokeDasharray="10 10"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    )}
                   </li>
                 );
               })}
             </ol>
           </div>
         </section>
+
+        <DialogLevelAsesmen
+          open={dialogTerbuka}
+          onOpenChange={setDialogTerbuka}
+          namaSiswa={siswaAktif.nama_panggilan}
+          level={levelAktif}
+          onMulai={onMulai}
+        />
       </div>
     </MotionConfig>
   );

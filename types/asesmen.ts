@@ -1,6 +1,27 @@
 import type { KodeLencana, SesiSkor } from "@/types/gamifikasi";
 import type { TeksRingkas } from "@/types/domain";
 
+export type JenisHewanLevel =
+  | "kelinci"
+  | "kucing"
+  | "panda"
+  | "beruang"
+  | "rubah"
+  | "burung-hantu"
+  | "penyu"
+  | "singa";
+
+export interface DataHewanLevel {
+  jenis: JenisHewanLevel;
+  nama: string;
+  latar: string;
+}
+
+export interface TahapBacaResmi {
+  kode: "B1" | "B2" | "B3" | "C";
+  nama: string;
+}
+
 export interface AksenJenjang {
   lencana: string;
   strip: string;
