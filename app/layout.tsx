@@ -29,8 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${figtree.variable} ${lexend.variable}`}>
-      <body className="antialiased">
+    <html lang="id" suppressHydrationWarning className={`${figtree.variable} ${lexend.variable}`}>
+      <body suppressHydrationWarning className="antialiased">
         {children}
         <Toaster theme="light" richColors position="top-center" />
       </body>
