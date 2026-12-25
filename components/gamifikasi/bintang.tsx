@@ -1,9 +1,13 @@
 import { Star } from "lucide-react";
-import type { JumlahBintang } from "@/lib/gamifikasi";
 import { cn } from "@/lib/utils";
 
+interface IkonBintangProps {
+  isi?: boolean;
+  className?: string;
+}
+
 /** Satu ikon bintang; bintang yang belum diperoleh hanya berupa garis tepi. */
-export function IkonBintang({ isi = true, className }: { isi?: boolean; className?: string }) {
+export function IkonBintang({ isi = true, className }: IkonBintangProps) {
   return (
     <Star
       aria-hidden="true"
@@ -13,28 +17,5 @@ export function IkonBintang({ isi = true, className }: { isi?: boolean; classNam
         className,
       )}
     />
-  );
-}
-
-/** Bintang satu sesi (1–3) dengan keterangan untuk pembaca layar. */
-export function BarisBintang({
-  jumlah,
-  className,
-  ukuran,
-}: {
-  jumlah: JumlahBintang;
-  className?: string;
-  ukuran?: string;
-}) {
-  return (
-    <span
-      role="img"
-      aria-label={`${jumlah} dari 3 bintang`}
-      className={cn("inline-flex items-center gap-0.5", className)}
-    >
-      {[1, 2, 3].map((n) => (
-        <IkonBintang key={n} isi={n <= jumlah} className={ukuran} />
-      ))}
-    </span>
   );
 }

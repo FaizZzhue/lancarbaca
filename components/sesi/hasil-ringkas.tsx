@@ -1,9 +1,10 @@
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import type { Alignment, LabelKoreksi, Skor } from "@/lib/scoring";
+import type { Alignment, LabelKoreksi, Skor } from "@/types/scoring";
 import { cn } from "@/lib/utils";
-import { KeteranganLabel, ReadingText } from "./reading-text";
+import { KeteranganLabel } from "./keterangan-label";
+import { ReadingText } from "./reading-text";
 
 interface HasilRingkasProps {
   alignment: Alignment;

@@ -1,4 +1,5 @@
-import { BagianAjakan, KakiBeranda } from "@/components/landing/bagian-beranda";
+import { BagianAjakan } from "@/components/landing/bagian-ajakan";
+import { KakiBeranda } from "@/components/landing/kaki-beranda";
 import { FaktaSeruMembaca } from "@/components/landing/fakta-seru-membaca";
 import { HeroInteraktif } from "@/components/landing/hero-interaktif";
 import { PeranInteraktif } from "@/components/landing/peran-interaktif";

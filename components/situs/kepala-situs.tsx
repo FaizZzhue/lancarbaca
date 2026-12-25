@@ -1,7 +1,8 @@
 import { ArrowRight, Mic } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { NavSitus, NavSitusPonsel } from "@/components/situs/nav-situs";
+import { NavSitus } from "@/components/situs/nav-situs";
+import { NavSitusPonsel } from "@/components/situs/nav-situs-ponsel";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 

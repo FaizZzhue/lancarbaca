@@ -3,8 +3,9 @@
 import { Check } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { LABEL_KOREKSI, type Label, type LabelKoreksi, type RefToken } from "@/lib/scoring";
-import { GAYA_LABEL, NAMA_LABEL } from "@/lib/gaya-kata";
+import { LABEL_KOREKSI } from "@/constants/scoring";
+import type { Label, LabelKoreksi, RefToken } from "@/types/scoring";
+import { GAYA_LABEL, NAMA_LABEL } from "@/constants/gaya-kata";
 import { cn } from "@/lib/utils";
 
 export interface KataTampil extends RefToken {
@@ -23,13 +24,7 @@ interface ReadingTextProps {
   className?: string;
 }
 
-export function ReadingText({
-  words,
-  posisiAktif,
-  ukuran = "besar",
-  onLabelChange,
-  className,
-}: ReadingTextProps) {
+export function ReadingText({ words, posisiAktif, ukuran = "besar", onLabelChange, className }: ReadingTextProps) {
   const refs = useRef(new Map<number, HTMLElement>());
   const [terbuka, setTerbuka] = useState<number | null>(null);
 
@@ -138,24 +133,5 @@ export function ReadingText({
         </p>
       ))}
     </div>
-  );
-}
-
-/** Keterangan arti warna/penanda. */
-export function KeteranganLabel({ className }: { className?: string }) {
-  const item: [Label, string][] = [
-    ["benar", "Benar"],
-    ["salah", "Salah"],
-    ["terlewat", "Terlewat"],
-  ];
-  return (
-    <ul className={cn("text-muted-foreground flex flex-wrap gap-x-5 gap-y-1 text-sm", className)}>
-      {item.map(([label, nama]) => (
-        <li key={label} className="flex items-center gap-1.5">
-          <span className={cn("font-reading text-base font-medium", GAYA_LABEL[label])}>kata</span>
-          <span>{nama}</span>
-        </li>
-      ))}
-    </ul>
   );
 }

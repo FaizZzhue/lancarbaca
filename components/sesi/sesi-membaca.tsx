@@ -11,10 +11,14 @@ import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useSpeechRecognition } from "@/hooks/useSpeechRecognition";
 import { useWakeLock } from "@/hooks/useWakeLock";
 import { align, tokenizeReference } from "@/lib/scoring";
-import { klasifikasiGalatMikrofon, PESAN_GALAT, type JenisGalatSuara } from "@/lib/speech";
+import { klasifikasiGalatMikrofon } from "@/lib/speech";
+import { PESAN_GALAT } from "@/constants/scoring";
+import type { JenisGalatSuara } from "@/types/scoring";
 import { cn } from "@/lib/utils";
-import { PrivasiDialog, privasiSudahDisetujui } from "./privasi-dialog";
-import { KeteranganLabel, ReadingText } from "./reading-text";
+import { privasiSudahDisetujui } from "@/lib/privasi-suara";
+import { KeteranganLabel } from "./keterangan-label";
+import { PrivasiDialog } from "./privasi-dialog";
+import { ReadingText } from "./reading-text";
 
 export interface HasilMembaca {
   transkrip: string;
