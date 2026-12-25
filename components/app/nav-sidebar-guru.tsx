@@ -65,14 +65,8 @@ export function NavSidebarGuru({ profil }: NavSidebarGuruProps) {
       </nav>
 
       {profil && (
-        <div className="border-sidebar-border flex items-center gap-3 border-t px-4 py-3.5">
-          <MenuAkun {...profil} />
-          <div className="min-w-0 flex-1">
-            <p className="text-ink truncate text-sm font-semibold">{profil.nama}</p>
-            {profil.sekolah && (
-              <p className="text-muted-foreground truncate text-xs">{profil.sekolah}</p>
-            )}
-          </div>
+        <div className="border-sidebar-border border-t p-3">
+          <MenuAkun {...profil} lengkap />
         </div>
       )}
     </aside>

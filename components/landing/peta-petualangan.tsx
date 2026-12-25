@@ -44,16 +44,6 @@ export function PetaPetualangan() {
               <Star className="fill-bintang text-bintang-tepi size-4" aria-hidden="true" />
               <span className="tabular-nums">{bintangTerkumpul} / 4 pos dijelajahi</span>
             </span>
-            <Magnet strength={0.2}>
-              <button
-                type="button"
-                onClick={() => pilihPos((aktifIdx + 1) % POS_PETUALANGAN.length)}
-                className="bg-warm hover:bg-warm/90 focus-visible:ring-ring inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-4 text-xs font-bold text-white shadow-xs transition-colors outline-none focus-visible:ring-2"
-              >
-                Lompat ke Pos {((aktifIdx + 1) % 4) + 1}
-                <ArrowRight className="size-3.5" aria-hidden="true" />
-              </button>
-            </Magnet>
           </div>
 
           <div className="relative mb-2 hidden h-18 lg:block" aria-hidden="true">
