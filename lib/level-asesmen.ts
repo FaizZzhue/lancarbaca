@@ -23,12 +23,11 @@ export function susunLevelBacaanSiswa(
   targetKcpm: number | null,
   riwayatSesi: readonly SesiRingkasLevel[],
 ): RingkasanPetaSiswa {
-  const teksSesuai = teks.filter((t) => t.jenjang === jenjangKelas);
-  const teksDekat = teks.filter((t) => t.jenjang !== jenjangKelas && Math.abs(t.jenjang - jenjangKelas) === 1);
-
-  const urutRingan = (a: TeksRingkas, b: TeksRingkas) => a.jumlah_kata - b.jumlah_kata || a.judul.localeCompare(b.judul, "id");
-  const kolam = [...teksSesuai.sort(urutRingan), ...teksDekat.sort(urutRingan)];
-  const daftarLevelTeks = (kolam.length > 0 ? kolam : [...teks].sort(urutRingan)).slice(0, 6);
+  const urutTerdekat = (a: TeksRingkas, b: TeksRingkas) =>
+    Math.abs(a.jenjang - jenjangKelas) - Math.abs(b.jenjang - jenjangKelas) ||
+    a.jumlah_kata - b.jumlah_kata ||
+    a.judul.localeCompare(b.judul, "id");
+  const daftarLevelTeks = [...teks].sort(urutTerdekat).slice(0, 6);
 
   const sesiSiswa = riwayatSesi.filter((s) => s.siswa_id === siswaId);
   const terbaikPerTeks = new Map<string, { kcpm: number; akurasi: number }>();
