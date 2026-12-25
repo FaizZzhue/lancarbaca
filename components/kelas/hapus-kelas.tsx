@@ -36,7 +36,7 @@ export function HapusKelas({
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button variant="outline" className="h-10" disabled={menunggu}>
+        <Button variant="outline" className="h-10 rounded-full px-4 font-semibold" disabled={menunggu}>
           {menunggu ? <Loader2 className="animate-spin" /> : <Trash2 />} Hapus
         </Button>
       </AlertDialogTrigger>
