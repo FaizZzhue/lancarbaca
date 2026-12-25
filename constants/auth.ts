@@ -9,6 +9,7 @@ export const RUTE_TERLINDUNGI = [
   "/teks",
   "/pojok-baca/kelola",
   "/sesi",
+  "/profil",
 ] as const;
 
 /** Rute yang tidak perlu dibuka lagi bila sudah masuk. */

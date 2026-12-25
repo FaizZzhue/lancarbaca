@@ -1,6 +1,7 @@
 "use client";
 
-import { ChevronsUpDown, LogOut } from "lucide-react";
+import { ChevronsUpDown, LogOut, UserRound } from "lucide-react";
+import Link from "next/link";
 import { keluar } from "@/app/(auth)/actions";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
@@ -59,6 +60,11 @@ export function MenuAkun({ nama, sekolah, lengkap = false }: MenuAkunProps) {
           <p className="text-muted-foreground truncate text-xs">{sekolah ?? "Akun Guru"}</p>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        <DropdownMenuItem asChild className="cursor-pointer rounded-xl px-2.5 py-2 font-medium">
+          <Link href="/profil">
+            <UserRound className="size-4" aria-hidden="true" /> Profil &amp; Pengaturan
+          </Link>
+        </DropdownMenuItem>
         <form action={keluar}>
           <DropdownMenuItem asChild className="text-destructive focus:text-destructive cursor-pointer rounded-xl px-2.5 py-2 font-medium">
             <button type="submit" className="w-full">
