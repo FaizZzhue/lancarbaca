@@ -97,7 +97,9 @@ export function DialogLevelAsesmen({ open, onOpenChange, namaSiswa, level, onMul
               </div>
               <p className="text-muted-foreground flex items-center gap-1 text-xs leading-relaxed">
                 <BookOpen className="size-3.5 shrink-0" aria-hidden="true" />
-                Baca nyaring selama 60 detik untuk mengumpulkan bintang dan poin!
+                {level.selesai && !level.lulus
+                  ? "Raih minimal 2 bintang di level ini untuk membuka level berikutnya!"
+                  : "Baca nyaring selama 60 detik dan raih minimal 2 bintang untuk lanjut!"}
               </p>
             </div>
           </div>

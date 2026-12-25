@@ -45,6 +45,8 @@ export interface LevelBacaan {
   level: number;
   teks: TeksRingkas;
   selesai: boolean;
+  lulus: boolean;
+  terkunci: boolean;
   bintang: 0 | 1 | 2 | 3;
   poin: number;
   kcpmTerbaik: number | null;

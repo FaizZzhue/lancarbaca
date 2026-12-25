@@ -1,9 +1,10 @@
 "use client";
 
 import { motion, MotionConfig } from "framer-motion";
-import { Check, Cloud, Flag, Star, Trophy } from "lucide-react";
+import { Check, Cloud, Flag, Lock, Star, Trophy } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+import { toast } from "sonner";
 import { MaskotKelinci } from "@/components/landing/maskot-kancil";
 import { RollingCounter } from "@/components/reactbits/rolling-counter";
 import { SpotlightCard } from "@/components/reactbits/spotlight-card";
@@ -42,6 +43,10 @@ export function PetaLevelAsesmen({
   const persen = peta.levels.length > 0 ? Math.round((peta.jumlahSelesai / peta.levels.length) * 100) : 0;
 
   const bukaLevel = (item: LevelBacaan) => {
+    if (item.terkunci) {
+      toast.info(`Raih minimal 2 bintang di Level ${item.level - 1} untuk membuka Level ${item.level}!`);
+      return;
+    }
     onPilihLevel(item);
     setDialogTerbuka(true);
   };
@@ -158,11 +163,19 @@ export function PetaLevelAsesmen({
 
                         <motion.button
                           type="button"
-                          whileHover={{ scale: 1.07, y: -3 }}
-                          whileTap={{ scale: 0.94 }}
+                          whileHover={item.terkunci ? undefined : { scale: 1.07, y: -3 }}
+                          whileTap={item.terkunci ? { x: [0, -4, 4, 0] } : { scale: 0.94 }}
                           onClick={() => bukaLevel(item)}
-                          aria-label={`Level ${item.level} ${hewan.nama}: ${item.teks.judul} (${item.bintang} bintang)`}
-                          className="focus-visible:ring-ring group flex cursor-pointer flex-col items-center gap-1.5 rounded-3xl p-1 outline-none focus-visible:ring-2"
+                          aria-disabled={item.terkunci}
+                          aria-label={
+                            item.terkunci
+                              ? `Level ${item.level} terkunci. Raih minimal 2 bintang di Level ${item.level - 1} untuk membukanya.`
+                              : `Level ${item.level} ${hewan.nama}: ${item.teks.judul} (${item.bintang} bintang)`
+                          }
+                          className={cn(
+                            "focus-visible:ring-ring group flex flex-col items-center gap-1.5 rounded-3xl p-1 outline-none focus-visible:ring-2",
+                            item.terkunci ? "cursor-not-allowed opacity-65" : "cursor-pointer",
+                          )}
                         >
                           <div className="flex items-center gap-0.5" aria-hidden="true">
                             {[1, 2, 3].map((n) => (
@@ -181,12 +194,13 @@ export function PetaLevelAsesmen({
                           <div
                             className={cn(
                               "relative flex size-22 items-center justify-center rounded-full border-4 shadow-md transition-shadow sm:size-24",
-                              hewan.latar,
-                              aktif
-                                ? "border-warm ring-warm/30 ring-4"
-                                : item.selesai
-                                  ? "border-brand"
-                                  : "border-white group-hover:border-brand/60",
+                              item.terkunci ? "bg-secondary/90 border-border grayscale" : hewan.latar,
+                              !item.terkunci &&
+                                (aktif
+                                  ? "border-warm ring-warm/30 ring-4"
+                                  : item.lulus
+                                    ? "border-brand"
+                                    : "border-white group-hover:border-brand/60"),
                             )}
                           >
                             <IkonHewanLevel jenis={hewan.jenis} className="size-15 sm:size-16" />
@@ -194,14 +208,18 @@ export function PetaLevelAsesmen({
                             <span
                               className={cn(
                                 "font-heading absolute -right-1 -bottom-1 flex size-7 items-center justify-center rounded-full border-2 border-white text-xs font-extrabold shadow-xs",
-                                item.selesai
-                                  ? "bg-brand text-white"
-                                  : aktif
-                                    ? "bg-warm text-white"
-                                    : "bg-ink text-white",
+                                item.terkunci
+                                  ? "bg-muted-foreground text-white"
+                                  : item.lulus
+                                    ? "bg-brand text-white"
+                                    : aktif
+                                      ? "bg-warm text-white"
+                                      : "bg-ink text-white",
                               )}
                             >
-                              {item.selesai ? (
+                              {item.terkunci ? (
+                                <Lock className="size-3.5" aria-hidden="true" />
+                              ) : item.lulus ? (
                                 <Check className="size-4 stroke-[2.5]" aria-hidden="true" />
                               ) : (
                                 item.level
@@ -227,7 +245,7 @@ export function PetaLevelAsesmen({
                           d={`M ${x1} 0 C ${x1} 32, ${x2} 24, ${x2} 56`}
                           fill="none"
                           stroke="var(--brand)"
-                          strokeOpacity={item.selesai ? 0.25 : 0.14}
+                          strokeOpacity={item.lulus ? 0.25 : 0.12}
                           strokeWidth="18"
                           strokeLinecap="round"
                         />
@@ -235,7 +253,7 @@ export function PetaLevelAsesmen({
                           d={`M ${x1} 0 C ${x1} 32, ${x2} 24, ${x2} 56`}
                           fill="none"
                           stroke="var(--brand)"
-                          strokeOpacity={item.selesai ? 0.85 : 0.45}
+                          strokeOpacity={item.lulus ? 0.85 : 0.35}
                           strokeWidth="6"
                           strokeDasharray="10 10"
                           strokeLinecap="round"

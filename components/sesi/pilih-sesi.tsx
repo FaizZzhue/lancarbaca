@@ -51,7 +51,7 @@ export function PilihSesi({ kelas, teks, riwayatSesi = [], awal }: PilihSesiProp
   const levelAktif = useMemo<LevelBacaan | null>(() => {
     if (!peta || peta.levels.length === 0) return null;
     if (teksDipilihId) {
-      const cocok = peta.levels.find((l) => l.teks.id === teksDipilihId);
+      const cocok = peta.levels.find((l) => l.teks.id === teksDipilihId && !l.terkunci);
       if (cocok) return cocok;
     }
     return peta.levelBerikutnya ?? peta.levels[0];
