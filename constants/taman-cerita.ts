@@ -124,7 +124,43 @@ export const KARTU_TAMAN_CERITA: readonly KartuTamanCerita[] = [
     hurufAcak: ["Y", "S", "R", "U", "A", "P"],
     nada: "lavender",
   },
+  {
+    id: "bank-sampah",
+    judul: "Bank Sampah Sekolah Kami",
+    jenjang: "Kelas 5",
+    cuplikan: "Sampah organik seperti daun kering diolah menjadi kompos untuk menyuburkan kebun.",
+    src: "/ilustrasi/cerita-pagi-taman.jpg",
+    alt: "Ilustrasi kebun hijau sekolah yang bersih dan terawat",
+    kataKunci: "KOMPOS",
+    petunjuk: "Pupuk alami dari daun kering yang menyuburkan kebun:",
+    hurufAcak: ["P", "K", "S", "O", "M", "O", "A"],
+    nada: "brand",
+  },
+  {
+    id: "hutan-bakau",
+    judul: "Penjaga Hutan Bakau",
+    jenjang: "Kelas 6",
+    cuplikan: "Akar pohon bakau mencuat dari lumpur untuk menahan ombak agar pantai tidak terkikis.",
+    src: "/ilustrasi/cerita-pulau-kecil.jpg",
+    alt: "Ilustrasi pesisir pantai hijau yang asri dan terjaga",
+    kataKunci: "BAKAU",
+    petunjuk: "Pohon pesisir berakar kokoh yang menahan ombak:",
+    hurufAcak: ["U", "B", "K", "A", "A", "N"],
+    nada: "sky",
+  },
 ] as const;
+
+/** Pemetaan UUID teks bawaan ke soal Susun Kata yang sesuai. */
+export const SOAL_SUSUN_KATA_BY_TEKS_ID: Readonly<Record<string, KartuTamanCerita>> = {
+  "b0a7e5a0-0000-4000-8000-000000000001": KARTU_TAMAN_CERITA[0],
+  "b0a7e5a0-0000-4000-8000-000000000002": KARTU_TAMAN_CERITA[2],
+  "b0a7e5a0-0000-4000-8000-000000000003": KARTU_TAMAN_CERITA[1],
+  "b0a7e5a0-0000-4000-8000-000000000004": KARTU_TAMAN_CERITA[3],
+  "b0a7e5a0-0000-4000-8000-000000000005": KARTU_TAMAN_CERITA[4],
+  "b0a7e5a0-0000-4000-8000-000000000006": KARTU_TAMAN_CERITA[5],
+  "b0a7e5a0-0000-4000-8000-000000000007": KARTU_TAMAN_CERITA[6],
+  "b0a7e5a0-0000-4000-8000-000000000008": KARTU_TAMAN_CERITA[7],
+};
 
 export const FAKTA_SERU_MEMBACA: readonly FaktaSeruItem[] = [
   {

@@ -17,17 +17,21 @@ import { SpotlightCard } from "@/components/reactbits/spotlight-card";
 import { TiltedCard } from "@/components/reactbits/tilted-card";
 import { HasilRingkas } from "@/components/sesi/hasil-ringkas";
 import { SesiMembaca, type HasilMembaca } from "@/components/sesi/sesi-membaca";
+import { SusunKataCoba } from "@/components/sesi/susun-kata-coba";
 import { SampulCerita } from "@/components/teks/sampul-cerita";
 import { Button } from "@/components/ui/button";
-import { TEKS_LATIHAN } from "@/constants/teks-bawaan";
-import { countWords, nilaiSesi } from "@/lib/scoring";
-import type { TeksLatihan } from "@/types/domain";
+import { SOAL_SUSUN_KATA_BY_TEKS_ID } from "@/constants/taman-cerita";
+import { TEKS_BAWAAN } from "@/constants/teks-bawaan";
+import { nilaiSesi } from "@/lib/scoring";
+import type { TeksBawaan } from "@/types/domain";
 import type { Koreksi, LabelKoreksi, Skor } from "@/types/scoring";
 
+type TahapCoba = "pilih" | "baca" | "susun-kata" | "perayaan" | "hasil";
+
 export function CobaClient() {
-  const [teks, setTeks] = useState<TeksLatihan | null>(null);
+  const [teks, setTeks] = useState<TeksBawaan | null>(null);
   const [hasil, setHasil] = useState<HasilMembaca | null>(null);
-  const [tampilPerayaan, setTampilPerayaan] = useState(false);
+  const [tahap, setTahap] = useState<TahapCoba>("pilih");
   const [koreksi, setKoreksi] = useState<Koreksi[]>([]);
 
   const dinilai = useMemo(
@@ -35,41 +39,43 @@ export function CobaClient() {
     [teks, hasil, koreksi],
   );
 
+  const pilihCerita = (pilihan: TeksBawaan) => {
+    setTeks(pilihan);
+    setHasil(null);
+    setKoreksi([]);
+    setTahap("baca");
+  };
+
   const selesaiBaca = (data: HasilMembaca) => {
     setHasil(data);
-    setTampilPerayaan(true);
+    setTahap(teks && SOAL_SUSUN_KATA_BY_TEKS_ID[teks.id] ? "susun-kata" : "perayaan");
   };
 
   const ulang = () => {
     setHasil(null);
-    setTampilPerayaan(false);
     setKoreksi([]);
+    setTahap("baca");
   };
 
-  if (!teks) {
+  if (!teks || tahap === "pilih") {
     return (
       <ClickSpark>
-        <div className="grid gap-5 sm:grid-cols-2">
-          {TEKS_LATIHAN.map((t) => (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {TEKS_BAWAAN.map((t) => (
             <TiltedCard key={t.id} maxTilt={5} scaleOnHover={1.01}>
               <SpotlightCard className="bg-card border-border flex h-full flex-col overflow-hidden rounded-3xl border shadow-xs">
                 <div className="p-3 pb-0">
                   <SampulCerita id={t.id} judul={t.judul} jenjang={t.jenjang} ukuran="sedang" />
                 </div>
                 <div className="relative flex flex-1 flex-col gap-3 p-5">
-                  <div className="space-y-1">
-                    <h3 className="font-heading text-ink text-xl font-bold">
-                      {t.judul.replace("Latihan: ", "")}
-                    </h3>
-                    <p className="text-muted-foreground text-xs font-medium">
-                      Kelas {t.jenjang} · {countWords(t.isi)} kata
-                    </p>
-                  </div>
+                  <h3 className="font-heading text-ink text-xl font-bold">
+                    {t.judul.replace("Latihan: ", "")}
+                  </h3>
                   <p className="font-reading text-muted-foreground line-clamp-3 text-sm leading-relaxed">
                     {t.isi}
                   </p>
                   <Magnet strength={0.14} className="mt-auto w-full pt-2">
-                    <Button className="bg-warm hover:bg-warm/90 h-11 w-full rounded-full font-bold text-white" onClick={() => setTeks(t)}>
+                    <Button className="bg-warm hover:bg-warm/90 h-11 w-full rounded-full font-bold text-white" onClick={() => pilihCerita(t)}>
                       Pilih cerita ini
                     </Button>
                   </Magnet>
@@ -82,7 +88,7 @@ export function CobaClient() {
     );
   }
 
-  if (!hasil || !dinilai) {
+  if (tahap === "baca" || !hasil || !dinilai) {
     return (
       <SesiMembaca
         key={teks.id}
@@ -91,17 +97,37 @@ export function CobaClient() {
         judul={teks.judul}
         isi={teks.isi}
         onSelesai={selesaiBaca}
-        onBatal={() => setTeks(null)}
+        onBatal={() => {
+          setTeks(null);
+          setTahap("pilih");
+        }}
       />
     );
   }
 
-  if (tampilPerayaan) {
+  const judulRingkas = teks.judul.replace("Latihan: ", "");
+  const soalSusunKata = SOAL_SUSUN_KATA_BY_TEKS_ID[teks.id];
+
+  if (tahap === "susun-kata" && soalSusunKata) {
+    return (
+      <ClickSpark>
+        <SusunKataCoba
+          teksId={teks.id}
+          judul={judulRingkas}
+          jenjang={teks.jenjang}
+          soal={soalSusunKata}
+          onLanjut={() => setTahap("perayaan")}
+        />
+      </ClickSpark>
+    );
+  }
+
+  if (tahap === "perayaan") {
     return (
       <KartuPerayaanCoba
-        judul={teks.judul.replace("Latihan: ", "")}
+        judul={judulRingkas}
         skor={dinilai.skor}
-        onLanjut={() => setTampilPerayaan(false)}
+        onLanjut={() => setTahap("hasil")}
       />
     );
   }
@@ -111,7 +137,6 @@ export function CobaClient() {
 
   const bintang = dinilai.skor.akurasi >= 95 ? 3 : dinilai.skor.akurasi >= 90 ? 2 : 1;
   const poin = bintang * 100 + dinilai.skor.kcpm;
-  const judulRingkas = teks.judul.replace("Latihan: ", "");
 
   return (
     <ClickSpark>
@@ -140,9 +165,6 @@ export function CobaClient() {
                   {[1, 2, 3].map((n) => (
                     <IkonBintang key={n} isi={n <= bintang} className="size-6 drop-shadow-xs" />
                   ))}
-                  <span className="ml-1 rounded-full bg-white/15 px-3 py-0.5 text-xs font-bold backdrop-blur-xs">
-                    Kelas {teks.jenjang}
-                  </span>
                 </div>
                 <h2 className="font-heading text-2xl font-extrabold tracking-[-0.02em] sm:text-3xl">
                   <BlurText text={`Hebat! "${judulRingkas}" selesai!`} />
@@ -184,8 +206,10 @@ export function CobaClient() {
             variant="outline"
             className="h-11 rounded-full px-6 font-semibold"
             onClick={() => {
-              ulang();
+              setHasil(null);
+              setKoreksi([]);
               setTeks(null);
+              setTahap("pilih");
             }}
           >
             <BookOpen className="size-4" aria-hidden="true" /> Pilih cerita lain
@@ -199,7 +223,7 @@ export function CobaClient() {
   );
 }
 
-/** Kartu perayaan ringkas setelah selesai membaca di mode coba. */
+/** Kartu perayaan ringkas dengan petasan & bintang setelah selesai Susun Kata di Mode Coba. */
 function KartuPerayaanCoba({ judul, skor, onLanjut }: { judul: string; skor: Skor; onLanjut: () => void }) {
   const bintang = skor.akurasi >= 95 ? 3 : skor.akurasi >= 90 ? 2 : 1;
   const poin = bintang * 100 + skor.kcpm;
