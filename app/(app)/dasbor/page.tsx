@@ -1,11 +1,10 @@
-import { BookOpen, Mic, Pencil, Presentation, Users } from "lucide-react";
+import { BookOpen, Mic, Users } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroDasbor } from "@/components/dasbor/hero-dasbor";
 import { KontenDasbor } from "@/components/dasbor/konten-dasbor";
 import { KartuBintangKelas } from "@/components/gamifikasi/kartu-bintang-kelas";
 import { KartuPalingBerkembang } from "@/components/gamifikasi/kartu-paling-berkembang";
-import { DialogKelas } from "@/components/kelas/form-kelas";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ringkasKelas } from "@/lib/dasbor";
@@ -58,24 +57,9 @@ export default async function DasborPage({ searchParams }: { searchParams: Promi
 
   const kartuKemajuan = (
     <section aria-labelledby="judul-kemajuan" className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="judul-kemajuan" className="font-heading text-ink text-lg font-bold">Kemajuan bersama</h2>
-        <Button asChild variant="outline" className="h-9 rounded-full">
-          <Link href={`/kelas/${kelas.id}/papan`}><Presentation className="size-4" aria-hidden="true" /> Papan proyektor</Link>
-        </Button>
-      </div>
+      <h2 id="judul-kemajuan" className="font-heading text-ink text-lg font-bold">Kemajuan bersama</h2>
       <div className="grid items-start gap-4 md:grid-cols-2">
-        <KartuBintangKelas
-          bulan={namaBulan()}
-          bintang={infoBintang}
-          aksi={
-            <DialogKelas
-              key={kelas.id}
-              kelas={kelas}
-              pemicu={<Button variant="ghost" size="sm" className="rounded-full"><Pencil className="size-3.5" aria-hidden="true" /> Atur target</Button>}
-            />
-          }
-        />
+        <KartuBintangKelas bulan={namaBulan()} bintang={infoBintang} />
         <KartuPalingBerkembang siswa={palingBerkembang(siswa ?? [], sesi ?? [])} />
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { Download, Mic, Presentation } from "lucide-react";
+import { Download, Presentation, UserPlus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { IkonBintang } from "@/components/gamifikasi/bintang";
@@ -66,13 +66,13 @@ export function HeroDasbor({ namaGuru, kelas, jumlahSiswa, sudahDinilai, totalBi
             )}
 
             <div className="flex flex-wrap items-center gap-2 pt-0.5">
-              <Button asChild className="bg-warm hover:bg-warm/90 h-10 rounded-full px-5 font-semibold text-white">
-                <Link href={jumlahSiswa === 0 ? `/kelas/${kelas.id}` : `/sesi/baru?kelas=${kelas.id}`}>
-                  <Mic className="size-4" aria-hidden="true" />
-                  {jumlahSiswa === 0 ? "Tambah siswa" : "Mulai asesmen"}
-                </Link>
-              </Button>
-              {jumlahSiswa > 0 && (
+              {jumlahSiswa === 0 ? (
+                <Button asChild className="bg-warm hover:bg-warm/90 h-10 rounded-full px-5 font-semibold text-white">
+                  <Link href={`/kelas/${kelas.id}`}>
+                    <UserPlus className="size-4" aria-hidden="true" /> Tambah siswa
+                  </Link>
+                </Button>
+              ) : (
                 <Button asChild variant="outline" className="h-10 rounded-full border-white/40 bg-white/10 px-4 text-xs text-white hover:bg-white/20 hover:text-white sm:text-sm">
                   <a href={`/api/kelas/${kelas.id}/ekspor`} download>
                     <Download className="size-4" aria-hidden="true" /> Ekspor CSV

@@ -8,7 +8,6 @@ import { KartuPalingBerkembang } from "@/components/gamifikasi/kartu-paling-berk
 import { MaskotBuku } from "@/components/gamifikasi/maskot-buku";
 import { PapanCeritaKelas } from "@/components/gamifikasi/papan-cerita-kelas";
 import { PapanLencanaKelas } from "@/components/gamifikasi/papan-lencana-kelas";
-import { TombolLayarPenuh } from "@/components/gamifikasi/tombol-layar-penuh";
 import { BlurText } from "@/components/reactbits/blur-text";
 import { ClickSpark } from "@/components/reactbits/click-spark";
 import { CountUp } from "@/components/reactbits/count-up";
@@ -79,14 +78,11 @@ export default async function PapanKelasPage({ params }: { params: Promise<{ id:
                 {ringkasan.pesanSemangat}
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <TombolLayarPenuh />
-              <Button asChild variant="outline" className="bg-card/90 h-11 rounded-full px-4 font-semibold">
-                <Link href={`/dasbor?kelas=${kelas.id}`}>
-                  <ArrowLeft className="size-4" aria-hidden="true" /> Dasbor
-                </Link>
-              </Button>
-            </div>
+            <Button asChild variant="outline" className="bg-card/90 h-11 rounded-full px-4 font-semibold">
+              <Link href={`/dasbor?kelas=${kelas.id}`}>
+                <ArrowLeft className="size-4" aria-hidden="true" /> Dasbor
+              </Link>
+            </Button>
           </header>
 
           <section aria-label="Capaian bersama kelas" className="grid gap-4 sm:grid-cols-3">

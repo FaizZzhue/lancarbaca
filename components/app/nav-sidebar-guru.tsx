@@ -1,23 +1,20 @@
 "use client";
 
-import { Mic } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MenuAkun } from "@/components/app/menu-akun";
 import { Logo } from "@/components/logo";
-import { Button } from "@/components/ui/button";
 import { MENU_SIDEBAR_GURU } from "@/constants/navigasi";
 import { navAktif } from "@/lib/nav-guru";
 import { cn } from "@/lib/utils";
 
 interface NavSidebarGuruProps {
-  profil: { nama: string; sekolah: string | null } | null;
+  profil: { nama: string; sekolah: string | null; avatarUrl?: string | null } | null;
 }
 
 /** Sidebar navigasi tetap di sisi kiri untuk tampilan desktop area guru. */
 export function NavSidebarGuru({ profil }: NavSidebarGuruProps) {
   const path = usePathname();
-  const asesmenAktif = navAktif(path, "/asesmen");
 
   return (
     <aside
@@ -26,20 +23,6 @@ export function NavSidebarGuru({ profil }: NavSidebarGuruProps) {
     >
       <div className="border-sidebar-border flex h-16 items-center border-b px-5">
         <Logo href="/dasbor" />
-      </div>
-
-      <div className="px-4 pt-4">
-        <Button
-          asChild
-          className={cn(
-            "h-11 w-full rounded-full font-bold text-white shadow-sm",
-            asesmenAktif ? "bg-warm hover:bg-warm/90" : "bg-brand hover:bg-brand/90",
-          )}
-        >
-          <Link href="/asesmen">
-            <Mic className="size-4" aria-hidden="true" /> Mulai Asesmen
-          </Link>
-        </Button>
       </div>
 
       <nav aria-label="Menu utama guru" className="flex-1 space-y-1 px-3 py-4">
