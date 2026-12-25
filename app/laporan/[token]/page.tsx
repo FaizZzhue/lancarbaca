@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { BarisBintang } from "@/components/gamifikasi/baris-bintang";
 import { IkonBintang } from "@/components/gamifikasi/bintang";
 import { Lencana } from "@/components/gamifikasi/lencana";
+import { DialogPrivasiLaporan } from "@/components/laporan/dialog-privasi-laporan";
 import { Logo } from "@/components/logo";
 import { GrafikRiwayat } from "@/components/siswa/grafik-riwayat";
 import { Badge } from "@/components/ui/badge";
@@ -283,9 +284,7 @@ function IsiLaporan({ l }: { l: LaporanOrtu }) {
         </CardContent>
       </Card>
 
-      <p className="text-muted-foreground pb-6 text-center text-sm">
-        Laporan ini dibagikan oleh guru {l.nama}. Mohon tidak meneruskan tautannya.
-      </p>
+      <DialogPrivasiLaporan nama={l.nama} />
     </main>
   );
 }
