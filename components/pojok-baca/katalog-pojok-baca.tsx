@@ -19,7 +19,6 @@ import { Input } from "@/components/ui/input";
 import { labelJenjang } from "@/lib/buku";
 import { SUMBER_BUKU } from "@/constants/buku";
 import type { Buku } from "@/types/domain";
-import { JENJANG } from "@/constants/kelas";
 import { KELOMPOK_JENJANG } from "@/constants/pojok-baca";
 import { bacaBukuSimpan, hitungBukuKelompok, kelompokDariJenjang, saringKoleksiTampil, tulisBukuSimpan } from "@/lib/pojok-baca-ui";
 import type { KelompokJenjang } from "@/types/landing";
@@ -190,25 +189,7 @@ export function KatalogPojokBaca({ semua, admin, jenjangAwal, cariAwal }: Katalo
 
           <div className="min-w-0 space-y-7">
             <section aria-labelledby="judul-jenjang" className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <h2 id="judul-jenjang" className="font-heading text-ink text-lg font-bold tracking-[-0.02em]">Jelajahi jenjang</h2>
-                <div className="flex gap-1 overflow-x-auto">
-                  {JENJANG.map((j) => {
-                    const aktif = jenjangSpesifik === j;
-                    return (
-                      <button
-                        key={j}
-                        type="button"
-                        onClick={() => { setJenjangSpesifik(aktif ? null : j); setKelompok("semua"); }}
-                        aria-pressed={aktif}
-                        className={cn("focus-visible:ring-ring h-7 cursor-pointer rounded-full px-2.5 text-xs font-semibold transition-colors outline-none focus-visible:ring-2", aktif ? "bg-brand text-white" : "bg-secondary text-muted-foreground hover:text-ink")}
-                      >
-                        Kls {j}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              <h2 id="judul-jenjang" className="font-heading text-ink text-lg font-bold tracking-[-0.02em]">Jelajahi jenjang</h2>
 
               <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {KELOMPOK_JENJANG.map((item) => {

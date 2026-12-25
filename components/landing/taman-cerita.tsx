@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
-import { Hand, RotateCcw, Shuffle, Star } from "lucide-react";
+import { Hand, RotateCcw, Shuffle, Sparkles } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 import { CardStack } from "@/components/reactbits/card-stack";
@@ -13,8 +13,6 @@ import { cn } from "@/lib/utils";
 export function TamanCerita() {
   const [urutan, setUrutan] = useState<string[]>(() => KARTU_TAMAN_CERITA.map((k) => k.id));
   const [dipilihIdx, setDipilihIdx] = useState<number[]>([]);
-  const [skorPoin, setSkorPoin] = useState(0);
-  const [selesaiIds, setSelesaiIds] = useState<string[]>([]);
 
   const ceritaAktif = KARTU_TAMAN_CERITA.find((k) => k.id === urutan[0]) ?? KARTU_TAMAN_CERITA[0];
   const jawaban = dipilihIdx.map((idx) => ceritaAktif.hurufAcak[idx]).join("");
@@ -33,13 +31,7 @@ export function TamanCerita() {
       return;
     }
     if (dipilihIdx.length >= ceritaAktif.kataKunci.length) return;
-    const baru = [...dipilihIdx, idx];
-    setDipilihIdx(baru);
-    const kataBaru = baru.map((i) => ceritaAktif.hurufAcak[i]).join("");
-    if (kataBaru === ceritaAktif.kataKunci && !selesaiIds.includes(ceritaAktif.id)) {
-      setSelesaiIds((prev) => [...prev, ceritaAktif.id]);
-      setSkorPoin((p) => p + 10);
-    }
+    setDipilihIdx((prev) => [...prev, idx]);
   };
 
   const stackItems = KARTU_TAMAN_CERITA.map((c) => {
@@ -72,19 +64,13 @@ export function TamanCerita() {
     <MotionConfig reducedMotion="user">
       <section id="taman-cerita" aria-labelledby="judul-taman-cerita" className="bg-warm-soft/55 border-border scroll-mt-24 border-y py-14 md:py-20">
         <div className="mx-auto w-full max-w-6xl space-y-10 px-4">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl space-y-1.5">
-              <h2 id="judul-taman-cerita" className="font-heading text-ink text-3xl font-bold tracking-[-0.025em] text-balance sm:text-4xl">
-                <SplitText text="Geser kartu cerita & mainkan susun kata!" />
-              </h2>
-              <p className="text-muted-foreground text-sm sm:text-base">
-                Pilih cerita dari tumpukan kartu, lalu susun hurufnya untuk mengumpulkan poin.
-              </p>
-            </div>
-            <div className="bg-card border-border inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold shadow-xs">
-              <Star className="fill-bintang text-bintang-tepi size-5" aria-hidden="true" />
-              <span className="text-ink tabular-nums">{skorPoin} Poin Main</span>
-            </div>
+          <div className="max-w-2xl space-y-1.5">
+            <h2 id="judul-taman-cerita" className="font-heading text-ink text-3xl font-bold tracking-[-0.025em] text-balance sm:text-4xl">
+              <SplitText text="Geser kartu cerita & mainkan susun kata!" />
+            </h2>
+            <p className="text-muted-foreground text-sm sm:text-base">
+              Pilih cerita dari tumpukan kartu, lalu susun hurufnya untuk melatih ingatan kata dari ceritanya!
+            </p>
           </div>
 
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr]">
@@ -172,14 +158,11 @@ export function TamanCerita() {
 
               <AnimatePresence mode="wait">
                 {benar ? (
-                  <motion.div key="benar" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="bg-brand-soft border-brand/30 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3">
-                    <p className="text-brand-ink flex items-center gap-2 text-sm font-bold">
-                      <Star className="fill-bintang text-bintang-tepi size-5" aria-hidden="true" />
-                      Hebat! Kata “{ceritaAktif.kataKunci}” benar (+10 Poin)!
+                  <motion.div key="benar" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="bg-brand-soft border-brand/30 rounded-2xl border px-4 py-3 text-center">
+                    <p className="text-brand-ink inline-flex items-center gap-2 text-sm font-bold">
+                      <Sparkles className="size-4" aria-hidden="true" />
+                      Great job! Kamu berhasil menyusun kata “{ceritaAktif.kataKunci}”!
                     </p>
-                    <button type="button" onClick={geserCerita} className="bg-brand hover:bg-brand/90 h-9 cursor-pointer rounded-full px-4 text-xs font-bold text-white transition-colors">
-                      Cerita selanjutnya →
-                    </button>
                   </motion.div>
                 ) : penuhSalah ? (
                   <motion.p key="salah" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-warm-ink text-center text-xs font-semibold">
