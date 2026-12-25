@@ -152,7 +152,7 @@ function DaftarKata({
             {item.map((k) => (
               <li key={k.urutan} className="bg-secondary rounded-md px-2.5 py-1 text-sm">
                 <span className="font-reading font-medium">{k.utama}</span>
-                {k.tambahan && <span className="text-muted-foreground"> — {k.tambahan}</span>}
+                {k.tambahan && <span className="text-muted-foreground"> ({k.tambahan})</span>}
               </li>
             ))}
           </ul>

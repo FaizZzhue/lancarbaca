@@ -52,6 +52,7 @@ export interface DetailPeran {
   badge: string;
   latar: string;
   teks: string;
+  sorotan: readonly { judul: string; isi: string }[];
   kartu: readonly BounceCardItem[];
 }
 

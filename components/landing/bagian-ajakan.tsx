@@ -22,7 +22,7 @@ export function BagianAjakan({ masuk }: BagianAjakanProps) {
               </h2>
               <p className="text-white/90">
                 Pilih cerita bergambar favoritmu, nyalakan mikrofon, dan raih bintang pertamamu
-                sekarang—gratis tanpa perlu akun!
+                sekarang, gratis tanpa perlu akun!
               </p>
             </div>
           </div>

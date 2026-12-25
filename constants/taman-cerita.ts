@@ -6,7 +6,7 @@ export const POS_PETUALANGAN: readonly PosPetualangan[] = [
     nomor: 1,
     judul: "Pilih Cerita Bergambar",
     ringkas: "Banyak cerita seru sesuai kelas",
-    deskripsi: "Pilih cerita penuh warna yang paling kamu suka—dari taman bunga, kucing Momo, sampai liburan ke pulau kecil!",
+    deskripsi: "Pilih cerita penuh warna yang paling kamu suka, mulai dari taman bunga, kucing Momo, sampai liburan ke pulau kecil!",
     ilustrasi: "/ilustrasi/cerita-pagi-taman.jpg",
     alt: "Ilustrasi cerita anak menyiram bunga di taman pagi",
     badge: "Cerita Penuh Warna",
@@ -167,7 +167,7 @@ export const FAKTA_SERU_MEMBACA: readonly FaktaSeruItem[] = [
     id: "otak-kuat",
     judul: "Otak Makin Hebat!",
     singkat: "Klik kartu untuk buka rahasianya",
-    rahasia: "Saat membaca dengan suara, mata melihat huruf, mulut melafalkan, dan telinga ikut mendengar—jadi cerita jauh lebih mudah diingat!",
+    rahasia: "Saat membaca dengan suara, mata melihat huruf, mulut melafalkan, dan telinga ikut mendengar, sehingga cerita jauh lebih mudah diingat!",
     nada: "brand",
   },
   {
@@ -181,7 +181,7 @@ export const FAKTA_SERU_MEMBACA: readonly FaktaSeruItem[] = [
     id: "imajinasi-luas",
     judul: "Keliling Dunia Lewat Buku!",
     singkat: "Klik kartu untuk buka rahasianya",
-    rahasia: "Dari taman bunga, pasar pagi, sampai pulau kecil penuh penyu—satu cerita membawamu bertualang ke tempat baru tanpa harus pergi jauh.",
+    rahasia: "Dari taman bunga, pasar pagi, sampai pulau kecil penuh penyu, satu cerita membawamu bertualang ke tempat baru tanpa harus pergi jauh.",
     nada: "sky",
   },
   {
@@ -231,6 +231,10 @@ export const DAFTAR_PERAN: readonly DetailPeran[] = [
     badge: "Ramah anak · Tanpa ranking",
     latar: "bg-warm-soft/80",
     teks: "text-warm-ink",
+    sorotan: [
+      { judul: "Huruf Lexend Besar", isi: "Nyaman dibaca mata anak SD" },
+      { judul: "Bintang & Lencana", isi: "Rayakan setiap kemajuan pribadi" },
+    ],
     kartu: [
       { id: "a1", src: "/ilustrasi/cerita-pagi-taman.jpg", alt: "Cerita taman", label: "Pagi di Taman" },
       { id: "a2", src: "/ilustrasi/cerita-kucing-momo.jpg", alt: "Cerita kucing", label: "Momo Hilang" },
@@ -251,6 +255,10 @@ export const DAFTAR_PERAN: readonly DetailPeran[] = [
     badge: "Tanpa akun · Aman untuk anak",
     latar: "bg-sky-soft/80",
     teks: "text-sky-ink",
+    sorotan: [
+      { judul: "Tanpa Rekaman Audio", isi: "Privasi suara anak tetap aman" },
+      { judul: "Gratis Tanpa Akun", isi: "Langsung buka bersama di rumah" },
+    ],
     kartu: [
       { id: "o1", src: "/ilustrasi/cerita-umum.jpg", alt: "Latihan di rumah", label: "Baca Bersama" },
       { id: "o2", src: "/ilustrasi/cerita-lampu-surya.jpg", alt: "Belajar malam", label: "Cerita Malam" },
@@ -262,7 +270,7 @@ export const DAFTAR_PERAN: readonly DetailPeran[] = [
     id: "belajar",
     tab: "Kenapa Menyenangkan?",
     judul: "Belajar mandiri dengan suara & permainan kata",
-    ringkas: "Setiap cerita dibuat khusus untuk anak SD Indonesia—ringan, dekat dengan keseharian, dan menyenangkan untuk diucapkan keras-keras.",
+    ringkas: "Setiap cerita dibuat khusus untuk anak SD Indonesia yang ringan, dekat dengan keseharian, dan menyenangkan untuk diucapkan keras-keras.",
     poin: [
       "Berjalan langsung di Chrome, Edge, dan Safari iPhone tanpa perlu unduh aplikasi.",
       "Tanpa rekaman audio tersimpan dan tanpa akun siswa, jadi privasi anak selalu terjaga.",
@@ -271,6 +279,10 @@ export const DAFTAR_PERAN: readonly DetailPeran[] = [
     badge: "Gratis · Langsung di peramban",
     latar: "bg-brand-soft/80",
     teks: "text-brand-ink",
+    sorotan: [
+      { judul: "Latihan 60 Detik", isi: "Ringan untuk pemanasan harian" },
+      { judul: "Susun Kata Seru", isi: "Latih ingatan dari tiap cerita" },
+    ],
     kartu: [
       { id: "b1", src: "/ilustrasi/cerita-pasar-nenek.jpg", alt: "Cerita pasar", label: "Cerita Harian" },
       { id: "b2", src: "/ilustrasi/cerita-pulau-kecil.jpg", alt: "Cerita pulau", label: "Petualangan" },

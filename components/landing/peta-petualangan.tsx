@@ -126,7 +126,7 @@ function PanggungPos({ pos }: { pos: PosPetualangan }) {
                   <motion.span key={k} className="bg-sky-brand w-1.5 rounded-full" animate={{ height: [8, tinggi, 10] }} transition={{ duration: 0.9, repeat: Infinity, delay: k * 0.12, ease: "easeInOut" }} />
                 ))}
               </div>
-              <p className="text-sky-ink text-xs font-semibold">Mendengarkan suara langsung di peramban—tanpa menyimpan rekaman audio.</p>
+              <p className="text-sky-ink text-xs font-semibold">Mendengarkan suara langsung di peramban, tanpa menyimpan rekaman audio.</p>
             </div>
           )}
 

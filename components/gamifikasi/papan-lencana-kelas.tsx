@@ -37,7 +37,7 @@ export function PapanLencanaKelas({ koleksi }: PapanLencanaKelasProps) {
               return (
                 <li key={kode} className="min-h-24">
                   <FlipCard
-                    ariaLabel={`Lencana ${info.nama}, diraih ${jumlahPeraih} kali — klik untuk membalik`}
+                    ariaLabel={`Lencana ${info.nama}, diraih ${jumlahPeraih} kali, klik untuk membalik`}
                     front={
                       <div className="bg-secondary/65 border-border/60 hover:border-bintang-tepi/50 flex h-full items-center justify-between gap-3 rounded-2xl border p-3.5 transition-colors">
                         <Lencana kode={kode} />

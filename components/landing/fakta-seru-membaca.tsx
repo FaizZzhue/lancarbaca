@@ -53,7 +53,7 @@ export function FaktaSeruMembaca() {
                   key={item.id}
                   flipped={terbuka}
                   onFlipChange={(v) => ubahKartu(item.id, v)}
-                  ariaLabel={`${item.judul} — ketuk untuk membalik kartu`}
+                  ariaLabel={`${item.judul}, ketuk untuk membalik kartu`}
                   className="min-h-44"
                   front={
                     <div className="bg-card border-border hover:border-brand/40 flex h-full flex-col justify-between gap-3 rounded-3xl border p-5 shadow-xs transition-colors">
