@@ -133,11 +133,8 @@ export function KatalogPojokBaca({ semua, admin, jenjangAwal, cariAwal }: Katalo
           <aside className="space-y-4">
             {sorotanAktif && deckItems.length > 0 && (
               <div className="bg-hero-banner rounded-3xl p-5 text-white shadow-sm">
-                <div className="mb-3 flex items-center justify-between gap-2">
+                <div className="mb-3">
                   <span className="text-xs font-semibold text-white/80">Rekomendasi pilihan</span>
-                  <button type="button" onClick={geserDeck} className="cursor-pointer rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-white/25">
-                    Geser →
-                  </button>
                 </div>
 
                 <div className="px-2 pb-4">
@@ -152,17 +149,14 @@ export function KatalogPojokBaca({ semua, admin, jenjangAwal, cariAwal }: Katalo
                       {sorotanAktif.penulis && <p className="text-xs text-white/75">{sorotanAktif.penulis}</p>}
                     </div>
                     {sorotanAktif.deskripsi_singkat && <p className="line-clamp-3 text-xs leading-relaxed text-white/85">{sorotanAktif.deskripsi_singkat}</p>}
-                    <div className="flex gap-2 pt-1">
-                      <Magnet className="min-w-0 flex-1">
-                        <Button asChild className="bg-card text-ink hover:bg-card/90 h-10 w-full rounded-full text-sm font-bold">
+                    <div className="pt-1">
+                      <Magnet className="w-full">
+                        <Button asChild className="bg-card text-ink hover:bg-card/90 h-11 w-full rounded-full text-sm font-bold">
                           <a href={sorotanAktif.tautan_baca} target="_blank" rel="noopener noreferrer">
                             Baca sekarang <ExternalLink className="size-3.5" aria-hidden="true" />
                           </a>
                         </Button>
                       </Magnet>
-                      <Button type="button" variant="ghost" onClick={() => setPratinjau(sorotanAktif)} className="h-10 rounded-full bg-white/15 px-3.5 text-xs font-semibold text-white hover:bg-white/25 hover:text-white">
-                        Intip
-                      </Button>
                     </div>
                   </motion.div>
                 </AnimatePresence>

@@ -106,9 +106,9 @@ export function HeroInteraktif({ masuk }: { masuk: boolean }) {
               </Magnet>
             </motion.div>
 
-            <p className="text-ink/80 max-w-md text-sm font-medium">
+            {/* <p className="text-ink/80 max-w-md text-sm font-medium">
               Latihan membaca nyaring seru dengan pengenalan suara langsung, cerita bergambar penuh warna, dan bintang semangat untuk anak!
-            </p>
+            </p> */}
           </div>
 
           <KartuPetualanganInteraktif labelKata={labelKata} indeksTampil={indeksTampil} sedangSimulasi={sedangSimulasi} stat={stat} onMulai={mulaiSimulasi} onUbahKata={ubahKata} />
