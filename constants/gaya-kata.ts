@@ -8,12 +8,13 @@ export const NAMA_LABEL: Record<Label, string> = {
 };
 
 /**
- * Gaya per status kata. Setiap status punya penanda selain warna untuk aksesibilitas:
- * benar = garis bawah tipis, salah = garis bawah bergelombang, terlewat = dicoret.
+ * Tipografi per status kata (aksesibel tanpa hanya mengandalkan warna):
+ * benar = hijau tegas + latar lembut + garis bawah, salah = merah/oranye + garis bergelombang,
+ * terlewat = miring + dicoret.
  */
 export const GAYA_LABEL: Record<Label, string> = {
-  benar: "text-word-benar underline decoration-word-benar/50 decoration-2 underline-offset-[0.3em]",
-  salah: "text-word-salah underline decoration-wavy decoration-word-salah decoration-2 underline-offset-[0.3em]",
-  terlewat: "text-word-terlewat line-through decoration-word-terlewat decoration-2",
-  belum_dibaca: "text-foreground",
+  benar: "bg-brand-soft/65 text-word-benar font-semibold underline decoration-word-benar/60 decoration-2 underline-offset-[0.26em]",
+  salah: "bg-warm-soft/85 text-word-salah font-semibold underline decoration-wavy decoration-word-salah decoration-2 underline-offset-[0.26em]",
+  terlewat: "bg-secondary/80 text-word-terlewat italic line-through decoration-word-terlewat decoration-2",
+  belum_dibaca: "text-ink",
 };

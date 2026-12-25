@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, Mic, Minus, Plus, Square, X } from "lucide-react";
+import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SampulCerita } from "@/components/teks/sampul-cerita";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -10,6 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useSpeechRecognition } from "@/hooks/useSpeechRecognition";
 import { useWakeLock } from "@/hooks/useWakeLock";
+import { ilustrasiCerita } from "@/lib/ilustrasi-cerita";
 import { align, tokenizeReference } from "@/lib/scoring";
 import { klasifikasiGalatMikrofon } from "@/lib/speech";
 import { PESAN_GALAT } from "@/constants/scoring";
@@ -366,17 +368,18 @@ export function SesiMembaca({
         </Alert>
       )}
 
-      <div className="bg-card border-border overflow-hidden rounded-3xl border shadow-sm">
-        <div className="p-3 pb-0 sm:p-4 sm:pb-0">
-          <SampulCerita
-            id={teksId}
-            judul={judul}
-            jenjang={jenjang}
-            ukuran="spanduk"
-            className="rounded-2xl"
+      <div className="bg-card border-border relative overflow-hidden rounded-3xl border shadow-sm">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <Image
+            src={ilustrasiCerita({ id: teksId, judul, jenjang }).src}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="object-cover opacity-22"
           />
+          <div className="bg-card/85 absolute inset-0 backdrop-blur-[2px]" />
         </div>
-        <div className="p-5 sm:p-8">
+        <div className="relative p-5 sm:p-8">
           <ReadingText
             words={alignment.words}
             posisiAktif={posisiAktif}

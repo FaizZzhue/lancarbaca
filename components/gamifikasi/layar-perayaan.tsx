@@ -13,6 +13,7 @@ import type { Perayaan } from "@/types/gamifikasi";
 import { IkonBintang } from "./bintang";
 import { Lencana } from "./lencana";
 import { MaskotBuku } from "./maskot-buku";
+import { PetasanPerayaan } from "./petasan-perayaan";
 
 const WARNA_KONFETI = [
   "var(--brand)",
@@ -55,6 +56,7 @@ export function LayarPerayaan({
   return (
     <MotionConfig reducedMotion="user">
       <ClickSpark>
+        <PetasanPerayaan />
         <main className="bg-brand-soft/65 text-ink font-reading relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-8">
         <div
           aria-hidden="true"
@@ -136,7 +138,7 @@ export function LayarPerayaan({
             <div className="space-y-1.5">
               <p className="bg-warm-soft text-warm-ink inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 font-sans text-xs font-bold">
                 <Sparkles className="size-3.5" aria-hidden="true" />
-                <RollingCounter value={bintang * 100} prefix="+" suffix=" Poin" /> · +{bintang} Bintang
+                <RollingCounter value={bintang * 100} prefix="+" suffix={"\u00A0Poin"} /> · +{bintang} Bintang
               </p>
               <h1 className="font-heading text-ink text-3xl font-extrabold break-words sm:text-4xl">
                 <BlurText text={`Hebat, ${nama}!`} />
