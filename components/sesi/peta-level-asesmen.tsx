@@ -112,22 +112,22 @@ export function PetaLevelAsesmen({
               alt=""
               fill
               sizes="(max-width: 1024px) 100vw, 960px"
-              className="object-cover object-bottom opacity-35"
+              className="object-cover object-bottom opacity-70"
             />
-            <div className="from-sky-soft/90 via-brand-soft/80 to-brand-soft/90 absolute inset-0 bg-gradient-to-b" />
+            <div className="from-sky-soft/60 via-brand-soft/20 to-brand-soft/55 absolute inset-0 bg-gradient-to-b" />
             <motion.div
               animate={{ x: [0, 24, 0] }}
               transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-              className="text-white/75 absolute top-6 left-8"
+              className="text-white/90 absolute top-5 left-8 drop-shadow-xs"
             >
-              <Cloud className="size-14 fill-white/70" />
+              <Cloud className="size-16 fill-white/85" />
             </motion.div>
             <motion.div
               animate={{ x: [0, -20, 0] }}
               transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-              className="text-white/70 absolute top-20 right-10"
+              className="text-white/85 absolute top-18 right-10 drop-shadow-xs"
             >
-              <Cloud className="size-10 fill-white/60" />
+              <Cloud className="size-12 fill-white/75" />
             </motion.div>
           </div>
 
