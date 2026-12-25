@@ -9,7 +9,11 @@ import type { StatusForm } from "@/types/domain";
 const ambil = (fd: FormData, k: string) => String(fd.get(k) ?? "");
 
 export async function ubahProfil(_: StatusForm, fd: FormData): Promise<StatusForm> {
-  const nilai = { nama: ambil(fd, "nama"), sekolah: ambil(fd, "sekolah") };
+  const nilai = {
+    nama: ambil(fd, "nama"),
+    sekolah: ambil(fd, "sekolah"),
+    avatar_url: ambil(fd, "avatar_url"),
+  };
   const parsed = skemaProfil.safeParse(nilai);
   if (!parsed.success) return { galatKolom: galatPerKolom(parsed.error), nilai };
 
@@ -19,11 +23,18 @@ export async function ubahProfil(_: StatusForm, fd: FormData): Promise<StatusFor
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { galat: "Sesi masuk telah berakhir. Silakan masuk kembali.", nilai };
 
+  // Tabel guru membatasi izin UPDATE hanya pada kolom (nama, sekolah) sesuai migrasi RLS.
   const { error } = await supabase
     .from("guru")
-    .upsert({ id: user.id, nama: parsed.data.nama, sekolah: parsed.data.sekolah }, { onConflict: "id" });
+    .update({ nama: parsed.data.nama, sekolah: parsed.data.sekolah })
+    .eq("id", user.id);
 
   if (error) return { galat: "Gagal menyimpan profil. Coba lagi.", nilai };
+
+  if (fd.has("avatar_url")) {
+    const avatarBaru = parsed.data.avatar_url || null;
+    await supabase.auth.updateUser({ data: { avatar_url: avatarBaru } });
+  }
 
   revalidatePath("/profil");
   revalidatePath("/dasbor");

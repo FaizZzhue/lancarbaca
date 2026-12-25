@@ -9,12 +9,17 @@ import { createClient } from "@/lib/supabase/server";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
-  let profil: { nama: string; sekolah: string | null } | null = null;
+  let profil: { nama: string; sekolah: string | null; avatarUrl: string | null } | null = null;
   if (supabase) {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) redirect("/masuk");
     const { data } = await supabase.from("guru").select("nama, sekolah").eq("id", user.id).single();
-    profil = data ?? { nama: user.email?.split("@")[0] ?? "Guru", sekolah: null };
+    const avatarUrl = typeof user.user_metadata?.avatar_url === "string" ? user.user_metadata.avatar_url : null;
+    profil = {
+      nama: data?.nama ?? user.email?.split("@")[0] ?? "Guru",
+      sekolah: data?.sekolah ?? null,
+      avatarUrl,
+    };
   }
 
   return (

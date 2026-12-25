@@ -7,6 +7,11 @@ export const skemaProfil = z.object({
     .trim()
     .max(150, "Nama sekolah terlalu panjang.")
     .transform((s) => s || null),
+  avatar_url: z
+    .string()
+    .max(120_000, "Ukuran foto profil terlalu besar.")
+    .refine((v) => v === "" || v.startsWith("data:image/"), "Format foto tidak valid.")
+    .optional(),
 });
 
 export const skemaGantiSandi = z

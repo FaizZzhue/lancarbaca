@@ -27,6 +27,7 @@ export default async function ProfilPage() {
 
   const nama: string = guruRes.data?.nama ?? user.email?.split("@")[0] ?? "Guru";
   const sekolah: string | null = guruRes.data?.sekolah ?? null;
+  const avatarUrl: string | null = typeof user.user_metadata?.avatar_url === "string" ? user.user_metadata.avatar_url : null;
   const jumlahKelas = kelasRes.count ?? 0;
   const jumlahSiswa = siswaRes.count ?? 0;
   const inisial = nama
@@ -45,8 +46,13 @@ export default async function ProfilPage() {
         >
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
-              <div className="font-heading flex size-16 shrink-0 items-center justify-center rounded-full bg-white/20 text-2xl font-extrabold text-white ring-2 ring-white/40">
-                {inisial}
+              <div className="font-heading flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/20 text-2xl font-extrabold text-white ring-2 ring-white/40">
+                {avatarUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={avatarUrl} alt={`Foto profil ${nama}`} className="size-full object-cover" />
+                ) : (
+                  inisial
+                )}
               </div>
               <div className="min-w-0">
                 <h1 className="font-heading truncate text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl">
@@ -88,7 +94,7 @@ export default async function ProfilPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="px-6 pt-4">
-              <FormEditProfil namaAwal={nama} sekolahAwal={sekolah} email={user.email ?? ""} />
+              <FormEditProfil namaAwal={nama} sekolahAwal={sekolah} email={user.email ?? ""} avatarAwal={avatarUrl} />
             </CardContent>
           </SpotlightCard>
 
