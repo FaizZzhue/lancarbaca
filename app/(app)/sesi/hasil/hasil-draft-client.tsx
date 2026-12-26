@@ -88,6 +88,8 @@ export function HasilDraftClient() {
       }
       hapusDraft();
       toast.success(`Hasil ${draft.namaSiswa} tersimpan.`, { duration: 2000 });
+      // Segarkan Router Cache agar halaman asesmen dan dashboard langsung membaca sesi terbaru.
+      router.refresh();
       // Layar perayaan siswa; langsung diteruskan ke hasil bila dimatikan di pengaturan kelas.
       router.replace(`/sesi/${data.id}/perayaan`);
     } catch (e) {

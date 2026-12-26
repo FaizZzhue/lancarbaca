@@ -7,6 +7,8 @@ import type { SesiRingkasLevel } from "@/types/asesmen";
 import type { KelasDenganSiswa, TeksRingkas } from "@/types/domain";
 import { createClient } from "@/lib/supabase/server";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 export const metadata: Metadata = { title: "Game Asesmen" };
 
 export default async function AsesmenPage({ searchParams }: { searchParams: Promise<{ kelas?: string; siswa?: string; teks?: string }> }) {

@@ -32,6 +32,7 @@ export function NavSidebarGuru({ profil }: NavSidebarGuruProps) {
             <Link
               key={href}
               href={href}
+              prefetch={false}
               aria-current={aktif ? "page" : undefined}
               className={cn(
                 "focus-visible:ring-ring flex h-11 items-center gap-3 rounded-2xl px-3.5 text-sm font-semibold transition-colors outline-none focus-visible:ring-2",

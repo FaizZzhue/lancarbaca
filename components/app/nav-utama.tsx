@@ -23,6 +23,7 @@ export function NavBawahGuru() {
               <li key={href}>
                 <Link
                   href={href}
+                  prefetch={false}
                   aria-label="Mulai asesmen"
                   aria-current={menyala ? "page" : undefined}
                   className={cn(
@@ -40,6 +41,7 @@ export function NavBawahGuru() {
             <li key={href}>
               <Link
                 href={href}
+                prefetch={false}
                 aria-current={menyala ? "page" : undefined}
                 className={cn(
                   "focus-visible:ring-ring flex min-w-13 flex-col items-center justify-center gap-0.5 rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-colors outline-none focus-visible:ring-2",

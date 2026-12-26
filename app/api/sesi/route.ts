@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
 import { GalatSimpan, siapkanSimpan } from "@/lib/sesi-simpan";
 import { skemaSimpanSesi } from "@/schemas/sesi";
@@ -61,5 +62,9 @@ export async function POST(request: NextRequest) {
     console.error("simpan_sesi gagal:", error.message);
     return galat(500, "Gagal menyimpan hasil. Coba lagi.");
   }
+  revalidatePath("/asesmen");
+  revalidatePath("/sesi/baru");
+  revalidatePath("/dasbor");
+  revalidatePath("/kelas");
   return NextResponse.json({ id }, { status: 201 });
 }
