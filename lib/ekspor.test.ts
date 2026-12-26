@@ -14,9 +14,9 @@ describe("selCsv", () => {
 });
 
 describe("buatCsvRekap", () => {
-  it("menyusun rekap dengan sesi terakhir dan rerata", () => {
+  it("menyusun rekap dengan blok judul dinamis, sesi terakhir, dan rerata", () => {
     const csv = buatCsvRekap(
-      { nama_kelas: "3A", jenjang: 3, target_kcpm: 81 },
+      { nama_kelas: "3A", jenjang: 3, target_kcpm: 81, sekolah: "SDN 1 Palembang" },
       [
         { id: "a", nama_panggilan: "Ani", nomor_absen: 1 },
         { id: "b", nama_panggilan: "Budi", nomor_absen: 2 },
@@ -39,15 +39,21 @@ describe("buatCsvRekap", () => {
           judulTeks: "Baru; Seru",
         },
       ],
+      new Date("2026-12-21T05:00:00Z"),
     );
     expect(csv.startsWith("\uFEFFsep=;\r\n")).toBe(true);
     const baris = csv.slice(1).trimEnd().split("\r\n");
-    expect(baris).toHaveLength(4);
+    expect(baris).toHaveLength(9);
     expect(baris[0]).toBe("sep=;");
-    expect(baris[1].split(";")[0]).toBe("No absen");
+    expect(baris[1]).toBe("Hasil Rekapan LancarBaca");
+    expect(baris[2]).toBe("Nama Sekolah;SDN 1 Palembang");
+    expect(baris[3]).toBe("Kelas;3A (Jenjang 3)");
+    expect(baris[4]).toBe("Tanggal Unduh;2026-12-21");
+    expect(baris[5]).toBe("");
+    expect(baris[6].split(";")[0]).toBe("No Absen");
     // 20:00 UTC 20 Des = 21 Des WIB
-    expect(baris[2]).toBe('1;Ani;2026-12-21;"Baru; Seru";85;95,5;2;78;81;Mencapai target');
-    expect(baris[3]).toBe("2;Budi;;;;;0;;81;Belum dinilai");
+    expect(baris[7]).toBe('1;Ani;2026-12-21;"Baru; Seru";85;95,5;2;78;81;Mencapai target');
+    expect(baris[8]).toBe("2;Budi;;;;;0;;81;Belum dinilai");
   });
 });
 

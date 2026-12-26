@@ -1,3 +1,5 @@
+export const JUDUL_REKAP_EKSPOR = "Hasil Rekapan LancarBaca";
+
 export const LABEL_STATUS_EKSPOR = {
   capai: "Mencapai target",
   bawah: "Di bawah target",
@@ -6,13 +8,13 @@ export const LABEL_STATUS_EKSPOR = {
 } as const;
 
 export const KOLOM_EKSPOR = [
-  "No absen",
-  "Nama",
-  "Tanggal sesi terakhir",
-  "Teks sesi terakhir",
-  "KCPM terakhir",
-  "Akurasi terakhir (%)",
-  "Jumlah sesi",
+  "No Absen",
+  "Nama Siswa",
+  "Tanggal Sesi Terakhir",
+  "Teks Sesi Terakhir",
+  "KCPM Terakhir",
+  "Akurasi Terakhir (%)",
+  "Jumlah Sesi",
   "Rerata KCPM",
   "Target KCPM",
   "Status",

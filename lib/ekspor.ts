@@ -1,4 +1,4 @@
-import { KOLOM_EKSPOR, LABEL_STATUS_EKSPOR } from "@/constants/ekspor";
+import { JUDUL_REKAP_EKSPOR, KOLOM_EKSPOR, LABEL_STATUS_EKSPOR } from "@/constants/ekspor";
 import { ringkasKelas } from "@/lib/dasbor";
 import type { KelasEkspor, SesiEkspor, SiswaKelas } from "@/types/dasbor";
 
@@ -14,12 +14,27 @@ export function selCsv(nilai: string | number | null | undefined): string {
   return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-export function buatCsvRekap(kelas: KelasEkspor, siswa: SiswaKelas[], sesi: SesiEkspor[]): string {
+export function buatCsvRekap(
+  kelas: KelasEkspor,
+  siswa: SiswaKelas[],
+  sesi: SesiEkspor[],
+  tanggalUnduh = new Date(),
+): string {
   const r = ringkasKelas(siswa, sesi, kelas.target_kcpm);
   const judulPerSesi = new Map(sesi.map((s) => [s.id, s.judulTeks]));
   const kcpmPerSiswa = new Map<string, number[]>();
   for (const s of sesi)
     kcpmPerSiswa.set(s.siswa_id, [...(kcpmPerSiswa.get(s.siswa_id) ?? []), s.kcpm]);
+
+  const namaSekolah = kelas.sekolah?.trim() || "-";
+  const infoKelas = `${kelas.nama_kelas} (Jenjang ${kelas.jenjang})`;
+  const kepalaLaporan: (string | number | null)[][] = [
+    [JUDUL_REKAP_EKSPOR],
+    ["Nama Sekolah", namaSekolah],
+    ["Kelas", infoKelas],
+    ["Tanggal Unduh", fmtTanggal.format(tanggalUnduh)],
+    [],
+  ];
 
   const baris = r.siswa.map((s) => {
     const t = s.sesiTerakhir;
@@ -42,7 +57,9 @@ export function buatCsvRekap(kelas: KelasEkspor, siswa: SiswaKelas[], sesi: Sesi
   return (
     BOM +
     `sep=${PEMISAH}\r\n` +
-    [KOLOM_EKSPOR, ...baris].map((b) => b.map(selCsv).join(PEMISAH)).join("\r\n") +
+    [...kepalaLaporan, [...KOLOM_EKSPOR], ...baris]
+      .map((b) => b.map(selCsv).join(PEMISAH))
+      .join("\r\n") +
     "\r\n"
   );
 }

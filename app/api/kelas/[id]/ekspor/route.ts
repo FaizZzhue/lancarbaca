@@ -17,11 +17,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ galat: "Silakan masuk terlebih dahulu." }, { status: 401 });
 
-  const { data: kelas } = await supabase
-    .from("kelas")
-    .select("nama_kelas, jenjang, target_kcpm")
-    .eq("id", id)
-    .maybeSingle();
+  const [{ data: guru }, { data: kelas }] = await Promise.all([
+    supabase.from("guru").select("sekolah").eq("id", user.id).maybeSingle(),
+    supabase
+      .from("kelas")
+      .select("nama_kelas, jenjang, target_kcpm")
+      .eq("id", id)
+      .maybeSingle(),
+  ]);
   if (!kelas) return NextResponse.json({ galat: "Kelas tidak ditemukan." }, { status: 404 });
 
   const [{ data: siswa, error: e1 }, { data: sesi, error: e2 }] = await Promise.all([
@@ -39,7 +42,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   if (e1 || e2) return NextResponse.json({ galat: "Gagal menyiapkan rekap." }, { status: 500 });
 
   const csv = buatCsvRekap(
-    kelas,
+    { ...kelas, sekolah: guru?.sekolah ?? null },
     siswa ?? [],
     (sesi ?? []).map((s) => ({
       id: s.id,

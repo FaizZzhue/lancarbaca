@@ -79,4 +79,5 @@ export interface KelasEkspor {
   nama_kelas: string;
   jenjang: number;
   target_kcpm: number | null;
+  sekolah?: string | null;
 }
