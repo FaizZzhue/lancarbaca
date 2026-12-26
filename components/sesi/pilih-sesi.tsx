@@ -133,10 +133,22 @@ export function PilihSesi({ kelas, teks, riwayatSesi = [], awal }: PilihSesiProp
       {!kelasAktif || !siswaAktif || !peta || !levelAktif ? (
         <Card className="rounded-3xl border-dashed text-center">
           <CardContent className="space-y-3 py-10">
-            <p className="font-heading font-bold">Kelas ini belum punya siswa atau teks bacaan</p>
-            <Button asChild className="rounded-full">
-              <Link href={kelasAktif ? `/kelas/${kelasAktif.id}` : "/kelas"}>Kelola kelas</Link>
-            </Button>
+            <p className="font-heading font-bold">
+              {kelasAktif && siswaAktif
+                ? `Belum ada teks bacaan untuk Kelas ${kelasAktif.jenjang}`
+                : "Kelas ini belum punya siswa atau teks bacaan"}
+            </p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {kelasAktif && siswaAktif ? (
+                <Button asChild className="rounded-full">
+                  <Link href="/teks/baru">Tambah cerita Kelas {kelasAktif.jenjang}</Link>
+                </Button>
+              ) : (
+                <Button asChild className="rounded-full">
+                  <Link href={kelasAktif ? `/kelas/${kelasAktif.id}` : "/kelas"}>Kelola kelas</Link>
+                </Button>
+              )}
+            </div>
           </CardContent>
         </Card>
       ) : (

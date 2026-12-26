@@ -7,7 +7,7 @@ import type { TeksBawaan } from "@/types/domain";
 export const TEKS_BAWAAN: TeksBawaan[] = [
   {
     id: "b0a7e5a0-0000-4000-8000-000000000001",
-    judul: "Latihan: Pagi di Taman",
+    judul: "Pagi di Taman",
     jenjang: 1,
     latihan: true,
     isi: `Pagi itu Dina bangun lebih awal. Ia membantu Ibu menyiram bunga di halaman.
@@ -18,7 +18,7 @@ Dina tersenyum senang. Ia berjanji akan merawat bunga setiap hari.`,
   },
   {
     id: "b0a7e5a0-0000-4000-8000-000000000002",
-    judul: "Latihan: Layang-Layang Raka",
+    judul: "Layang-Layang Raka",
     jenjang: 2,
     latihan: true,
     isi: `Raka suka bermain layang-layang di lapangan. Sore itu angin bertiup kencang. Layang-layang merah itu terbang tinggi sekali.

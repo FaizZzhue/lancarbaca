@@ -1,8 +1,9 @@
 "use client";
 
 import { motion, MotionConfig } from "framer-motion";
-import { Check, Cloud, Flag, Lock, Star, Trophy } from "lucide-react";
+import { Check, Cloud, Flag, Lock, Plus, Star, Trophy } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 import { MaskotKelinci } from "@/components/landing/maskot-kancil";
@@ -264,6 +265,23 @@ export function PetaLevelAsesmen({
                 );
               })}
             </ol>
+
+            {peta.levels.length > 0 && peta.jumlahSelesai === peta.levels.length && (
+              <div className="bg-card/95 border-brand/30 mx-auto mt-6 flex max-w-lg flex-col items-center gap-3 rounded-3xl border p-5 text-center shadow-sm">
+                <p className="font-heading text-ink text-base font-extrabold">
+                  Semua cerita Kelas {jenjang} sudah tuntas!
+                </p>
+                <p className="text-muted-foreground text-xs sm:text-sm">
+                  {siswaAktif.nama_panggilan} boleh mengulang level mana saja, atau guru dapat menambahkan cerita baru khusus Kelas {jenjang}.
+                </p>
+                <Link
+                  href="/teks/baru"
+                  className="bg-brand hover:bg-brand/90 focus-visible:ring-ring inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-xs font-bold text-white transition-colors outline-none focus-visible:ring-2"
+                >
+                  <Plus className="size-4" aria-hidden="true" /> Tambah Cerita Kelas {jenjang}
+                </Link>
+              </div>
+            )}
           </div>
         </section>
 

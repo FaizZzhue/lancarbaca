@@ -15,7 +15,7 @@ function hitungBintangLevel(kcpm: number, akurasi: number, targetKcpm: number | 
 }
 
 /**
- * Menyusun 6 level bacaan berurutan per siswa (tanpa loncat level):
+ * Menyusun hingga 6 level bacaan berurutan khusus untuk jenjang kelas siswa (tanpa loncat kelas/level):
  * Level N terbuka bila Level N-1 sudah meraih minimal 2 bintang.
  */
 export function susunLevelBacaanSiswa(
@@ -25,11 +25,15 @@ export function susunLevelBacaanSiswa(
   targetKcpm: number | null,
   riwayatSesi: readonly SesiRingkasLevel[],
 ): RingkasanPetaSiswa {
-  const urutTerdekat = (a: TeksRingkas, b: TeksRingkas) =>
-    Math.abs(a.jenjang - jenjangKelas) - Math.abs(b.jenjang - jenjangKelas) ||
-    a.jumlah_kata - b.jumlah_kata ||
-    a.judul.localeCompare(b.judul, "id");
-  const daftarLevelTeks = [...teks].sort(urutTerdekat).slice(0, 6);
+  const daftarLevelTeks = teks
+    .filter((t) => t.jenjang === jenjangKelas)
+    .map((t) =>
+      t.dibuat_oleh === null
+        ? { ...t, judul: t.judul.replace(/^Latihan:\s*/i, "") }
+        : t,
+    )
+    .sort((a, b) => a.jumlah_kata - b.jumlah_kata || a.judul.localeCompare(b.judul, "id"))
+    .slice(0, 6);
 
   const sesiSiswa = riwayatSesi.filter((s) => s.siswa_id === siswaId);
   const terbaikPerTeks = new Map<string, { kcpm: number; akurasi: number; bintang: 1 | 2 | 3 }>();
