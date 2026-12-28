@@ -11,7 +11,7 @@ Platform web asesmen kelancaran membaca nyaring untuk guru Sekolah Dasar. Siswa 
 - **Mode coba tanpa akun:** <https://lancarbaca.vercel.app/coba> (Chrome desktop/Android atau Safari iPhone)
 - **Akun demo guru:** `demo@lancarbaca.test` (berisi kelas contoh & riwayat 6 minggu)
 - **Daftar mandiri:** <https://lancarbaca.vercel.app/daftar>
-- **Proposal lomba:** [`docs/Proposal_LancarBaca.pdf`](docs/Proposal_LancarBaca.pdf)
+- **Proposal lomba:** [`docs/WebDevelopment_MainnyaHebat_UniversitasMultiDataPalembang.pdf`](docs/WebDevelopment_MainnyaHebat_UniversitasMultiDataPalembang.pdf)
 
 ## Fitur Utama
 
@@ -19,7 +19,7 @@ Platform web asesmen kelancaran membaca nyaring untuk guru Sekolah Dasar. Siswa 
 | --- | --- | --- |
 | 🎙️ | **Asesmen Membaca 60 Detik** | Sorotan kata *real-time*, pengatur ukuran huruf Lexend, latar cerita lembut, koreksi guru per kata, dan verifikasi skor di server |
 | 🗺️ | **Game Asesmen Peta Level** | Jalur level per siswa bergaya peta hewan mengacu pada tahap resmi **BSKAP Kemendikbudristek No. 030/P/2022** (`B1`–`C`) |
-| 📊 | **Dashboard & Manajemen Kelas** | Navigasi responsif (sidebar desktop + bottom dock mobile), grafik KCPM/akurasi/tren/distribusi, tambah siswa massal, & ekspor CSV |
+| 📊 | **Dashboard & Manajemen Kelas** | Navigasi responsif (sidebar desktop + bottom dock mobile), grafik KCPM/akurasi/tren/distribusi, tambah siswa massal, & ekspor rekap Excel (`.xlsx`) |
 | ⭐ | **Gamifikasi Ramah Anak** | Bintang 1–3, lencana kemajuan pribadi tanpa ranking, layar perayaan petasan, dan Papan Kelas layar penuh untuk proyektor |
 | 👪 | **Laporan Orang Tua** | Tautan rahasia bertoken (hash SHA-256) berlaku 7/30/90 hari dan dapat dicabut kapan saja, tanpa akun orang tua |
 | 📖 | **Bank Teks & Pojok Baca** | 8 teks asli kelas 1–6, teks buatan guru, serta katalog buku cerita gratis dari Let's Read dan Open Library |
@@ -35,7 +35,7 @@ Platform web asesmen kelancaran membaca nyaring untuk guru Sekolah Dasar. Siswa 
 
 - **Framework:** Next.js (App Router, Server Actions, Route Handlers), React 19, TypeScript *strict*
 - **Antarmuka:** Tailwind CSS 4, shadcn/ui, Framer Motion, komponen pola **React Bits**, Recharts, Lucide, font **Figtree** & **Lexend**
-- **Backend & Validasi:** Supabase (PostgreSQL, Auth, RLS), Zod, Vitest
+- **Backend & Validasi:** Supabase (PostgreSQL, Auth, RLS), Zod, ExcelJS, Vitest
 - **Deployment:** Vercel
 
 ## Instalasi Lokal
